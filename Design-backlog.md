@@ -24,14 +24,15 @@ The system-area gaps identified during the content-and-tone session have now bee
 
 Questions awaiting the user's direction before the design can commit. Phrase each as a concrete question, with the options or trade-offs noted where they are known.
 
+- **What team, budget, and timeline does the first release assume? (15 November 2026)** [Monetization](Monetization.md) plans for fifty thousand subscribers, and [Launch Scope](Launch-scope.md) now names what leaves the first release first if the schedule slips, but neither states the team size, the budget, or a target date the scope is measured against. They stay out of the documents until real figures exist.
+
 ## Deferred decisions
 
 Choices intentionally left open for now, each with a short note on why, so a later session does not reopen them by accident or mistake them for settled.
 
-- **Periodic wipes after release, and a brake on veterans (11 November 2026).** Levels, stats and skills stay uncapped, and nothing bounds the edge a veteran builds over a newcomer. Two answers were named and left open: a penalty or rebalance for late-game characters, and a periodic wipe of the persistent world, for example once a year. The second would change what [Launch Scope](Launch-scope.md#a-staged-release) now says, that wipes end when the persistent world begins, so it is a decision to take deliberately, not in passing.
-- **Substances stay flavour-only.** Alcohol and narcotics are world texture, not a mechanical subsystem, per [Content and Tone](Content-and-tone.md). A future pass could give intoxication real buffs, debuffs, or an addiction loop, but that is a deliberate decision to revisit, not a gap to fill in passing.
-- **The flying-mount roster waits for the bestiary.** [Flight](Flight.md) names only the [Flying Leviathan](Creatures/Flying-leviathan.md), the [Royal Dragon](Creatures/Royal-dragon.md), and the egg-raised [Highland Dragon](Creatures/Highland-dragon.md) as flyers, all apex-tier. Adding a mid-tier working flyer (a giant cliff bird, a lesser wyvern, or both) was proposed on 11 October 2026 and deferred by the user until the creature list is further along.
-- **Disease is a hazard, not a standing meter.** [Survival](Survival.md) treats illness and wounds as conditions the world inflicts and the player treats (with the [Swamp](Biomes/Swamp.md) as the signature source) rather than as a fourth survival bar alongside food, fatigue, and exposure. Promoting disease to a full subsystem with its own progression, immunity, and cures is a deliberate future choice, left open rather than assumed.
+- **The flying-mount roster waits for the bestiary.** [Flight](Flight.md) names only the [Flying Leviathan](Creatures/Flying-leviathan.md), the [Royal Dragon](Creatures/Royal-dragon.md), and the egg-raised [Highland Dragon](Creatures/Highland-dragon.md) as flyers, all apex-tier. Adding a mid-tier working flyer (a giant cliff bird, a lesser wyvern, or both) was proposed on 11 October 2026, deferred by the user until the creature list is further along, and left open again on 15 November 2026 for the same reason.
+
+Three earlier deferrals were closed on 15 November 2026 and are no longer open. Alcohol and narcotics stay world texture with no mechanics, as [Content and Tone](Content-and-tone.md) has them. Disease stays a hazard the world inflicts and the player treats, as [Survival](Survival.md) has it, not a standing meter. Official servers never wipe once the persistent world begins and keep progression uncapped; a periodic wipe exists only as a server setting in [Server Settings](Server-settings.md).
 
 ## Continue Reading
 

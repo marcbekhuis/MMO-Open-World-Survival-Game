@@ -20,7 +20,7 @@ Each level grants one stat point. Stats measure a character one capacity at a ti
 |---|---|
 | **Health** | The health pool of [Health and Wounds](Health-and-wounds.md) |
 | **Stamina** | The size of the stamina pool and how quickly it refills, in [Movement](Movement.md#stamina) |
-| **Carry Weight** | Carrying capacity, against the burden tiers of [Inventory](Inventory.md#weight-and-strength-mechanics) |
+| **Carry Weight** | Carrying capacity above the starting 40 kilograms, against the burden tiers of [Inventory](Inventory.md#weight-and-strength-mechanics) |
 | **Melee Force** | The muscle behind every strike, how quickly a weapon starts and stops, in [Melee Combat](Melee-combat.md#strength-stamina-and-technique) |
 | **Speed** | The top speed of every gait, with each point giving less than the one before |
 | **Handling** | Acceleration, turning at speed, the cost of a sprint, and how fast the arms can move a light weapon |
@@ -31,6 +31,8 @@ Each level grants one stat point. Stats measure a character one capacity at a ti
 | **Perception** | How far a character hears faint sounds and how readily they pick out tracks, blood trails, and hidden things, and how well they see through glamour and resist charm |
 
 Points are spent one step at a time, and a stat's next step costs more the higher it already stands. The first twenty steps in any stat cost one point each, the next twenty cost two, the twenty after that three, and so on, one point more for every twenty steps. No stat has a highest value, but every step is dearer than the last, so spreading points is efficient and specialising is a deliberate, expensive choice. A character of level 80 who puts every point into Melee Force reaches 46 steps in it; the same 80 points spread as 40 steps of Melee Force and 20 of Stamina buy 60 steps in all. Speed is the one stat whose effect also thins out: each point raises top speed by less than the one before, so no amount of investment takes a character much beyond a fifth faster than they began.
+
+Every character begins with a carrying capacity of 40 kilograms before any step of Carry Weight, which is a default like every other number here.
 
 Race enters as a starting tendency, a handful of free steps in the stats its people lean toward, as [Races](Races.md) describes: a dwarf begins with steps in Health, Carry Weight, and Melee Force, an elf in Handling, Mana, and Perception, and a human with the same number to place wherever they choose.
 

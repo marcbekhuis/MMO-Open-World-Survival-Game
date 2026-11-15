@@ -10,7 +10,7 @@ No great city stands alone. Each sits at the heart of its own farm belt and the 
 
 ## Outskirts Plots
 
-The patrolled ring around every great city holds a scattering of small plots that the city leases to players for a regular tax. They are the world's one answer to a builder who wants a home without a war: a plot takes a modest house and a workshop, sits inside the city's guard, and cannot be raided, and a character who logs out there sleeps as safely as one inside the walls. The price is what a plot cannot be, a frontier holding with its own resources and room to grow, so a builder who settles here lives off trade with those who work the wild. The full rules are in the [Building System](../Building-system.md#outskirts-plots).
+The patrolled ring around every great city holds a scattering of small plots that the city leases to players for a regular tax. They are the world's one answer to a builder who wants a home without a war: a plot takes a modest house and a workshop, sits inside the city's guard, and cannot be raided, and a character who logs out there sleeps as safely as one inside the walls. A plot's chests open for anyone who can reach them, so only a closed house keeps them safe. The price is what a plot cannot be, a frontier holding with its own resources and room to grow, so a builder who settles here lives off trade with those who work the wild. The full rules are in the [Building System](../Building-system.md#outskirts-plots).
 
 ## Architecture by People
 

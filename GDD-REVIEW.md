@@ -1,33 +1,27 @@
 # GDD Review — 2026-11-11
 
-This review replaces the stakeholder-panel report of 10 July 2026, which stays in the git history. It was made in two passes: one reader went through the core system documents as a whole, and seven area reviewers then each read one part of the repository in full. It holds 108 open findings: 7 from the whole-document read and 101 from the area reviews (8 high, 59 medium, 34 low). Findings settled in the design session of 11 November 2026 have been removed and are listed at the end. No inline `REVIEW` comments were placed for this review.
+This review replaces the stakeholder-panel report of 10 July 2026, which stays in the git history. It was made in two passes: one reader went through the core system documents as a whole, and seven area reviewers then each read one part of the repository in full. It holds 48 open findings: 4 from the whole-document read and 44 from the area reviews. Together they are 3 high, 27 medium and 18 low. Findings settled in the design sessions of 11 and 15 November 2026 have been removed and are listed at the end. No inline `REVIEW` comments were placed for this review.
 
 Each area finding carries a status. **Confirmed** means the quoted text was checked in the file after the reviewer reported it. **Reported** means the finding is a reviewer's claim that has not been re-checked, including any arithmetic it contains; treat it as a lead, not a fact.
 
 ## Executive summary
 
-The document is a coherent vision whose systems reinforce one another: full loot, wear and upkeep feed crafting and the economy, and risk growing with distance from safety shows up consistently in the world, in conflict, in survival and in quests. The gaps the July panel agreed on have been closed by [Launch Scope](Launch-scope.md), the offline-raid rule with outskirts plots, the stance on real-money trading, the cost model and the content rhythm. What remains falls into four groups. The launch promises more than its own lists and budget support. Several rules leak value out of full loot or leave an offline base open. The combat foundation is specified in ways that disagree with one another. And the technical guides have drifted from their specifications in places, most seriously around the single-server fallback the launch depends on.
+The document is a coherent vision whose systems reinforce one another: full loot, wear and upkeep feed crafting and the economy, and risk growing with distance from safety shows up consistently in the world, in conflict, in survival and in quests. The gaps the July panel agreed on have been closed by [Launch Scope](Launch-scope.md), the offline-raid rule with outskirts plots, the stance on real-money trading, the cost model and the content rhythm. What remains falls into four groups. The launch biomes and creatures are thinner than the standard the Wolf sets. A few economy rules invite collusion. The combat foundation still lacks measured numbers and a cross-server design. And the technical guides have drifted from their specifications in places, most seriously around the single-server fallback the launch depends on.
 
 ## Cross-cutting findings
 
 These are the themes that more than one read arrived at independently and that are still open. The codes point to the entries below.
 
-1. **The first release still promises more than its lists support.** Launch biomes and launch creatures lack the measurable detail the Wolf file sets as the standard (BS11, CR8), the Royal Dragon has a route to a mount but no speeds, ranges or flee rule (CR5), launch biome files still feature the Highland Dragon, Titan Turtle and Pixie, which are not first-release species (BS3), and the scope as a whole is large for the stated revenue, with no team size or budget anywhere (W1).
+1. **The first release still promises more than its lists support.** Launch biomes and launch creatures lack the measurable detail the Wolf file sets as the standard (BS11, CR8).
 2. **The single-server map has no crash and capacity plan.** Its cap and its lack of time dilation are now stated, but crash recovery for a whole world is unaddressed (SV8) and the per-player bandwidth budget the cost model cites does not exist (SV1).
-3. **An offline base still has holes.** Unclaimed pieces have no ceiling or claim gap (BD3), fittings have no damage model of their own (BD7), and an outskirts plot's decay path does not exist in the technical guide (BD9).
-4. **The combat foundation is not yet connected across servers.** The melee and wounds guides assume one server (MV2), stamina costs travel two incompatible ways (MV4), and the latency risk of directional melee is unproven (W6).
-5. **Specifications and technical guides have drifted.** NPC buildings are one health value per lot although both building documents promise piece-level failure (BD1), settlement buildings are not shown to come from the player kit (BD10), and a hired horse's bolt rule is gated on a bond band it can never reach (TF6).
-6. **Several files are still in the older tentative voice.** [Player Settings](Player-settings.md) (AR16), the three settlement files (BS12), the [Creatures](Creatures.md) hub (CR17), and the pillars in the [README](README.md).
-7. **The art direction covers creatures and building materials only.** There is no brief for the first-person hands and held items, light and colour are given for four woodlands only, and settings that affect what a player can see have no fairness limits (AR5, AR12, AR13).
+3. **The combat foundation is not yet connected across servers and lacks measured numbers.** The melee and wounds guides assume one server (MV2), wound thresholds and armour stop energies are missing (MV9, MV16), and the latency risk of directional melee is unproven (W6).
+4. **Specifications and technical guides have drifted.** The server guide shows neighbour entities by two mechanisms with no stated division (SV4), ground entities and forward bias differ between prose and sketch (SV9), inventory and quest commits are unclear (SV10), several wound effects have no hook (MV11), and the dive, carriage and growth-stage rules do not fit the saddle and data model (TF7, TF8, TF9, TF11).
+5. **Several files are still in the older tentative voice.** The three settlement files (BS12), the [Creatures](Creatures.md) hub (CR17), and the pillars in the [README](README.md).
+6. **The art direction covers creatures and building materials only.** There is no brief for the first-person hands and held items, and light and colour are given for four woodlands only (AR12, AR13).
 
 ## Whole-document findings
 
 These come from one reader going through the core system documents: scope, monetisation, economy, conflict, death, raids, guilds, progression, survival, magic, building, inventory, the server specification, and the new player experience.
-
-**W1. Launch scope does not fit the stated business** (High)
-- Files: [Launch-scope.md](Launch-scope.md), [Monetization.md](Monetization.md)
-- Problem: Monetization plans for fifty thousand subscribers and close to eight million euros a year. The launch still holds seven biomes, three hand-built heartlands, about a dozen species with behaviour of their own, all three taming bonds, riding, carriages, dragon flight, the full building system with siege, and a custom server cluster. No team size, budget or timeline appears anywhere, and the cut removes breadth but no systems.
-- Suggest: add a second-tier cut list (what goes first if the schedule slips) and state the team and budget the launch assumes.
 
 **W6. Directional physics melee is the riskiest feel bet** (High)
 - Files: [Melee-combat.md](Melee-combat.md), [Server-architecture.md](Server-architecture.md)
@@ -38,16 +32,6 @@ These come from one reader going through the core system documents: scope, monet
 - Files: [Economy.md](Economy.md), [Player.md](Player.md), [Quests.md](Quests.md)
 - Problem: a merchant who insures another trader's load can be defrauded by a staged robbery; experience paid on realised margin can be farmed by two accounts trading at inflated prices; and the coin paid by endlessly refreshing contracts is missing from the account of where coin enters the world.
 - Suggest: pay margin experience only against regional base prices, bound insurance payouts by recorded losses to third parties, and add quest coin to the faucet accounting.
-
-**W9. Hidden storage is promised but undefined** (Low)
-- Files: [Raids.md](Raids.md), [Inventory.md](Inventory.md)
-- Problem: Raids lists storage hidden where nobody thinks to dig among a base's defences, but no file defines burying or digging; Inventory only lets items be dropped in undergrowth.
-- Suggest: define a buried cache or remove the phrase.
-
-**W10. Community servers sit awkwardly with the subscription** (Low)
-- Files: [Server-settings.md](Server-settings.md), [Monetization.md](Monetization.md)
-- Problem: community hosts run the full cluster software while their players still need the subscription, which raises who checks the subscription on a server the studio does not run, and splits an audience the plan already counts as small.
-- Suggest: state how a community server authenticates subscribers and what the studio gains from allowing them.
 
 **W11. The technical guides run ahead of the prototype** (Low)
 - Files: the eight `(Technical)` companions
@@ -64,19 +48,6 @@ These come from one reader going through the core system documents: scope, monet
 Codes: CR creatures, BS biomes, spells, races and settlements, AR art, audio, interface and settings, SV server architecture, BD building and settlement generation, MV movement, melee and wounds, TF taming, riding and flight.
 
 ### Creatures
-
-**CR5. Royal Dragon, the launch world boss, is thin and still hedged** (Medium, confirmed)
-- File: [Creatures/Royal-dragon.md](Creatures/Royal-dragon.md), sections "Behaviour" and "Gameplay Role"
-- Quote: "If harassed, a Royal Dragon might swat, tail-whip, or drive the offender away rather than commit to a full battle."
-- Problem: Launch-scope names it the boss written "to the standard the Wolf sets". It has no speeds, flame range, fire cooldown, flee rule or drops, and "worthy" foes, "tolerance", "negotiate passage" and "player restraint" have no mechanism. "May ignore", "might swat" and "can become one of the rarest flying mounts" are proposals, not settled design. How a player gets one as a mount is undefined: Taming-and-control never mentions it, while the Highland Dragon at least has an egg route. Highland-dragon.md says the Royal Dragon "judges and ceremonially spares", which this file never describes.
-- Conflicts with: Launch-scope.md, "Creatures at Launch" ("written to the standard the Wolf sets"); Flight.md (ships with the Royal Dragon as a mount).
-- Suggest: Rewrite Behaviour as rules: what counts as worthy (for example, a party that stands its ground within a set distance), what it does to the unworthy, fire numbers and tells, and the exact route to a bonded dragon.
-
-**CR7. Pixie swarm cannot be outrun, yet it breaks off when you leave** (Medium, confirmed)
-- File: [Creatures/Pixie.md](Creatures/Pixie.md), sections "Provocation and the Swarm" and "Colony and Signalling"
-- Quote: "it holds that over any distance a player can run, so outrunning a swarm across open ground is not possible" versus "Once the threat has left the colony's range by about fifty metres"
-- Problem: Two exits are described and the first cancels the second. The alarm reaches about 250 m, so a player would have to run 300 m away from a swarm that outruns them. The only working exits (water, smoke, thorn cover, standing still) are listed separately.
-- Suggest: Say plainly that the swarm ends by standing still, cover, smoke or water, and that distance matters only for pixies not yet engaged.
 
 **CR8. Launch creatures miss the Wolf's measurable detail** (Medium, reported)
 - File: [Creatures/Ancient-deer.md](Creatures/Ancient-deer.md), Large-buffalo.md, Minotaur.md, Mermaid.md, Green-goblin.md, Red-goblin.md, Swamp-spider.md, Skeleton-Knight.md
@@ -99,18 +70,6 @@ Codes: CR creatures, BS biomes, spells, races and settlements, AR art, audio, in
 - Conflicts with: Creatures/Slime.md, opening ("siege-scale mass within days")
 - Suggest: Give three or four named growth stages with approximate diameters and the feed each takes, and soften or fix the "within days".
 
-**CR15. Green goblin band has no defined leader** (Low, reported)
-- File: [Creatures/Green-goblin.md](Creatures/Green-goblin.md), section "Behaviour and Encounter"
-- Quote: "a band breaks and flees once its leader or its Tinkerer falls"
-- Problem: A band has three variants (Raider, Tinkerer, Scout) and no leader variant, so the flee trigger is undefined.
-- Suggest: Name the leader (an elder Raider with a distinct kit) or reword to Tinkerer and Scout.
-
-**CR16. Red goblin charge horn is described two ways** (Low, reported)
-- File: [Creatures/Red-goblin.md](Creatures/Red-goblin.md), section "Behaviour and Encounter"
-- Quote: "a single long horn blast for the charge" versus "The charge horn is the Warboss's own, and when it sounds a second time"
-- Problem: The first line makes the horn the signal that starts the charge for a column. The second makes it the Warboss's own signal that the boss has entered the fight.
-- Suggest: Give the Warboss a distinct horn note or call, and keep the charge blast as the column's signal.
-
 **CR17. Hub is thin and in a proposal voice** (Low, reported)
 - File: [Creatures.md](Creatures.md), section "Design Role"
 - Quote: "Creature design should connect behaviour, biome, and reward."
@@ -131,13 +90,6 @@ Strong work in this area:
 - Creatures/Pixie.md: a hazard whose counterplay (smoke, cover, standing still, sleeping under a roof) falls straight out of the creature's biology.
 
 ### Biomes, spells, races and settlements
-
-**BS3. Launch creature list omits species the launch biomes depend on** (Medium, confirmed)
-- File: [Biomes/Plains.md](Biomes/Plains.md), "Creatures" and "Hazards and Travel" (also Forest, Mountain Range, Swamp, Coast)
-- Quote: "The danger that comes from above is the Highland Dragon, which drops out of the mountains every few weeks"
-- Problem: Launch-scope.md lists about a dozen species and does not name the Highland Dragon, Titan Turtle, Red Deer or Pixie. Plains, Forest, Mountain Range, Swamp and Coast feature them as central. Either the launch list is incomplete or the launch biomes cannot ship as written. Plains also loses its main hazard.
-- Conflicts with: Launch-scope.md, "Creatures at Launch": "About a dozen species ship ... The rest of the bestiary arrives with the biomes it belongs to."
-- Suggest: Add the four to the launch list, or mark them as ambient or post-launch in the biome text and cut them from launch biome prose.
 
 **BS10. Ancient Forest breaks the biome section order and has no hazards or settlement** (Medium, reported)
 - File: [Biomes/Ancient-forest.md](Biomes/Ancient-forest.md), section headings
@@ -174,40 +126,6 @@ Strong work in this area:
 
 ### Art, audio, interface and settings
 
-**AR1. Fired brick bond: English bond versus running bond** (High, confirmed)
-- File: [Art-direction/Building-materials/Fired-brick.md](Art-direction/Building-materials/Fired-brick.md), section "Look at Eye Level"
-- Quote: "The bricks are laid in English bond, alternating courses of long faces (stretchers) and short ends (headers)"
-- Problem: The brief, the hub and the surface standard disagree on the one visual fact that defines the material. An artist following the standard builds a different wall from one following the brief.
-- Conflicts with: Art-direction/Building-materials.md "small regular units in a running bond"; Art-direction/Surface-authoring.md "fired brick follows the real proportions of a brick laid in a running bond".
-- Suggest: Pick one bond (English bond is the richer brief) and change the hub and Surface Authoring to match.
-
-**AR2. Course counts do not add up to the 3-metre module** (High, confirmed)
-- File: [Art-direction/Building-materials/Dressed-stone.md](Art-direction/Building-materials/Dressed-stone.md), section "Construction and Joints"
-- Quote: "a panel of about five courses of 0,60 metres"
-- Problem: The same brief gives blocks "0,30 metres high" (and Reinforced and Warded use 0,60 by 0,30), so five courses is 1,5 m, not 3 m. Fitted-masonry.md says "typically three courses of the squared style" with blocks 0,40 to 0,50 m high (1,2 to 1,5 m). Rough-timber.md gives "six to nine courses" of logs "twenty to forty centimetres across" (1,2 to 3,6 m). No lane file states the wall height, so none of this can be checked.
-- Conflicts with: Art-direction/Surface-authoring.md "dressed courses run 25 to 40 centimetres" (ten courses make 3 m).
-- Suggest: State the full wall height once in Building-materials.md (and thickness, see 5), then correct each course count (dressed ten, fitted six to seven, rough timber to fit).
-
-**AR3. Holographic region wall breaks the art rules** (High, reported)
-- File: [UI-and-HUD.md](UI-and-HUD.md), section "Unavailable Region Feedback"
-- Quote: "An approaching player sees a translucent holographic error wall at the actual limit of permitted travel"
-- Problem: A glowing, floating wall carrying a UI sentence is the "clean, glowing, floating script" the art canon bans, in a pre-gunpowder world with no technology of that kind, and it is drawn in the frame as a physical object.
-- Conflicts with: Art-direction.md "never a place where magic is drawn as clean, glowing, floating script"; same file "It is never industrial".
-- Suggest: Redesign the cue in-world (a bank of mist or storm front, a leyline haze, a wall of fog that thickens) with the text only as a HUD prompt near the edge.
-
-**AR4. The wall pins a fleeing player in a full-loot fight** (Medium, reported)
-- File: [UI-and-HUD.md](UI-and-HUD.md), section "Unavailable Region Feedback"
-- Quote: "Reaching the wall grants no invulnerability and does not reset combat."
-- Problem: A hard travel limit that cannot be crossed, with combat continuing on the same server, is a cage. Attackers can drive a victim into it (or a raider can time a raid with a region down), and mounts or flyers meet it at speed. The text names no failure case.
-- Suggest: Say what the wall does to movement (stop, push back, slow), whether it can be used as an escape-block, and what rule frees a player trapped against it (for example a timed pull back from the edge).
-
-**AR5. Settings that create a competitive edge are not constrained** (High, confirmed)
-- File: [Player-settings.md](Player-settings.md), sections "Setting Profiles" and "Audio Layers"; [UI-and-HUD.md](UI-and-HUD.md) section "Perspective"
-- Quote: "Profiles should not create competitive advantages beyond letting players choose readable, accessible settings."
-- Problem: The rule is stated but the settings the docs themselves list break it. UI-and-HUD.md says players adjust "field of view", with no cap, in a game justified by "a third-person camera would let players see around corners"; a wide FOV does the same. A combat profile that "reduces visual clutter" and "prioritizes performance" can drop foliage, fog and shadows, and gamma can lift the dark regions Art-direction.md sinks "into heavy fog and deep shadow"; Weather-time-and-seasons.md says "Rain and fog cut visibility". Boosting "creature cues" and "combat impacts" over the mix gives audio advantage.
-- Conflicts with: UI-and-HUD.md "what a player hides for cleanliness can never be something the game relied on them seeing".
-- Suggest: Add a settings-fairness paragraph: FOV range capped (or server-clamped), no setting may reduce fog, darkness or foliage below an enforced floor, gamma anchored by a calibration, and say which audio layers may exceed their default.
-
 **AR6. Wall thickness and batter are undefined, but snapping depends on them** (Medium, reported)
 - File: [Art-direction/Building-materials/Fieldstone.md](Art-direction/Building-materials/Fieldstone.md) (and Cobblestone, Clay-and-adobe, Fitted-masonry), sections "Look at Eye Level" and "Construction and Joints"
 - Quote: "Walls are thick, 0,50 to 0,80 metres, with a sloping face"
@@ -215,33 +133,12 @@ Strong work in this area:
 - Conflicts with: Building-system.md "wall foundations, ground-supported like any foundation but only as thick as a wall"
 - Suggest: Fix one structural wall thickness for the kit and say that batter, thickness and splay are visual-only on the outer face, or list the thickness per material and the matching foundation.
 
-**AR7. Plinth variants bake a second material into the wall piece** (Medium, reported)
-- File: [Art-direction/Building-materials/Clay-and-adobe.md](Art-direction/Building-materials/Clay-and-adobe.md), section "Construction and Joints"
-- Quote: "A plinth variant of the wall piece, a low course of fieldstone or cobble 0,30 to 0,50 metres tall"
-- Problem: Fired-brick.md does the same ("the low stone course the walls stand on"). A wall with a different material in its foot is exactly what the building rules forbid, and the Timber-and-plaster brief correctly treats its plinth as a separate footing.
-- Conflicts with: Building-system.md "Nothing is baked into anything else, except what makes a material what it is"
-- Suggest: Make these plinths wall foundations or separate pieces of the stone material, as the Timber-and-plaster brief does.
-
 **AR8. Briefs cover only walls and roofs, not the rest of the kit** (Medium, reported)
 - File: [Art-direction/Building-materials.md](Art-direction/Building-materials.md), opening paragraph
 - Quote: "the bare wall piece, the frame members that dress it, and the fittings that fill its openings, each its own piece"
 - Problem: Building-system.md lists foundations (square and triangular, full and half), wall foundations, pillars, half-width and half-height walls, floors, ceilings, stairs, ramps and ladders. The briefs describe a full wall, a corner and a roof; foundations, pillars, triangular and half pieces, ceilings and stairs have no dimensions or look per material (stairs appear only in Living-wood and Dressed-stone). The briefs also never name the opening types (window, large window, pair, door, double door, gate, hatch) or their left/centre/right positions.
 - Conflicts with: Building-system.md "Foundations, square and triangular, in full and half widths"
 - Suggest: Add a piece-list table to the hub (piece, size, which brief section describes it) and a per-material line for foundation, pillar and stairs.
-
-**AR9. Roof coverings have no owner** (Medium, reported)
-- File: [Art-direction/Building-materials/Fired-brick.md](Art-direction/Building-materials/Fired-brick.md), section "Construction and Joints"
-- Quote: "a 45-degree pitch of timber trusses under clay pantiles or slate"
-- Problem: Building-system.md speaks of "every roof material" and "a slate tower", yet slate, clay tile and shingle are not materials in the family. Tile and slate recur in five briefs, shakes and thatch in three. A roof is also described as rafters plus sheathing plus covering, which is several parts, against "every piece is one simple part".
-- Conflicts with: Building-system.md "Every roof material comes in three pitches"
-- Suggest: Decide whether a roof piece takes its wall material's look or a covering chosen as a finish, say so in the hub, and give tile, slate and shingle one shared description.
-
-**AR10. Warded stone's "charged" state is undefined** (Medium, reported)
-- File: [Art-direction/Building-materials/Warded-stone.md](Art-direction/Building-materials/Warded-stone.md), section "Wear, Weathering, and Damage"
-- Quote: "At night, and only when the ward is charged, the crystal takes on a faint inner light"
-- Problem: Nothing in the lane or in Building-system.md says what a ward is, what charges it, from where, or what happens when it is empty. The brief points to Materials for gameplay properties, but that section gives warded stone one clause. The art cannot specify a driven emissive state without a driver.
-- Conflicts with: Building-system.md "stone laced with mana crystal for warded walls"
-- Suggest: Add the ward mechanic (or a TODO) to Building-system.md, then state in the brief which parameter the glow follows.
 
 **AR11. Surface standard lacks maps for translucent and glowing materials** (Medium, reported)
 - File: [Art-direction/Surface-authoring.md](Art-direction/Surface-authoring.md), section "Required Maps"
@@ -262,12 +159,6 @@ Strong work in this area:
 - Problem: The game is first person only, so the player's own hands, arms, held tools and weapons are the most-seen assets, and there is no brief for them. Nothing says how races read at a distance, how armour tiers or guild colours show, or what clothing looks like. Combat VFX (hit sparks, blood, fire, water, weather) get one clause in "Violence Made Real" with no rules for decal persistence or cost. The UI has no visual style (type, icons, frame); UI-and-HUD.md gives only "a dark translucent backdrop with outlined text".
 - Suggest: Add sections for the viewmodel, race and armour silhouette, effects, and interface style, each with its own reference list.
 
-**AR14. "Source-art contract" does not exist** (Medium, confirmed)
-- File: [Art-direction.md](Art-direction.md), section "Authoring an Asset"
-- Quote: "the source-art contract that the asset generators work to"
-- Problem: The reading order names a document that is not in the repository (the phrase appears nowhere else) and is not linked. The three delivery levels it names are likewise defined nowhere else.
-- Suggest: Link the real document, write it, or drop the step.
-
 **AR15. Launch scope promises shared models; the briefs specify separate geometry** (Medium, reported)
 - File: [Art-direction/Building-materials/Fitted-masonry.md](Art-direction/Building-materials/Fitted-masonry.md), section "Construction and Joints"
 - Quote: "battered, its face leaning back a few degrees from base to top"
@@ -275,67 +166,12 @@ Strong work in this area:
 - Conflicts with: Launch-scope.md "differ in their trim and stone rather than in being separate models"
 - Suggest: Say which materials are distinct geometry sets, and state the tiling rule for the polygonal style (trim-sheet or unique sets).
 
-**AR16. Player-settings is still written as a proposal and is thin** (Medium, reported)
-- File: [Player-settings.md](Player-settings.md), section "Setting Profiles" (whole file)
-- Quote: "Player settings should support both comfort and situational play."
-- Problem: "should", "might", "useful layers include" run through the file. It lists no setting a builder could implement beyond gore, nudity, FOV and view-bob, and the audio layers read as a menu of suggestions.
-- Suggest: Rewrite as settled design: the profile contents, the layer list, ranges, defaults, and which settings are server-enforced.
-
-**AR17. Accessibility features are promised but live nowhere** (Medium, reported)
-- File: [Accessibility.md](Accessibility.md), section "Seeing the Game"
-- Quote: "options to temper flashing and harsh effects"
-- Problem: Accessibility.md hands the options to Player-settings ("where they live"), but that file has no text scaling, colourblind mode, subtitles, flash reduction, horizon stabilisation, crosshair dot or remapping. The two files describe different games' option menus.
-- Conflicts with: Player-settings.md (sections "Content and Comfort", "Audio Layers" list none of these)
-- Suggest: Move one concrete option list into Player-settings and have Accessibility reference it.
-
-**AR18. Accessibility parity claim conflicts with its own options** (Medium, reported)
-- File: [Accessibility.md](Accessibility.md), sections "Hearing the Game" and "Operating the Game"
-- Quote: "an accessible setup is never a disadvantaged one and never an unfair edge either"
-- Problem: Visual mirrors of "directional danger cues" can give exact bearing and distance that hearing players get only approximately and attenuated by walls (a radar the HUD otherwise refuses: "Nothing on the screen tells a player which way they face"). "Options that ease timing-heavy or simultaneous inputs" could widen parry or dodge windows in PvP.
-- Conflicts with: UI-and-HUD.md "no minimap"
-- Suggest: Define the mirror's precision (coarse direction, same occlusion and range as the sound) and state that timing assists change input, never the window the server judges.
-
-**AR19. Hiding the HUD can hide critical status** (Low, reported)
-- File: [UI-and-HUD.md](UI-and-HUD.md), section "Customization and Profiles"
-- Quote: "what a player hides for cleanliness can never be something the game relied on them seeing"
-- Problem: The same section allows "a hidden-interface cinematic mode" and per-element toggles, yet the prompt budget relies on bleed, knocked down and winded prompts, and health carries no number. Only the corpse outline and region wall are said to stay visible when the HUD is hidden.
-- Conflicts with: UI-and-HUD.md "The health and stamina bars carry no numbers"
-- Suggest: List the cues that survive HUD hiding (a screen-edge damage and bleed treatment) or state that cinematic mode ends on damage.
-
-**AR21. Warded glow colour contradicts the current-colour rule** (Low, reported)
-- File: [Art-direction/Building-materials/Warded-stone.md](Art-direction/Building-materials/Warded-stone.md), section "Wear, Weathering, and Damage"
-- Quote: "a cold blue-white or violet no brighter than embers, the deep-current colour"
-- Problem: Art-direction.md describes the deep currents as "blue-black and slow", and gives bright, pale colours to the high currents.
-- Conflicts with: Art-direction.md "cold, dark, and sinking, blue-black and slow"
-- Suggest: Name a dim blue-violet for the deep current, and keep blue-white for the high-current floating-island variant.
-
 **AR22. Audio direction gives no content a sound team could start from** (Low, reported)
 - File: [Audio-direction.md](Audio-direction.md), sections "Sound Design" and "Voice"
 - Quote: "Each realm and culture carries its own instrumentation"
 - Problem: There is no instrument family per people, no footstep and armour noise by material and weight (stealth and ambush are core in a full-loot world), no building sounds (hits per material, creaks, collapse), no voice chat or proximity rule although Player-settings lists a voice-chat layer, and no language count for "localization load".
 - Conflicts with: Player-settings.md "voice chat" layer
 - Suggest: Add a footstep and impact table by material, an instrument palette per people, and a voice-chat paragraph.
-
-**AR23. Racial palette claim points to files that hold no palettes** (Low, reported)
-- File: [Art-direction.md](Art-direction.md), section "Shape Language and Material Discipline"
-- Quote: "These palettes are drawn from the architecture in Races and the settlement files it links"
-- Problem: Races/Human.md and Structures/Human-settlements.md mention no building materials; Elf and Dwarf files barely do. The palette lives only here and in the briefs, so the link is circular. The palette also omits cut stone and brick for humans and fitted masonry for dwarves.
-- Conflicts with: Art-direction/Building-materials/Fired-brick.md ("Human towns build with it")
-- Suggest: Reword so the briefs are the source, and add human stone and brick and dwarven fitted masonry to the palette sentence.
-
-**AR24. Hub describes a different reference set than the briefs deliver** (Low, reported)
-- File: [Art-direction/Building-materials.md](Art-direction/Building-materials.md), opening paragraph
-- Quote: "a reference plate in one shared layout ... and two close-ups"
-- Problem: Each brief embeds two plates and lists four to seven close views plus a weathering pass.
-- Conflicts with: any brief's "Reference Set" section
-- Suggest: Reword the hub to say one plate and one variants sheet with the listed close views.
-
-**AR25. Units and number style drift between briefs** (Low, reported)
-- File: [Art-direction/Building-materials/Thatch-and-hide.md](Art-direction/Building-materials/Thatch-and-hide.md), section "Look at Eye Level"
-- Quote: "four to ten centimetres across at the thick end"
-- Problem: Clay, brick, fieldstone, cobble, dressed, fitted and warded use "0,40 metres" form; thatch, timber, planked, living wood and plaster use spelled-out centimetres. Fitted masonry joints of "0,001 to 0,003 metres" are sub-texel at the 512 texels per metre the standard sets, so they must be geometry or normal detail; this is not said.
-- Conflicts with: Art-direction/Surface-authoring.md "512 texels per metre"
-- Suggest: Use one form (metres with commas) in all briefs and note how sub-texel joints are carried.
 
 Strong work in this area:
 
@@ -411,7 +247,7 @@ Strong work in this area:
 
 **SV14. Admission stop at the dilation floor has no priority rule** (Low, reported)
 - File: [Server-architecture.md](Server-architecture.md) section "6.3"
-- Quote: "the region stops admitting new arrivals, holding them at its edge behind the same holographic wall"
+- Quote: "does the region stop admitting new arrivals, holding them at its edge behind the same bank of mist that marks an unavailable region"
 - Problem: attackers or a crowd that deliberately drive a city or siege region to its floor lock everyone else out, with no stated queue order and no priority for residents, defenders, guards, or sleeping characters returning. The exemption list also omits "hostiles within weapon range", which Server-settings.md and tech 11.3 include.
 - Suggest: add an admission order (residents and defenders first, then first come) and make the three lists of never-shed items identical.
 
@@ -428,134 +264,12 @@ Strong work in this area:
 
 ### Building and settlement generation
 
-**BD1. NPC buildings "fail the same way" but the settlement guide has no piece-level state** (High, confirmed)
-- File: [Settlement-generation (Technical).md](<Settlement-generation (Technical).md>), sections "2.2 Runtime State", "6.1 Lot State Machine"; [Building-system (Technical).md](<Building-system (Technical).md>), section "6.1 Damage Kinds and Resistance"
-- Quote: "float Health = 1.f;               // 0..1" (FLotState); Building guide: "how damage to an NPC building is tracked and rebuilt stays with Settlement Generation (Technical)"
-- Problem: Building tech defers NPC damage tracking to the settlement guide. The settlement guide holds one scalar Health per lot and replicates "about ten bytes per lot": no pieces, links, stability or per-piece health. Raiders cannot go for the pillars of an NPC house, a wall cannot be breached, and collapse is just Health reaching 0. The hand-off is circular and the promise below is unbuilt.
-- Conflicts with: Settlement-generation.md, "a raided town burns, breaks, and collapses the way a player's base does"; Building-system.md, "fail in the same ways"
-- Suggest: Decide whether a standing NPC building is an FBaseRecord (pieces, stability, per-piece damage, persisted) assembled from its variant's pattern, or an abstract lot with a scripted breach. Rewrite both hand-offs to match, and add the cost to the 2 000-visible-piece scene budget (a great city has thousands of lots).
-
-**BD3. Unclaimed bases have no ceiling and no claim gap** (Medium, reported)
-- File: [Building-system (Technical).md](<Building-system (Technical).md>), sections "3.4 Server Validation", "7.5 Unclaimed Pieces and Ceilings"
-- Quote: "outside any claim, anyone may build (section 7.1)"; "The base has room under its claim's piece ceiling"
-- Problem: Step 9 needs a claim, so an unclaimed base has no ceiling, and the claim gap is checked only for "a foundation placed by a rights holder". Anyone can raise unlimited pieces on unclaimed ground right at a rival claim's edge for the few days before expiry (siege forts, boxing in a neighbour). Only foundations and pillars carry ExpiresAt, so wall foundations (fences, palisades) never expire.
-- Conflicts with: Building-system.md, "Every claim also has a ceiling on the number of pieces"; "Foundations and pillars that are not connected to any claim decay within days"
-- Suggest: Give unclaimed bases a small ceiling, apply the claim gap to every foundation, and add wall foundations to the expiry rule.
-
-**BD4. Claim radius and claim gap have no value; palisades can project a claim** (Medium, reported)
-- File: [Building-system (Technical).md](<Building-system (Technical).md>), section "7.1 The Claim Area and Building Rights"
-- Quote: "horizontal discs of a fixed claim radius centred on every foundation and wall foundation"
-- Problem: Neither file gives the radius or the gap, and the backlog entry covers kit dimensions, not these. Wall foundations are thin and cheap and carry fences, so a line of them stretches a claim far for little upkeep. Nothing can be judged or built without the two numbers.
-- Suggest: Give default radius and gap in metres, and decide whether wall foundations extend a claim (or only at a reduced radius).
-
-**BD5. Double doorway cannot take an offset; half-width walls cannot hold openings** (Medium, reported)
-- File: [Building-system (Technical).md](<Building-system (Technical).md>), section "2.4 Kit Specification"
-- Quote: "the offset leaving at least 0,30 m of wall to the nearer edge"; "Double doorway | 2,40 m wide ... on a full-width wall"
-- Problem: A 2,40 m opening in a 3,00 m wall leaves exactly 0,30 m each side when centred, so left and right offsets are impossible. The large window (2,10 m) offsets by 0,60 m at most. Half-width (1,50 m) walls with a 1,20 m doorway leave 0,15 m a side, under the minimum, and the spec does not say whether half walls take openings.
-- Conflicts with: Building-system.md, "sits to the left, in the centre, or to the right of its wall"
-- Suggest: State that the double doorway (and large window) are centred only, and that half-width walls are solid or take only a narrow opening.
-
-**BD6. Raised foundation exceeds its 1 m skirt** (Medium, reported)
-- File: [Building-system (Technical).md](<Building-system (Technical).md>), sections "2.4 Kit Specification", "3.3 Ground Contact"
-- Quote: "3,00 x 3,00 x 1,00 m ... the lower metre a skirt"; "The raise sits inside the skirt, which extends down by the raised height"
-- Problem: The approved box is 1,00 m including the skirt, and 3.3 says the raise "does not count against GroundSkirtCm". A 100 cm raise on ground needing slope hiding calls for a skirt of up to 2 m plus the allowance, so the approved box cannot be the model. Wall foundations are in no kit row.
-- Conflicts with: Building-system.md, "its skirt reaching down to the earth" (silent on depth)
-- Suggest: Make the skirt a variable-depth mesh and say so in the kit table; add a wall foundation row.
-
-**BD7. Fittings have no separate damage or ranged-block model** (Medium, reported)
-- File: [Building-system (Technical).md](<Building-system (Technical).md>), sections "2.2 Piece Definitions", "3.5", "5.3"
-- Quote: "bool bBlocksPassage = true;        // fittings: whether a body can pass ... (glass and bars block, an open shutter does not)"
-- Problem: The spec makes openings the weak point: glass "breaks at the first blow", shutters stop arrows, bars stop "a body but not a spear thrust or an arrow". The guide has one boolean and does not say whether a fitting takes damage on its own, how a broken pane changes passage, or how projectiles and spears pass bars. A raider "reading the openings" has nothing to attack.
-- Conflicts with: Building-system.md, "Glass ... breaks at the first blow ... iron bars stop a body but not a spear thrust or an arrow"
-- Suggest: Give fittings their own health and a per-kind block table (body, projectile, melee reach), routed through the damage function in 6.1.
-
-**BD8. Spec defence items with no piece or rule** (Medium, reported)
-- File: [Building-system.md](Building-system.md), section "Damage and Siege"
-- Quote: "spiked wall-tops slow climbers ... stone cladding keeps fire off a timber core"
-- Problem: Neither exists in the piece families, fittings or finishes (a finish "never adds a part") nor in the guide. Fire spreads along links only, so hosted fittings never ignite and cladding has no mechanism. "Earth magic ... the ground under foundations" has no counterpart either, only an area call into the damage function.
-- Conflicts with: Building-system (Technical).md, "6.2 Fire" (links only)
-- Suggest: Add a cladding piece family (fire-blocking layer on a timber wall) and a spiked-top fitting, or cut the sentences. Add a foundation-undermining rule or reword Earth damage.
-
-**BD9. Outskirts plot is an invulnerable stash, and its decay path does not exist in the guide** (Medium, reported)
-- File: [Building-system.md](Building-system.md), "Outskirts Plots"; [Building-system (Technical).md](<Building-system (Technical).md>), "11. Outskirts Plots"
-- Quote: "everything on it is beyond any raider's reach"; guide: "it enters Starving and decays and lapses as in section 7.3"
-- Problem: Design: chests on a plot can never be looted or burned and the owner logs out there safely, so a plot is a raid-proof, death-proof vault in a full-loot game, cheap in tax, with no limit on what is stored. Technical: 7.3 triggers on an upkeep line's PaidUntilDay, but a plot has "a deed instead of a marker and a store" and no lines, so Starving never fires. Whether a plot counts toward the owner's holding factor is unstated.
-- Suggest: Limit stored value or let container contents be lootable after lapse; give the plot one synthetic tax line; state the holding-factor rule.
-
-**BD10. Settlement "same parts a player can build" versus the guide and the shapes** (Medium, reported)
-- File: [Settlement-generation (Technical).md](<Settlement-generation (Technical).md>), "2.1 Authored Assets" and "7.1"; [Settlement-generation.md](Settlement-generation.md), "The Building Blueprint Hierarchy"
-- Quote: "TArray<FBuildingModule> Modules;       // meshes and transforms the client assembles"
-- Problem: Section 2.1 makes variants raw meshes; section 7.1 says the module list is "the building system's own piece and fitting definitions and patterns". FBuildingModule is undefined. The spec's "Corner Building 2 rounds it off", towers and overhanging balconies cannot come from a kit of square and triangular pieces, so "nothing on an NPC facade is a part a player cannot make" fails for the authored shapes.
-- Conflicts with: Building-system.md, "[Settlement Generation] builds every NPC house from the same parts"
-- Suggest: Define FBuildingModule as a pattern or piece reference, and either add curved or corner-cut pieces to the kit or drop the rounded-corner example.
-
-**BD11. Repopulation tuning contradicts "recovered in a week"** (Medium, confirmed)
-- File: [Settlement-generation.md](Settlement-generation.md), "Residents and Repopulation"; [Settlement-generation (Technical).md](<Settlement-generation (Technical).md>), "2.1" (FRepopulationTuning)
-- Quote: "a city left alone for a week has recovered by the time anyone returns"; "BaseRatePerDay = 0.1f"
-- Problem: At 0,1 of the deficit per day with full food and safety, a week recovers about half (e^-0,7 leaves 50 percent). After a raid Safety starts near 0 and at half food roughly a third recovers.
-- Conflicts with: same pair
-- Suggest: Reword to "partly recovered" or raise the base rate to about 0,4 per day and state the intended half-life.
-
-**BD12. Required functions are not placed first in the roll** (Medium, reported)
-- File: [Settlement-generation (Technical).md](<Settlement-generation (Technical).md>), "4. The Initial Settlement Roll"
-- Quote: "take the function with the largest outstanding count"
-- Problem: The spec places required functions first. The guide treats them as quotas with Min of at least 1 ordered by outstanding count, so a guard post (count 1) is placed last, after taverns and bakeries have taken gate and corner lots, and may find no compatible lot; the code then silently drops it ("Outstanding.Remove").
-- Conflicts with: Settlement-generation.md, "Required functions are placed first, then the quotas are filled"
-- Suggest: Add a required-functions pass before the loop, and make the no-candidate case an authoring error, not a silent drop.
-
-**BD13. Quota rounding contradicts the village example; no "chance" mechanism** (Medium, reported)
-- File: [Settlement-generation.md](Settlement-generation.md), "The Settlement Blueprint"; [Settlement-generation (Technical).md](<Settlement-generation (Technical).md>), "FServiceQuota"
-- Quote: "a village of 150 needs its single tavern and smithy only because the blueprint's minimums say it does"
-- Problem: TargetBuildings uses DivideAndRoundUp, so 150 residents give one tavern (150/300) and one smithy (150/400) with no minimum at all; any listed quota yields at least one building. The hamlet row's "a chance of a chapel or a smithy" cannot be expressed: quotas are deterministic counts.
-- Conflicts with: same pair
-- Suggest: Fix the sentence, or round down with Min doing the work; add a per-quota chance field for hamlets.
-
 **BD14. Distant shell hiding contradicts baked HLODs** (Medium, reported)
 - File: [Settlement-generation (Technical).md](<Settlement-generation (Technical).md>), "7.3 Distant Views"
 - Quote: "A collapsed lot hides its shell, so a burnt district shows its gaps on the skyline"
 - Problem: The shell is "baked into the HLODs" yet must be hidden per lot at runtime; a merged HLOD proxy generally cannot drop one member. Unverified claim: whether World Partition HLOD supports per-actor hiding in a baked cluster.
 - Conflicts with: same section, "static silhouette placed in the level and baked into the HLODs"
 - Suggest: Prototype it, or keep shells as unmerged per-lot actors on an HLOD layer, or accept the skyline not changing.
-
-**BD15. Reroll sketch ignores lot pins and counts** (Low, reported)
-- File: [Settlement-generation (Technical).md](<Settlement-generation (Technical).md>), "6.2 Rerolling a Collapsed Lot"
-- Quote: "A function-pinned lot that collapses keeps its function and rerolls only its style and variant."
-- Problem: RerollLot always draws a new function and never reads ELotPin; a landmark would be rerolled too. `Blueprint.TargetBuildingsFor` is undefined (only `FServiceQuota::TargetBuildings` exists). Section 5.1 says catch-up takes "a few cheap steps" while the loop runs one step per in-game day.
-- Conflicts with: same section's prose
-- Suggest: Branch on Pin in the sketch, name the helper, fix the sentence.
-
-**BD16. Joint validation of housing and quotas** (Low, reported)
-- File: [Settlement-generation (Technical).md](<Settlement-generation (Technical).md>), "8.2 Authoring Validation"
-- Quote: "the housing in the dwellings the layout can hold reaches the blueprint's target residents"
-- Problem: Quota fill and housing are validated separately, but one lot cannot be both a smithy and a dwelling, so a layout can pass both checks and fail jointly after the roll. Section 5.1 also calls the rate "a base rate and three factors" while housing is a cap and the code uses two factors.
-- Suggest: Validate that quota lots plus required dwelling capacity fit the free lots together; say "two factors and a housing cap".
-
-**BD17. Spec snap list omits upper-storey walls; ground-source wording inconsistent** (Low, reported)
-- File: [Building-system.md](Building-system.md), "Placing Pieces" and "Stability and Support"
-- Quote: "the only pieces besides pillars that can" (foundations taking support from the ground)
-- Problem: Wall foundations are ground-supported two bullets later, so the sentence is wrong. The spec never says what an upper-storey wall stands on (guide: wall on wall top, vertical joint), which also decides that stone towers are cheap while floors are lateral.
-- Conflicts with: Building-system.md, "ground-supported like any foundation"
-- Suggest: Fix the sentence; add "walls stack on wall tops and on ceiling edges" to the snap description.
-
-**BD18. Fitting weight "0,33" is not a third** (Low, reported)
-- File: [Building-system (Technical).md](<Building-system (Technical).md>), "2.2" and "3.4"
-- Quote: "fittings default to the server's fitting weight (0.33)"
-- Problem: Spec says "a third of a piece". Three fittings sum to 0,99 so the validation case passes, but 0,33 drifts from a third in floats. 
-- Conflicts with: Building-system.md, "A fitting counts as a third of a piece"
-- Suggest: Store ceiling in thirds as integers (piece = 3, fitting = 1).
-
-**BD19. Leviathan deck falls under "outside any claim, anyone may build"** (Low, reported)
-- File: [Building-system (Technical).md](<Building-system (Technical).md>), "3.4 Server Validation" versus "9. Bases on Creatures"
-- Quote: "outside any claim, anyone may build"
-- Problem: A deck has no claim, so by 3.4 any player could place pieces on it; the keeper-rights rule lives only in section 9 and `HasBuildRights` is not described as reading it.
-- Conflicts with: Building-system.md, "its keeper holds the building rights"
-- Suggest: Add the carrier rule to step 3 of 3.4.
-
-**BD20. Beam-to-beam chaining unspecified** (Low, reported)
-- File: [Building-system.md](Building-system.md) / (Technical).md, "Frames and beams" and "LossScale"
-- Quote: "frames and beams start at 0.2"
-- Problem: Beams lose a fifth of a ceiling's lateral loss. If a beam may snap to another beam, a chain of cheap beams carries support far beyond ceiling spans; the pair rules do not say.
-- Suggest: State that beams snap only to wall, floor and ceiling faces, or give a per-chain cap.
 
 Strong work in this area:
 
@@ -572,47 +286,11 @@ Strong work in this area:
 - Conflicts with: Server-architecture (Technical).md ghost entity protocol (the only cross-boundary state named in Movement (Technical) section 8 is the `FLocomotionView` flags).
 - Suggest: Add a section to Melee (Technical) and Health (Technical) fixing who is authoritative for a hit across a boundary (target's server resolves, attacker's server sends a hit claim with view time), what a ghost carries (hit volumes with a short history, guard phase), and what happens to a claim that arrives after a handoff.
 
-**MV3. A running sprint can be held at full speed while looking straight behind** (High, confirmed)
-- File: [Movement.md](Movement.md), section "Turning and Facing"; [Movement (Technical).md](<Movement (Technical).md>), section 4.1
-- Quote: "it holds through an arc of about a hundred and ten degrees either side of the facing"
-- Problem: Spec says running from something while watching it "is slow and costly", but a sprint already running keeps full speed to 110 degrees off the facing, and the head can turn 80 degrees more. A sprinter whose facing is 100 to 110 degrees off the line of travel, with the head turned, looks directly at a pursuer behind them at full sprint after one slow body turn (about 1,4 s at the 74 degrees a second the sprint radius allows). The tech guide also contradicts itself: the direction factor is "one inside the burst cone" (now 110 degrees) yet "falling to SideSpeedFraction ... at ninety degrees", so which applies between 45 and 110 degrees is undefined.
-- Conflicts with: Movement.md "can break into a sprint only within about forty-five degrees of where they face, so running from something while watching it is slow and costly"
-- Suggest: Keep the 110 degree hold only for the turn-braking calculation, and apply the side and back speed fractions to the actual line of travel off the facing at all times, so a sprint above 45 degrees off the facing drops to the sidestep or backpedal speed.
-
-**MV4. Stamina spend path contradicts itself between the two tech guides** (Medium, reported)
-- File: [Movement (Technical).md](<Movement (Technical).md>), section 5.2; [Melee-combat (Technical).md](<Melee-combat (Technical).md>), sections 4 and 8
-- Quote: "On the owning client the amount is added to the pending saved move and travels in its move data"
-- Problem: Movement (Technical) says costs decided outside the move, "such as the energy a block absorbs", ride in the client's saved move, so a client-chosen amount is trusted (a modified client sends 0). Melee (Technical) section 4 says the opposite: the client "cannot know the energy of a blow it has not yet seen resolved", so the cost arrives as a correction (2,4 per caught blow). Section 8 then routes the block cost through `RequestStaminaSpend` anyway. Both cannot be the mechanism.
-- Conflicts with: Melee-combat (Technical).md section 4 "each caught blow reaches it as a correction"
-- Suggest: Split the API in Movement (Technical): a client-declared spend (jump, own strike) and a server-imposed spend (block, bleed-through) that is applied by the server and sent as a correction. State that the client never supplies the amount for the second kind.
-
-**MV5. Injury caps "carried in the move" cannot be client-originated** (Medium, reported)
-- File: [Movement (Technical).md](<Movement (Technical).md>), section 3
-- Quote: "Any condition that changes in combat, injury caps among them, is carried in the move instead of waiting on the replicated struct"
-- Problem: Moves flow client to server. A wound is decided by the server from a hit the client may not yet have seen, so the client cannot put the new cap in the move it makes at the same index. The only workable form is a server-stamped move index sent in a correction, which is what the replicated struct already does. The claim that this removes the correction burst is not supported by the mechanism described.
-- Conflicts with: Health-and-wounds (Technical).md section 6 ("how the change is carried in the move to avoid a correction burst")
-- Suggest: Say the server stamps the cap with the move index it applies from and sends it with the next response; accept one correction per wound, or let the client apply it predictively from a confirmed-hit event.
-
-**MV8. Head and limb damage numbers do not compose** (Medium, reported)
-- File: [Health-and-wounds.md](Health-and-wounds.md) "The Head"; [Health-and-wounds (Technical).md](<Health-and-wounds (Technical).md>) section 7
-- Quote: "A blow that delivers 150 joules to the head kills outright, whatever health the body had left"
-- Problem: At 1,5 health per joule, a person with the default 100 health dies at about 67 J to the head, so the 150 J rule and the 6 s daze cap (reached at 120 J, a delivered 180 health) never matter below roughly 150 base health, and a 60 J head hit gives a 3 s daze before death. Arm and leg health per joule appear nowhere ("set per body plan"), yet falls and the wolf example depend on them: the 40 J lunge costing 14 health implies 0,35 per joule on the arm, and "13 m kills" only works for legs near 0,22 per joule ((13-4) x 25 x 2 x 0,22 = 100). With 0,35 the kill height would be about 9,7 m.
-- Conflicts with: Movement.md "from about thirteen metres it can kill outright"
-- Suggest: State health per joule for arms and legs in the table, and either lower the head kill rule to a number above the real lethal threshold of the default pool or define it as a share of maximum health.
-
-**MV9. Wound severity thresholds, scratch bleed and grave bleed are missing or contradictory** (Medium, reported)
-- File: [Health-and-wounds.md](Health-and-wounds.md) "Wounds" and "Bleeding"; [Health-and-wounds (Technical).md](<Health-and-wounds (Technical).md>) sections 2, 5, 7
-- Quote: "from a scratch that does nothing but mark the body"
-- Problem: The spec says a scratch does nothing, then says a scratch "clots after about 20 seconds", which implies it bleeds. The tech guide opens a bleed only "at light severity or above" yet tests clotting on scratches and indexes `BleedPerSecond` by all five severities. No grave bleed rate exists (only 0,4 and 1,2). The spec says "deep pierces bleed", the tech guide lets any light pierce bleed. The thresholds (`WoundJoules[4][3]`) that decide light, serious or grave are never given for a person or a wolf, so "a second light cut raises it to serious" and "one bite leaves a light bleed" cannot be built or tested.
-- Conflicts with: Health-and-wounds (Technical).md section 5 "A cut or a pierce at light severity or above opens a bleed"
-- Suggest: Give the person's wound thresholds per kind, the grave bleed rate, and say whether a scratch bleeds (and at what rate) or only marks.
-
-**MV10. Escalating a wound can steal kill credit** (Medium, reported)
-- File: [Health-and-wounds (Technical).md](<Health-and-wounds (Technical).md>), sections 4 and 5
-- Quote: "`DealtBy` of the highest-severity open bleeding wound is the instigator of that death"
-- Problem: A wound holds one `DealtBy`. A second blow of the same kind raises severity ("a light cut met by a second light cut becomes serious"), but the guide does not say whether `DealtBy` is overwritten. If it is, the player who lands the finishing escalation takes loot and the victim's bounty from the player who did the damage; if it is not, a third party gains nothing. Either needs a rule, especially with bounties on killers.
-- Conflicts with: Health-and-wounds.md "A wound remembers who dealt it until it has been treated"
-- Suggest: Keep the first dealer on the record, store each contributor with their share of delivered joules, and credit the kill to the largest contributor still untreated.
+**MV9. Wound severity thresholds per kind and region are not given** (Medium, reported)
+- File: [Health-and-wounds (Technical).md](<Health-and-wounds (Technical).md>) sections 2 and 7
+- Quote: "the other thresholds of a person, and every wolf threshold, are not yet measured"
+- Problem: The scratch and grave bleed rules are settled, but the thresholds (`WoundJoules[4][3]`) that decide light, serious or grave are given only for torso crush (grave at 150 J). The rest, for a person and for a wolf, are missing, so "a second light cut raises it to serious" and "one bite leaves a light bleed" cannot be built or tested.
+- Suggest: Give the wound thresholds per damage kind and region for a person and for a wolf, in the guide's table.
 
 **MV11. Several spec wound effects have no hook in the technical guides** (Medium, reported)
 - File: [Health-and-wounds.md](Health-and-wounds.md) "Wounds"; [Melee-combat (Technical).md](<Melee-combat (Technical).md>) section 9; [Movement (Technical).md](<Movement (Technical).md>) section 9.1
@@ -621,27 +299,6 @@ Strong work in this area:
 - Conflicts with: Movement.md "Severely overweight ... risks a stumble on any real slope"
 - Suggest: Add an arm-wound input to `ComputeDrive` and the ready check, a leg-wound jump failure chance, a burn sting cost, and a non-zero stumble scale on the walk row for the over-limit tiers.
 
-**MV12. Falls pass through armour and ignore mass** (Medium, reported)
-- File: [Health-and-wounds (Technical).md](<Health-and-wounds (Technical).md>) sections 3 and 7; [Movement.md](Movement.md) "Jumping, Crouching, and Falling"
-- Quote: "Falls enter through `ApplyDamage` as crush at each leg's contact point"
-- Problem: `ApplyDamage` runs every worn layer, so greaves, mail leggings and boots stop crush before the fall wounds. The 7 m and 13 m figures hold only for bare legs, and a plate-greaved climber survives drops the spec says kill. The spec does not say armour applies. A flat 25 J per metre per leg also ignores mass: a laden 150 kg character, a wolf and a horse take the same energy, while all strikes elsewhere use mass times speed.
-- Conflicts with: Movement.md "a fall delivers 25 joules of crush to each leg for every metre beyond four"
-- Suggest: Decide in the spec whether armour protects against falls, and scale fall energy by carried mass or body mass relative to a reference.
-
-**MV13. Wolf hears winded breathing across its whole range; the technical guide gives 8 metres** (Medium, reported)
-- File: [Movement (Technical).md](<Movement (Technical).md>) section 9.3; [Creatures/Wolf.md](Creatures/Wolf.md) "Pack Tactics"
-- Quote: "the pack hears the ragged breathing from across its range and closes"
-- Problem: Wolf.md gives a hearing range of 50 m and says a sprinter is "heard across the whole of the wolf's range", but sprint noise is 35 m and breathing is 8 m in Movement (Technical). A winded player 12 m from a circling pack is therefore not marked by breathing, contradicting both Wolf.md and Movement.md's "closes in the moment that player sprints themselves empty". Movement.md also says breathing grows "loud and ragged as the pool runs low", but the tech guide emits it only once winded.
-- Conflicts with: Movement (Technical).md "with a range of 8 metres once a second until it recovers"
-- Suggest: Either raise the breathing range to 25 to 30 m and start it below a stamina threshold, or change Wolf.md and the stealth text to the 8 m figure.
-
-**MV14. The melee tables cannot be reproduced; Actions fixes timings the model says are emergent** (Medium, reported)
-- File: [Melee-combat (Technical).md](<Melee-combat (Technical).md>) sections 3, 9; [Actions.md](Actions.md) "Holding to Act"; [Melee-combat.md](Melee-combat.md) "Weight in Motion"
-- Quote: "It takes 0,35 seconds of wind-up, during which it draws 17 stamina a second, then 0,10 seconds active and 0,30 seconds of recovery"
-- Problem: `BaseTorqueNm`, `TwoHandFactor`, `LimbSpeedCap`, `WindedTorqueFactor`, `BaseStaminaPerJoule` and `TechniqueEfficiency` have no values, so the spec's times to full speed (0,25 s to 0,75 s) and Actions' 0,35 s spear wind-up cannot be checked. Actions gives fixed phase times and a stamina rate per second, while Melee says there are no fixed timings and stamina is "in proportion to the effort", which the tech guide implements per joule. The 0,25 s cancel lockout in Actions is also fixed, but Melee (Technical) section 4.1 says `ReturnToGuard` grows "with what was held".
-- Conflicts with: Melee-combat.md "Melee here is built on those facts rather than on fixed attack timings"
-- Suggest: Give the baseline torque, limb cap and per-joule stamina in a table that reproduces the spec's weapon times, and restate Actions' spear figures as outputs of that model (with the lockout rule matching the tech guide).
-
 **MV15. Ranged combat has no numbers and no technical companion** (Medium, reported)
 - File: [Ranged-combat.md](Ranged-combat.md), all sections; [Melee-combat (Technical).md](<Melee-combat (Technical).md>) section 6.1
 - Quote: "A shot at twenty metres flies almost flat; a shot at a hundred is lobbed"
@@ -649,12 +306,11 @@ Strong work in this area:
 - Conflicts with: Player.md "The muscle behind every strike, how quickly a weapon starts and stops"
 - Suggest: Add a starting table for one light and one war bow and one crossbow (draw weight, arrow mass, speed, energy at 20 and 100 m), rename or extend the stat's description to cover draw, and state that rewind applies at launch only.
 
-**MV16. Armour has no stop energies, weights or noise values and the body model lacks regions its gaps need** (Medium, reported)
-- File: [Armour.md](Armour.md), "Materials Against Blows" and "Coverage and Gaps"; [Health-and-wounds (Technical).md](<Health-and-wounds (Technical).md>) section 2
-- Quote: "the armpits, the inside of the elbow, the back of the knee, the neck below the helm"
-- Problem: Armour names materials and gaps but gives no stop energies per kind, no weights (so "a full harness of plate leaves little room" cannot be checked against the 40 kg base in Prototype-findings), and no armour noise values. The wolf example (14 versus 6,7 health through mail) cannot be reproduced from stated data. The body plan has only head, torso, arms and legs, while Inventory equips gloves, gauntlets and boots and Armour names a neck gap; the region the neck or a hand belongs to is undefined.
-- Conflicts with: Inventory.md "Arms, hands, legs, and feet, for sleeves and vambraces, gloves and gauntlets, trousers and greaves, and boots."
-- Suggest: Add a starting table (weight, per-kind stop joules, blunt share, noise addition) for the five materials, and say hands, feet and neck map to arm, leg and head or torso.
+**MV16. Armour has no stop energies or weights per material** (Medium, reported)
+- File: [Armour.md](Armour.md), "Materials Against Blows" and "Weight, Breath, and Sound"
+- Quote: "A full harness of plate leaves little room for anything else a character might carry before they are over their limit"
+- Problem: Noise values and the placing of neck, hands and feet are settled, but Armour names five materials and gives no stop energy per damage kind and no weight for any of them, so the plate sentence cannot be checked against the 40 kg base in Prototype-findings and the wolf example (14 versus 6,7 health through mail) cannot be reproduced from stated data.
+- Suggest: Add a starting table (weight, per-kind stop joules, blunt share) for the five materials.
 
 **MV17. Player.md stats with no hook in these systems** (Low, reported)
 - File: [Player.md](Player.md) "Stat Point Allocation"; [Health-and-wounds.md](Health-and-wounds.md); [Movement.md](Movement.md) "Noise"
@@ -662,13 +318,6 @@ Strong work in this area:
 - Problem: Fortitude is said to resist head daze, but the daze rule and `ApplyDaze` use only joules. Perception is said to govern hearing faint sounds and blood trails, but Movement.md gives player hearing of other bodies no range, the tech guide drives footstep sound from animation, and the player's blood tracking has no stat rule.
 - Conflicts with: Player.md "How far a character hears faint sounds and how readily they pick out tracks, blood trails, and hidden things"
 - Suggest: Add Fortitude as a daze-duration scale in Health-and-wounds, and give Perception a hearing-range multiplier for gait noise and a blood-trail visibility range.
-
-**MV18. Climb cost and reach disagree with the spec by a little** (Low, reported)
-- File: [Movement (Technical).md](<Movement (Technical).md>) section 6.1; [Movement.md](Movement.md) "Vaulting and Mantling"
-- Quote: "a seventh for one at the full standing reach of the arms"
-- Problem: The spec puts a seventh at the full reach, about 2,2 m for a 1,80 m person. The tech cost line puts a seventh at 200 cm, rising beyond it to about 16 per cent at the 218 cm reach. The spec says "about two metres and a fifth" and a ledge "a little above two metres can still be caught on the jump"; the tech guide uses 2,18 m with no jump bonus and its validation case treats 2,20 m as out of reach.
-- Conflicts with: Movement (Technical).md `CostFullReachHeightCm = 200.f` and validation case "2,20-metre one ... out of reach"
-- Suggest: Set the full-reach cost point at the reach height, and give the jump a bonus that makes the 2,20 m case match the spec's wording.
 
 **MV19. Parry angle and thrust have no input** (Low, reported)
 - File: [Melee-combat (Technical).md](<Melee-combat (Technical).md>) sections 4.1 and 8; [Melee-combat.md](Melee-combat.md) "Directing a Strike"
@@ -698,13 +347,6 @@ Strong work in this area:
 - Conflicts with: Flight.md: "A drained leviathan cannot surge or climb and sinks to a low, labouring drift".
 - Suggest: set an anchored leviathan's drift height floor (it holds its altitude while anchored, paid from a separate anchor upkeep), or make deck mass above a threshold cause a slip. Add the closed-form reserve catch-up.
 
-**TF6. A hired horse can never bolt, though the spec says it bolts at the first serious fright** (Medium, confirmed)
-- File: [Creature-riding (Technical).md](<Creature-riding (Technical).md>), sections 6.1 and 10; [Taming-and-control (Technical).md](<Taming-and-control (Technical).md>), section 2.1
-- Quote: "Above the bolt threshold, a mount whose bond band is weak takes the bolt override."
-- Problem: A Stable bond has fixed strength `StableBondStrength = 0.6f`, above `Hesitant = 0.55f`, so the band is never weak. Section 10 says the timid temperament lowers "its bolt threshold", but the bolt rule is gated on the band, so it never fires.
-- Conflicts with: Creature-riding.md, "Hired Horses": "balking sooner than a well-bonded mount and bolting at the first serious fright".
-- Suggest: gate bolting on temperament as well as band, or set the default stable strength below `Hesitant`.
-
 **TF7. Dive strikes cannot reach a ground target and need a saddle flyers cannot wear** (Medium, reported)
 - File: [Flight (Technical).md](<Flight (Technical).md>), sections 5.3 and 12; [Creature-riding (Technical).md](<Creature-riding (Technical).md>), sections 7.1 and 8.2
 - Quote: "The margin never reaches 1, so no flyer flies a dive into the ground whatever its rider asks."
@@ -730,49 +372,6 @@ Strong work in this area:
 - Quote: "as every wild creature is a persistent individual under Populations and Spawning" versus "Wild creatures are not, until a handler starts taming one"
 - Problem: Section 3.3 relies on a stored `BornAt` for the parental window "the same for every finder", while 8.1 keeps herds as Mass entities with no record until the first care act, and the record comment says found young store "their estimated birth time". If birth time is estimated at promotion, the window is not fixed and can be gamed or re-rolled.
 - Suggest: store a deterministic `BornAt` in the Mass entity (or derive it from spawn time), and say so in both sections.
-
-**TF14. Carriage terrain rules differ between spec and guide, and "several times" is unquantified** (Medium, reported)
-- File: [Saddles-and-carriages.md](Saddles-and-carriages.md), "Roads, Terrain, and Bridges"; [Creature-riding (Technical).md](<Creature-riding (Technical).md>), section 7.4
-- Quote: "mud, deep snow, and bog bring it to a stop" and "Scree, rock, and broken ground are closed to it" (spec); "movement is forbidden on bog, deep snow, scree" (guide)
-- Problem: Mud, rock and broken ground are closed in the spec and absent from the guide's forbidden list; fords and "deep water refused" have no carriage rule in the guide. The load multiplier is "several times 1 on road and firm grass" with no value, so the carriage's capacity advantage cannot be judged or tested.
-- Suggest: list the forbidden surface types identically in both, add fords, and give a reference road factor.
-
-**TF15. A buffalo's goods saddle outcarries a carriage and ignores the road restriction** (Medium, reported)
-- File: [Saddles-and-carriages.md](Saddles-and-carriages.md), "Goods Saddles" and "Carriages"
-- Quote: "the goods saddle of a Large Buffalo holds a cartload and more"
-- Problem: The storage carriage is said to carry "far more than any saddle", and its confinement to roads is what keeps it from erasing distance. If a pack buffalo already carries more than a cartload anywhere, the carriage's advantage and its road cost both disappear.
-- Conflicts with: Saddles-and-carriages.md: "It carries far more than any saddle".
-- Suggest: cap the buffalo's load below a one-horse cart, or restate the carriage's edge as per-team volume.
-
-**TF17. Egg ownership is described two ways and a bystander can take a hatchling** (Medium, reported)
-- File: [Taming-and-control (Technical).md](<Taming-and-control (Technical).md>), section 3.3
-- Quote: "`KeeperId` is the character who last placed or tended it, and it receives the parental bond"
-- Problem: The same section says the egg "becomes a creature bonded to whoever hatches it". Under the KeeperId rule, anyone who tends the egg shortly before hatching takes the bond from the player who raised it, at no cost.
-- Suggest: bond to the tender with the most accumulated care, or the holder at hatching, and say which.
-
-**TF19. Hire timing uses world time while bonds use real time** (Low, reported)
-- File: [Creature-riding (Technical).md](<Creature-riding (Technical).md>), section 10; [Taming-and-control (Technical).md](<Taming-and-control (Technical).md>), section 2.2
-- Quote: "A reference grace period of 24 hours of world time" versus "Clocks are server UTC seconds rather than in-game time"
-- Problem: Hire fees and the grace period run on world time, derived from the cluster clock at an unstated in-game day length, so "24 hours" may be a few real hours.
-- Suggest: state the clock, preferably real seconds as in the taming guide.
-
-**TF20. Breeding and egg-warmth rules are stricter or looser in the guide than the spec** (Low, reported)
-- File: [Taming-and-control.md](Taming-and-control.md), "Parental Bonding"; [Taming-and-control (Technical).md](<Taming-and-control (Technical).md>), section 3.3
-- Quote: "their rest points share one enclosed space"
-- Problem: The spec requires only a shelter meeting four needs (a lean-to counts); the guide requires an enclosed space. For eggs the spec requires "a hearth or brazier in the same space", while the guide accepts any effective temperature at or above `EggWarmthCelsius`, so a warm climate incubates without one.
-- Suggest: align both on one wording.
-
-**TF21. No rule for selling, gifting, lending or sharing a creature** (Low, reported)
-- File: [Taming-and-control.md](Taming-and-control.md); [Creature-riding (Technical).md](<Creature-riding (Technical).md>), section 3.2
-- Quote: "the owner, or the current hirer of a hired horse"
-- Problem: Only the owner can ride. Teams of mixed owners, a friend riding double, a guild mount and trading a tamed beast are undefined, yet a caravan economy needs at least a transfer rule and a mixed-team rule.
-- Suggest: state whether bonds are non-transferable, what a guild may share, and how a mixed-owner team works.
-
-**TF22. Settings called server-overridable are not in Server-settings.md** (Low, reported)
-- File: [Flight (Technical).md](<Flight (Technical).md>), section 8.1; [Taming-and-control.md](Taming-and-control.md), "Parental Bonding"
-- Quote: "an override per server through [Server Settings]"
-- Problem: Server-settings.md has no entry for the thin-air altitude, the gestation, incubation and weaning defaults, the offline floor or the tame budget.
-- Suggest: add a short creatures and flight settings list.
 
 **TF23. Unreal Engine claims to verify (not researched)** (Low, reported)
 - File: [Taming-and-control (Technical).md](<Taming-and-control (Technical).md>) sections 2.1, 7.1, 7.5, 7.6; [Creature-riding (Technical).md](<Creature-riding (Technical).md>) section 4.1; [Flight (Technical).md](<Flight (Technical).md>) section 3
@@ -813,6 +412,25 @@ These findings were decided with the design's author and written into the docume
 - **Combat (MV1, MV6, MV7, MV20, CR1).** Blocking follows the physical model. A knockdown lasts about two seconds and still allows a guard. Under lag the attacker's view decides the hit and the defender's own screen decides the guard. Perception resists charm and glamour.
 - **Taming and mounts (TF1, TF2, TF3, TF4, TF12, TF13, TF16, CR4).** Shelter does not hold a slave bond, and a coerced creature can be chained or penned. An owned creature can be won away only when neglected, in two stages. A Royal Dragon mount comes only from an egg. A panicking mount sheds its packs along its flight, by its kind and its steadiness. There is no count on tamed creatures, bonds of an owner absent for eight weeks release, and a confined creature can starve. A wing-rig descends at a constant angle and costs stamina. A Sandworm casts up a swallowed player's corpse.
 - **Voice and consistency (W12 in part, BS2, BS13, BS14, CR10, CR13, CR14, CR18, AR20).** Combat Skills, Thunder, Nature Growth, Dungeons, the race files, eleven creature story hooks and several single sentences were rewritten. The README pillars are still in the older voice.
+
+## Settled in the design session of 15 November 2026
+
+These findings were decided with the design's author and written into the documents the same day. Each line gives the decision.
+
+- **Bases and land (BD3, BD4).** There are no land claims. A base is kept by its upkeep store and keeps a building-exclusion ring clear around it that grows with its size, and a base that loses its store keeps the ring for the length of the attack plus an hour.
+- **Outskirts plots (BD9).** A plot has a structure limit, and its containers cannot be restricted, so anyone who can reach a chest on a plot can open it.
+- **Guilds, creatures and trade (TF21, TF15, TF17).** Structures and tamed creatures are shared within a guild, and a bond is never traded outside it. A Large Buffalo's goods saddle carries the load of a one-horse cart, and a hatchling bonds to the character who gave it the most care.
+- **NPC buildings (BD1, BD10).** An NPC building is an abstract lot until it takes its first damage, and then becomes real pieces of the building system, so it fails as a player's base does.
+- **Defences (W9, BD8).** There is no burying of storage. Spiked wall-tops stay in the kit as a fitting, and stone cladding is cut.
+- **Melee and wounds (MV8, MV14, MV4, MV11).** A single head blow costing half of maximum health kills outright, and the six-second daze cap belongs to larger bodies. Each weapon has its own speed share, a full war hammer blow to a bare torso wounds gravely without killing, and stagger follows momentum alone. A shield block that staggers its bearer costs stamina dearly, and nothing can be readied while knocked down.
+- **Movement and falls (MV3, MV12).** A sprint holds only within 45 degrees of the facing, and fall energy scales with mass and ignores armour.
+- **Kill credit (MV10).** A death from bleeding or a fall is credited to the largest contributor among the untreated wounds.
+- **Inventory (no finding).** The prototype's inventory findings are accepted and written into a new [Inventory (Technical)](<Inventory (Technical).md>) guide. Belt slots are set by the quality of the belt, the sling is a place of its own, and the inventory figure is lit by neutral studio light.
+- **Region edge and settings (AR3, AR4, AR5, AR16, AR17, AR18, AR19).** The edge of an unavailable region is a mist that thickens and turns a body back on a gentle arc, so it can never pin a fleeing player. Every setting has a server-enforced range, with visual floors for fog, darkness, foliage and shadow.
+- **Subscription and wipes (W10).** Login needs an account with an active subscription on every server, official or community. Wipes exist only as a server setting.
+- **Release scope (W1, BS3, CR5).** If the schedule slips, siege magic and warded stone leave the first release first, and the team size and budget stay parked in the design backlog. The Pixie ships in the first release, and the Highland Dragon and Titan Turtle come later. The Royal Dragon tests nerve, and its display and judgement are written as rules.
+- **Building materials (AR1, AR9, AR10).** Fired brick is laid in English bond, a roof takes its look from its wall material alone, and warded stone resists magic passively and without cost.
+- **Corrections written into the documents (AR2, AR7, AR14, AR21, AR23, AR24, AR25, BD5, BD6, BD7, BD11, BD12, BD13, BD15, BD16, BD17, BD18, BD19, BD20, MV5, MV13, MV18, CR7, CR15, CR16, TF6, TF14, TF19, TF20, TF22).** Course counts, plinths, delivery levels, glow colour, the palette sources, number style, opening offsets, skirt depth, fitting health, repopulation rate, required-function placement, quota rounding, reroll pins, housing validation, upper-storey snapping, fitting weight in thirds, carrier building rights, beam snapping, injury-cap stamping, breathing range, climb reach, the pixie exits, the goblin leader and horn, hired-horse bolting, carriage terrain, the hire clock, egg warmth and the server-setting list were each made to agree.
 
 ## Resolving a finding
 

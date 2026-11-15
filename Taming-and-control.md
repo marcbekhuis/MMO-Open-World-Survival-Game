@@ -20,6 +20,8 @@ Breeding needs the pair to share a suitable shelter, one that meets all four of 
 
 A creature raised this way bonds deeply with its handler, but that trust still has to be kept. Neglected, it reverts to its wild instincts and breaks free.
 
+A hatchling bonds to the character who gave the most care over the whole incubation, not to the last one to tend the egg. Warming it, keeping it sheltered and standing watch over it all add to a handler's share, and a stranger who steps in for the final hours takes nothing from the one who carried it from the start. A young animal found rather than hatched bonds to the handler who has given it the most care by the time it is weaned.
+
 ## Trust Bonding
 
 Trust bonding is the slowest method, and the one that tames a wild creature without harming it. The handler earns the creature's trust over time through consistent care, feeding it properly and keeping it out of needless danger, and goes on nurturing that trust once it is won, because a bond left untended fades.
@@ -39,6 +41,10 @@ Shelter keeps a bond steady, not a creature safe. A shelter stands inside a base
 A slave bond gets no such protection. The pressure behind it keeps draining wherever the creature stands, in the best-stocked shelter or an open field, whether its handler is online or away, until none is left, and the rule that a bond never breaks entirely in its owner's absence belongs to trust and parental bonds alone. A coerced creature left loose when its pressure runs out flees or turns on whoever is near, as described under [Slave Bonding](#slave-bonding), with or without its handler in the world. A handler who must leave therefore restrains the animal first: chained to a tether post or shut in a barred pen, both [placeables of the shelter rules](Building-system.md#shelter-for-creatures). A restrained creature whose pressure has run out cannot flee and cannot reach anyone to attack. It stays where it is held, and it is dangerous to anyone who comes within its reach, so a base that keeps one needs its pens and posts set where no one walks by. When the handler returns they work the pressure back up by coercion, a step at a time, and nothing is restored for free. The road from a slave bond to a trust bond through patient care is unchanged.
 
 Raiders who break into a base meet restrained creatures like any others. They can free one, kill it, or force it into a new bond on the spot, and a freed creature whose pressure has run out acts as any loose coerced creature does.
+
+## Guilds and Bonds
+
+Tamed creatures are shared within a guild, as structures are, under the rule set out in [Guilds and Factions](Guilds-and-factions.md): every member can ride and command the guild's creatures, and a team in harness is simply the guild's animals, whoever first tamed each one. A character in no guild holds bonds alone. A bond never changes hands outside the guild. A tamed creature cannot be sold or given to a player of another guild, and the only creature that is ever rented out is the hired horse of [Creature Riding](Creature-riding.md#hired-horses). A creature changes keepers only through the lapses described above, or through a raid, which is a taking rather than a trade.
 
 ## The Bond in the Saddle
 

@@ -16,7 +16,7 @@ The [Mermaid](../Creatures/Mermaid.md) is the coast's signature predator, workin
 
 [Seabirds](../Creatures/Birds.md) fill the sky above the shore: gulls and terns working the tide line, cormorants drying their wings on the rocks, and the long-winged birds that follow ships out over the water. They are the coast's early-warning system, read the way they are read anywhere else. A cloud of gulls circling one patch of water marks a carcass or a fresh wreck, and a crowd of them fleeing inland ahead of a dark horizon tells a sailor that a storm is coming before the glass does.
 
-Shore life supplies the ambience and the hunting: crabs and shellfish in the pools, seals and sea lions hauled out on the rocks, and shoals of fish running the reef channels. Now and then a [Titan Turtle](../Creatures/Titan-turtle.md) walks down from the inland country and wades into the shallows, a slow hill of shell moving out over the reef flats. Beyond the last reef, the sea belongs to the [Kraken](../Creatures/Kraken.md).
+Shore life supplies the ambience and the hunting: crabs and shellfish in the pools, seals and sea lions hauled out on the rocks, and shoals of fish running the reef channels. After the first release, now and then a [Titan Turtle](../Creatures/Titan-turtle.md) walks down from the inland country and wades into the shallows, a slow hill of shell moving out over the reef flats; the coast's hazards of tide, fog, riptide and the Mermaid's song stand on their own without it. Beyond the last reef, the sea belongs to the [Kraken](../Creatures/Kraken.md).
 
 ## Hazards and Travel
 

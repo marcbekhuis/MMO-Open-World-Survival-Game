@@ -91,7 +91,8 @@ public:
     UPROPERTY(EditAnywhere) float MassKg = 1.1f;
     UPROPERTY(EditAnywhere) float BalanceCm = 15.f;             // centre of mass from the pivot (the hands)
     UPROPERTY(EditAnywhere) float LengthCm = 90.f;
-    UPROPERTY(EditAnywhere) float LimbInertiaKgM2 = 0.15f;      // the arm or limb that moves with it
+    UPROPERTY(EditAnywhere) float LimbInertiaKgM2 = 0.15f;      // the arm or limb that moves with it: how much of the body the blow brings round
+    UPROPERTY(EditAnywhere) float SpeedShare = 1.f;             // share of the limb's top speed this weapon is swung at, 0..1
     UPROPERTY(EditAnywhere) bool  bTwoHanded = false;
     UPROPERTY(EditAnywhere) FGameplayTag Family;                // Weapon.Family.HeavyHammer, .Greatsword, .Dagger; Creature.* for bodies
     UPROPERTY(EditAnywhere) TArray<FRequirement> Requirements;  // section 9: plain values, e.g. Stat.MeleeForce >= 45, Skill.HeavyHammer >= 60
@@ -101,7 +102,7 @@ public:
 };
 ```
 
-The moment of inertia about the hands follows from the definition: the limb's own inertia plus the weapon's mass at its balance point plus the spread of that mass along its length, `I = LimbInertia + m·d² + m·L²/12`. That single number is why a war hammer, with its mass at the end of a long haft, is far slower to start than a sword of half its length and the same mass held close. The target values in the specification's weapon table are what each definition is tuned against.
+The moment of inertia about the hands follows from the definition: the limb's own inertia plus the weapon's mass at its balance point plus the spread of that mass along its length, `I = LimbInertia + m·d² + m·L²/12`. That single number is why a war hammer, with its mass at the end of a long haft, is far slower to start than a sword of half its length and the same mass held close. The two per-weapon figures of the specification are fields of the definition. `LimbInertiaKgM2` is the share of the body the blow brings round: 0,03 for a dagger, which moves little more than the hand, 0,15 for a one-handed weapon, and 0,4 for a two-handed one. `SpeedShare` is the share of the limb's top speed the weapon is driven to, and section 3 caps the speed at that share. The target values in the specification's weapon table are what each definition is tuned against, to within about a fifth, and section 9 gives the starting values and the times they produce.
 
 ## 3. The Strike Simulation
 
@@ -136,7 +137,7 @@ struct FStrikeInput
 };
 ```
 
-Each move integrates the strike with the torque the body can put behind it. Torque accelerates the weapon until it reaches the limb's speed limit; the same torque, reversed, is all that can stop it.
+Each move integrates the strike with the torque the body can put behind it. Torque accelerates the weapon until it reaches the limb's speed limit scaled by the weapon's own `SpeedShare`; the same torque, reversed, is all that can stop it.
 
 ```cpp
 void SimulateStrike(FStrikeState& S, const FStrikeInput& In, const UStrikeDefinition& Def,
@@ -155,7 +156,7 @@ void SimulateStrike(FStrikeState& S, const FStrikeInput& In, const UStrikeDefini
     }
     else if (S.Phase == EStrikePhase::WindUp || S.Phase == EStrikePhase::Swing)
     {
-        const float NewSpeed = FMath::Min(S.SpeedDegS + Accel * Dt, Drive.LimbSpeedCapDegS);
+        const float NewSpeed = FMath::Min(S.SpeedDegS + Accel * Dt, Drive.LimbSpeedCapDegS * Def.SpeedShare);
         OutWork.DriveJoules += KineticJoules(Inertia, NewSpeed) - KineticJoules(Inertia, S.SpeedDegS);
         S.SpeedDegS = NewSpeed;
     }
@@ -196,11 +197,11 @@ struct FStrikeBodyEffect
 };
 ```
 
-The strike's drive and braking work become the move's stamina spend, so a swing never needs the movement guide's `RequestStaminaSpend` path, which remains for costs decided outside the move, such as the energy a block absorbs (section 8). The body's velocity along the swing direction is added to the contact speed at impact (section 7), which is how a running blow lands harder and how a mounted charge in [Creature Riding (Technical)](<Creature-riding (Technical).md>) turns the mount's speed into force.
+The strike's drive and braking work become the move's stamina spend, a client-declared spend of the kind the movement guide's [`RequestStaminaSpend`](<Movement (Technical).md#52-spending-from-outside-the-move>) describes for the body's own actions, so a swing never needs a separate request. The other kind, a server-imposed spend such as the energy a block absorbs (section 8), is decided by the server and never by the client. The body's velocity along the swing direction is added to the contact speed at impact (section 7), which is how a running blow lands harder and how a mounted charge in [Creature Riding (Technical)](<Creature-riding (Technical).md>) turns the mount's speed into force.
 
 AI-controlled creatures run the same sub-step on the server only, as their movement does.
 
-A stamina cost decided by the server, such as the energy a block absorbs, is the exception that costs something. The owning client cannot know the energy of a blow it has not yet seen resolved, so each caught blow reaches it as a correction, and in networked tests at 150 milliseconds a caught blow cost the owner 2,4 corrections on average, the burst any server-decided stamina change produces, while unguarded hits cost none. Such a cost stays acceptable only while it is predictable, so the guard of section 8 is a held action in the slot with a defined stamina rule rather than a facing test.
+A stamina cost imposed by the server, such as the energy a block absorbs, is the exception that costs something. The owning client cannot know the energy of a blow it has not yet seen resolved, so it never supplies the amount: the server applies the spend to the defender's pool and each caught blow reaches the owning client as a correction carrying the new stamina, and in networked tests at 150 milliseconds a caught blow cost the owner 2,4 corrections on average, the burst any server-decided stamina change produces, while unguarded hits cost none. Such a cost stays acceptable only while it is predictable, so the guard of section 8 is a held action in the slot with a defined stamina rule rather than a facing test.
 
 ### 4.1 The Action Slot
 
@@ -274,7 +275,7 @@ A hotbar press travels as a sequence number and a slot index, and the sequence c
 
 Many actions neither move the body nor spend stamina: eating, binding a wound, readying an item, holding a guard. A wrong slot would then show as no position or stamina error at all, and a client whose ration the server refused would eat on its screen without a correction. Every move therefore carries, besides the held buttons and the hotbar request, an `FActionSummary` of the slot after the move: the running action, its phase, the item in hand and its charges. The server compares it with its own slot and, on any mismatch, corrects the owning client with the whole slot state, which the client replays from. In networked tests at 150 milliseconds, readying a bandage from the belt pouch took 0,39 seconds against a planned 0,42 and binding the wound took 3,98 seconds against 4, with client and server logging both at the same move times and no correction beyond the seven the run cost before the bandage became an action.
 
-Each action kind also supplies the body effect of the move, extending `FStrikeBodyEffect` to every action: a consume caps the gait at the travelling role, a ready of a heavy item slows the turn while it comes round, and a cast reads its limits from the spell. The effect applies to the move that carries the action and to no other: the highest gait, the turn rate and the stamina an action spends come from its own `FActionState` inside that move, never through the replicated movement conditions, which the server decides and which reach the client late. Readying an item takes a time computed from its mass and the container it comes from, a hand slot, a belt pouch, a back sling, or the inside of a pack, so the inventory's layout is what makes an item quick or slow to reach.
+Each action kind also supplies the body effect of the move, extending `FStrikeBodyEffect` to every action: a consume caps the gait at the travelling role, a ready of a heavy item slows the turn while it comes round, and a cast reads its limits from the spell. The effect applies to the move that carries the action and to no other: the highest gait, the turn rate and the stamina an action spends come from its own `FActionState` inside that move, never through the replicated movement conditions, which the server decides and which reach the client late. Readying an item takes a time computed from its mass and the container it comes from, a hand slot, the belt pouch, the sling, or the inside of a pack, so the inventory's layout is what makes an item quick or slow to reach.
 
 The slot replicates its kind, definition, and progress band to other clients alongside the strike view, so an onlooker sees a fighter lower their guard to drink, and a creature's own actions run through the same slot on the server.
 
@@ -292,7 +293,9 @@ Targets are rewound. The attacker swung at what their client showed them, which 
 
 The rewind decides one question only: whether the strike connects. Whether the blow was guarded is judged by when the defender raised the guard on their own screen, stamped by the defender's client and checked by the server, with a short grace equal to the tolerated latency. A guard raised in time on the defender's side therefore counts even if the attacker's view had not yet shown it, and a parry's window is judged the same way (section 8). The consequence is accepted: a blow sometimes turns out blocked or parried a moment after it seemed to land on the attacker's screen, because the confirmation arrives with the defender's timing already applied.
 
-Armour pieces carry hit volumes of their own, and once swept hit volumes exist they are finer than a body region. The body regions are the boxes defined in [Health and Wounds (Technical)](<Health-and-wounds (Technical).md>), and a region on its own is either covered or not, which cannot express the gaps that [Armour](Armour.md#coverage-and-gaps) describes. Each piece therefore adds gap volumes where its cover stops, the armpit and the back of the knee among them, and a sweep that meets a gap volume resolves against the layers beneath the piece instead of against the piece. Flanking attackers show why this matters: a wolf pack's lunges meet a standing body on its side, so they land on the arms and the armpit gap far more often than on the torso.
+The volumes a strike is swept against are capsules in the target's own body space, one set for each posture, as [Health and Wounds (Technical)](<Health-and-wounds (Technical).md#2-body-plans-and-regions>) section 2 defines them: standing, crouched, and downed for a person, with sixteen capsules to a set. The server reads the set for the posture the body is in and never a skeleton, because a dedicated server does not pose a body nobody renders. A downed body is struck as lying down.
+
+Armour covers volumes, not regions, and a volume is either covered by a piece or not, as [Armour](Armour.md#coverage-and-gaps) lists piece by piece. The gaps a piece leaves, the neck, the armpits, and the knees, are volumes of their own, and a sweep that meets a gap volume resolves against the layers beneath the piece instead of against the piece. A sweep meets the outermost capsule first, and capsules are rounder than a body, so a gap that sits flush with the chest would never be found by the first contact. A gap therefore counts when the blade's path reaches it within 2 centimetres of further travel after the first contact, a starting value: a thrust aimed at an armpit under a mail hauberk reaches the flesh beneath, and a blow on the outer chest stays on the mail. Flanking attackers show why this matters: a wolf pack's lunges meet a standing body on its side, so they land on the arms and the armpit gap far more often than on the torso.
 
 ### 6.1 Projectiles
 
@@ -319,7 +322,7 @@ FImpactResult ResolveImpact(const FStrikeState& S, const UStrikeDefinition& Def,
     if (Target.AlignmentCos < M.GlanceAlignmentCos && EnergyJ < M.GlanceBreakJoules)
     {
         R.Outcome = EImpactOutcome::Glance;                  // light blows skid off hard surfaces
-        R.DeliveredJ = EnergyJ * M.GlanceShare;
+        R.DeliveredJ = FMath::Min(EnergyJ * M.GlanceShare, UnglancedDeliveryJ(EnergyJ, M));   // never more than the same blow unglanced
     }
     else if (EnergyJ <= M.StopJoules)
     {
@@ -338,6 +341,8 @@ FImpactResult ResolveImpact(const FStrikeState& S, const UStrikeDefinition& Def,
     return R;
 }
 ```
+
+`UnglancedDeliveryJ` is the delivery of the two branches below the glance test, `EnergyJ * M.Absorption` up to the stop energy and `M.StopJoules` above it. The glance rule is the same continuity requirement the armour layers carry, applied at the glance break: just under the break a glance delivers its share of the blow, just over it the stop branch delivers its absorption share, which can be the smaller of the two, so a blow that grew could deliver less. Both terms of the minimum grow with the blow, so their minimum does too, and crossing the break can only add. A test sweeps every material and region kind from 0 to 600 joules in one-joule steps at three angles and fails if the delivered energy ever falls as the blow grows; in the prototype it finds no fall.
 
 The impact table is project data, one row per strike region kind and target material: flesh, hide, mail, plate, wooden shield, metal shield, wood, earth, and stone. Each row holds the alignment below which a blow glances, the energy that breaks through a glance anyway, the energy the material stops, how much of a stopped blow it absorbs, how rigid it is, and whether an edge can bite and stick. Physical materials on character hit volumes, armour pieces, shields, building pieces, and world geometry name the row. An item's condition, as [Inventory](Inventory.md#wear-and-repair) defines it, scales the lookup: a dull edge lowers the glance threshold it beats and the energy it delivers, and a worn armour piece lowers the energy it stops.
 
@@ -375,11 +380,22 @@ void ApplyLayer(const FArmourLayerRow& L, FDeliveredEnergy& InOut, float& WearOu
 
 The reason is a bug class, not a style choice. A first draft that followed the table's shape, with a blow either stopped or carried through, made it hurt less to be hit harder: on mail a cut of 120 joules passed 72 joules of crush, while one of 121 joules passed 1, because the larger blow crossed the stop threshold and was handled by the carry-through branch. Taking up to the stop energy and letting the remainder through removes the cliff. Every material therefore needs a test that sweeps blow energy upward in small steps for each damage kind and fails if the total delivered energy ever falls as the blow grows. In networked tests a wolf's lunge of 40 joules cost a person 14 health on a bare arm and 6,7 in a mail hauberk, and the mail took a little less each lunge as it wore.
 
-The result goes three ways. The delivered energy and damage kind go to the target's vitals, where [Armour](Armour.md) and [Health and Wounds](Health-and-wounds.md) turn them into injury, or to the [Building System (Technical)](<Building-system (Technical).md>) damage path for a building piece, where crushing is what stone fears. The recoil momentum goes back to the attacker's strike and body: a stop sets the strike into its recoil phase, and a large recoil staggers the attacker through the movement component. The target push goes to the target's body against its mass and its brace, as a stagger or a knockback. A bite holds the strike in place until the wielder's next input works it free, at a stamina cost, and a carry-through continues the sweep with the strike's speed reduced.
+The result goes three ways. The delivered energy and damage kind go to the target's vitals, where [Armour](Armour.md) and [Health and Wounds](Health-and-wounds.md) turn them into injury, or to the [Building System (Technical)](<Building-system (Technical).md>) damage path for a building piece, where crushing is what stone fears. The recoil momentum goes back to the attacker's strike and body: a stop sets the strike into its recoil phase, and a large recoil staggers the attacker through the movement component. The target push goes to the target's body as a stagger or a knockdown by the bands of section 7.1. A bite holds the strike in place until the wielder's next input works it free, at a stamina cost, and a carry-through continues the sweep with the strike's speed reduced.
+
+### 7.1 Push, Stagger, and Knockdown
+
+Stagger and knockdown follow momentum alone. The push a body takes is `TargetPushMomentum` divided by the body's mass, as a speed, and it is compared with two bands; neither the blow's energy nor its weapon enters, and the brace enters only through the guard's own momentum share (section 8).
+
+| Band | Starting value | Result |
+|---|---|---|
+| Stagger | push of 30 cm/s | Half a second off balance; the action in progress, a run included, is broken |
+| Knockdown | push of 400 cm/s | The body is thrown down, section 8.1 |
+
+A push inside the stagger band is spent by the feet within one step, so it appears only as the stagger. The prototype's figures for an 80-kilogram person, all unguarded: a spear thrust at 5,5 metres a second with 5 kilograms behind it delivers 75,6 joules to bare flesh and 45,4 through a mail hauberk and pushes the body at 33 centimetres a second, so it staggers; a full war hammer blow of about 160 joules pushes it at about 40, so it staggers and does not throw; a knife cut pushes it less than 30 and does not stagger. A wolf's lunge at the sprint's 9,5 metres a second, with 45 to 60 kilograms behind it, pushes the same person at 530 to 710 centimetres a second, past the knockdown band, which is the lunge's purpose in the pack's tactics.
 
 ## 8. Blocking and Parrying
 
-A guard is a pose with its own volume: a shield, or a weapon held across the body, swept like any other region as it moves into place, at a speed limited by its own weight. A strike that meets a guard is resolved against the guard's material like any other contact. When it is stopped, the energy the guard absorbs is charged to the defender's stamina through the movement guide's `RequestStaminaSpend`, scaled by the shield's efficiency, and the push goes to the defender's body as a stagger whose size grows with the blow's momentum against the defender's brace. A defender whose stamina cannot pay the whole cost has their guard broken, and the rest of the energy passes through.
+A guard is a pose with its own volume: a shield, or a weapon held across the body, swept like any other region as it moves into place, at a speed limited by its own weight. A strike that meets a guard is resolved against the guard's material like any other contact. When it is stopped, the energy the guard absorbs is charged to the defender's stamina as a server-imposed spend, scaled by the shield's efficiency: the server applies it to the pool and the owning client learns of it in a correction, and the client never supplies the amount (section 4). The push goes to the defender's body by the bands of section 7.1, reduced to the share of the blow's momentum the guard passes on. A defender whose stamina cannot pay the whole cost has their guard broken, and the rest of the energy passes through.
 
 The flat values below are the prototype's interim values for creature attacks. They stand in until the blocking simulation described above exists and are not the design, which is the physical model of [Melee Combat](Melee-combat.md#when-a-strike-lands): the cost of a block is the energy of the blow, a shield's weight and size decide what it takes and how quickly it arrives, and a guard that cannot pay breaks. Until then a brace is decided by the guard's state and not by facing alone.
 
@@ -394,13 +410,25 @@ The flat values below are the prototype's interim values for creature attacks. T
 
 The same guard applies to bites and to a deer's antler strike. Facing the attacker without a raised guard braces nothing: in networked tests at 150 milliseconds every lunge that landed on an unguarded player knocked it down (five of five). With the guard held towards the front of a wolf pack and the player never turning, four of seven landed lunges came from within the 60 degrees and were braced, and three came from outside it and knocked the player down and broke the guard, because the pack lunges from 50 to 110 degrees off the view by design. Turning the guard to the tell stays the player's part.
 
+A shield is the physical model in place of those interim values. The wooden shield's face is three upright capsules in front of the chest, raised from the lowered position in about a third of a second and met by the sweep before the body. Its starting values are:
+
+| Rule | Starting value |
+|---|---|
+| Blunt energy stopped without recoil | up to 400 J; nothing of it reaches the body |
+| Stamina cost of a held blow | 0,2 per joule, so a full war hammer blow of about 160 J costs about 32 of 100 |
+| Share of the blow's momentum passed to the defender | 80 %, so a held hammer pushes an 80-kilogram person at about 32 cm/s, inside the stagger band, and a held spear thrust at about 26 cm/s does not stagger |
+| A blow the defender cannot pay for | the guard breaks and the unpaid share of the energy goes through to the body |
+| Cut and pierce rows of the wooden shield, and the metal shield | untuned; the prototype has measured blunt blows only |
+
+The 80 % keeps a braced defender nearly as exposed to the push as an unbraced one, which is deliberate: a shield saves the body from the blow's energy, and a heavy blow still costs the defender their footing.
+
 A parry is a guard met within a short window of its own motion, angled across the incoming blow. It does not absorb the blow; it changes its direction, at a cost proportional to the momentum component it turns aside, and hands the attacker's strike a plane deflection through the same drag channel the mouse uses. A parried heavy strike therefore keeps most of its speed and carries on past the defender, and a light sword can turn a hammer, but a parry made too early or too late is simply a guard in the hammer's path. The parry window is measured against the defender's own timeline in the same way as the guard: the moment the defender's client began the parry motion, with the grace of section 6, decides whether it met the blow in time, so a parry that was on time on the defender's screen counts even when the attacker's view had not yet shown it.
 
 ### 8.1 Knockdown
 
-Knockdown is a state of the character's body, entered when the target push of an impact (section 7) beats what the stance can take. The push is weighed against the brace, the defender's stance, stamina and current action, and a guard that can pay for the blow keeps the push below the threshold; a broken guard, an unbraced stance, exhaustion, or an action in progress lower the threshold, and a stagger is the result when the push is large enough to break the action but not to throw the body. The same comparison runs for creatures with their own mass, so weight alone decides which bodies are thrown by which blows.
+Knockdown is a state of the character's body, entered when the push of an impact (section 7.1) reaches the knockdown band, and a stagger is the result when it reaches only the stagger band. The push is the blow's momentum over the body's mass, after the share a guard passes on, and nothing else lowers or raises the bands: a broken guard lets the unpaid share of the blow through and so adds to the push, but there is no separate stance, exhaustion, or action term. The same comparison runs for creatures with their own mass, so weight alone decides which bodies are thrown by which blows.
 
-A knocked-down character stays down for about two seconds, a default a server may override. While down they cannot start a strike, cast, or ready an item; the action slot of section 4.1 refuses those, and any strike or cast in progress is already broken by the fall. They can raise a guard and roll aside, which the same slot accepts. Getting up is an action of its own with a short duration and is broken like any other action by a stagger or a further knockdown, which returns the character to the ground for a fresh span.
+A knocked-down character stays down for about two seconds, a default a server may override. While down they cannot start a strike or a cast, and nothing can be readied: the action slot of section 4.1 refuses every `Ready` action, whether the item comes from the hands, the belt, the sling, or the pack, and any strike or cast in progress is already broken by the fall. The slot accepts a guard and nothing else except the getting up that ends the state. Getting up is an action of its own with a short duration and is broken like any other action by a stagger or a further knockdown, which returns the character to the ground for a fresh span.
 
 ## 9. Strength, Stamina, and Technique
 
@@ -419,6 +447,20 @@ FStrikeDrive ComputeDrive(const UStrikeDefinition& Def, const FCharacterStats& S
     return D;
 }
 ```
+
+The starting values come from the prototype's runs, for a character of ordinary strength and handling, and a server may override every one of them.
+
+| Value | Starting value | Status |
+|---|---|---|
+| `BaseTorqueNm` at ordinary Melee Force, one hand | 19 N·m; `TwoHandFactor` 2, so 38 N·m with two hands | Measured; the curve over Melee Force is untuned |
+| `LimbSpeedCap` at ordinary Handling | 1100 degrees a second | Measured; the curve over Handling is untuned |
+| `LimbInertiaKgM2` | 0,03 dagger, 0,15 one hand, 0,4 two hands | Measured |
+| `SpeedShare` | 0,6 knife, 0,7 war hammer; 1,0 for the arming sword, spear, and greatsword | The first two measured in play; the three 1,0 are the unscaled runs and untuned |
+| `BaseStaminaPerJoule` | 0,32 stamina for each joule of drive and braking | Measured |
+| `BrakeFraction` | 0,8 | Carried over from the sketch above; untuned |
+| `WindedTorqueFactor`, `TechniqueEfficiency` | none yet | Untuned |
+
+Time to full speed is the limb's inertia times the target speed over the torque, so the share scales it directly. Against the specification's table the prototype reaches full speed in 0,02 seconds with the knife (0,03 at a full share), 0,26 with the arming sword, 0,33 with the spear thrust, which is limited by its 42 newtons a hand up to 5,5 metres a second with 3 kilograms of arms behind it, 0,55 with the greatsword, and 0,63 with the war hammer (0,90 at a full share). The targets are almost at once, a quarter, a third, two thirds, and three quarters of a second: the greatsword is 18 % fast and the hammer 16 % fast, both inside the fifth the specification allows, and no single two-handed limb inertia would bring both closer, because the greatsword would need a heavier arm than the hammer. At the measured stamina rate a dagger stopped anywhere costs under 4 of 100, and a greatsword checked late in its swing costs 69 and runs on to the end of its arc. A full war hammer blow at the 0,7 share carries about 160 joules; at a full share it carried 327, enough to kill an unarmoured person with one blow to the chest, and played the swing at about three times the pace of its clip.
 
 A weapon's requirements are enforced when it is readied, as a ready action of section 4.1. Each requirement is a plain value, a stat or a skill rank and the minimum it must reach, and the server refuses the ready when any one of them is not met. A weapon that fails the check can be carried, traded, and stored like any item, but it never enters the strike simulation. There are no tiers: each item's values are authored for that item. Above its requirements the torque curve rises smoothly with Melee Force, and Handling raises the limb's speed cap, which is what light weapons are limited by, so Melee Force rewards heavy weapons and Handling rewards light ones without either stat touching the other's weapons directly. Spells carry requirements in the same form, Spell Power and the ranks of their prerequisite spells, checked when a cast action begins, which is the rule [Player Progression](Player.md#requirements-and-commitment) sets for both. Technique from the [Combat Skills](Skills/Combat.md) enters as three bounded factors: stamina efficiency, a tighter glance alignment threshold in the impact table lookup, and a shorter recover phase. None of them touches inertia.
 
@@ -440,7 +482,12 @@ The first question for the prototype is how much drag a light weapon can allow b
 | A dagger strike is begun, feinted, and redirected twice. | Each stop and turn is near-instant and costs almost no stamina. |
 | A greatsword strike is checked early in its wind-up, and another near the end of its swing. | The early check is cheap and quick; the late one costs most of a stamina pool and the blade still travels a long way before it stops. |
 | A sword cut lands on a plate breastplate at a poor angle. | The blow glances, delivers little energy, and the sword recovers quickly. |
-| A war hammer is brought down on a raised wooden shield. | The block holds, the defender is staggered and charged stamina for the energy absorbed, and the hammer's momentum is not reflected back as recoil. |
+| A war hammer is brought down on a raised wooden shield. | The block holds with no recoil and none of the energy reaching the body; the defender is charged about 32 of 100 stamina for the 160 joules caught and is pushed at about 32 cm/s, which staggers. |
+| A blunt blow of 390 joules is brought down on the same shield by a fighter with 50 stamina. | The shield could stop it, but the cost of 78 stamina exceeds the pool; the guard breaks and the 140 joules the stamina could not cover go through to the body. |
+| A full war hammer blow of about 160 joules lands on an unarmoured torso, then a second. | The first leaves a grave wound and a stagger and does not kill; the second kills. Only a blow to the head kills in one. |
+| A spear thrust, then a knife cut, land on an unguarded person. | The thrust pushes at 33 cm/s and staggers for half a second, breaking the run; the knife cut pushes less than 30 and does not. |
+| Delivered energy is swept from 0 to 600 J in one-joule steps for every material and region kind at three angles. | It never falls as the blow grows, including across the glance break. |
+| A spear thrust is aimed at the armpit of a mail wearer standing with the arms down. | The path reaches the gap volume within 2 cm of its first contact with the mail, so the blow resolves against the gambeson and flesh beneath; the same thrust at the outer chest stays on the mail. |
 | A war hammer misses and strikes a stone wall. | It stops dead; the attacker recoils and staggers, and the client shows the impact at once. |
 | A felling axe bites into a door. | It sticks and must be worked free with a further input and a stamina cost. |
 | A player on 150 ms latency lands a sword cut on a sidestepping opponent who was in the blade's path on the attacker's screen. | The server, rewinding the target to the attacker's view time, confirms the hit. |
@@ -453,6 +500,7 @@ The first question for the prototype is how much drag a light weapon can allow b
 | A player is staggered by a hammer blow halfway through eating. | The meal ends as broken, the share already eaten takes effect, and nothing new can begin until the hands return to guard. |
 | A player readies a bandage from a belt pouch, then the same bandage from inside their pack. | The pouch takes a moment; the pack takes several seconds with both hands busy. |
 | A Minotaur's swipe begins while a player watches. | The slow wind-up is visible on every client at the same arc position the server simulates; stepping in before the swing gathers speed meets a weak blow. |
+| A knocked-down player presses the key of a torch on the belt, then raises a guard. | The ready is refused for every source, hands, belt, sling, or pack; the guard is accepted. |
 | A winded fighter swings a greatsword. | The wind-up is slower than when fresh and the strike lands with less energy at the same point in its arc. |
 
 ## 13. Further Reading

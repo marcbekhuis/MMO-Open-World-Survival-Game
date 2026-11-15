@@ -45,11 +45,14 @@ Clients never run any of it. They receive the health a player may see, the visib
 
 ## 2. Body Plans and Regions
 
-Each species and each player body carries a body plan: a list of regions, every one a box in the body's own space.
+Each species and each player body carries a body plan: a list of regions, which carry the health cost and the wound thresholds, and a set of hit volumes for each posture, which say where on the body a contact falls. A volume is a capsule in the body's own space and names the region it belongs to.
 
 ```cpp
 UENUM()
 enum class EBodyRole : uint8 { Head, Torso, Arm, Leg };
+
+UENUM()
+enum class EPosture : uint8 { Standing, Crouched, Downed };
 
 UENUM()
 enum class EDamageKind : uint8 { Cut, Pierce, Crush, Burn };
@@ -61,10 +64,30 @@ struct FBodyRegion
 
     UPROPERTY(EditAnywhere) FName      Name;                  // "Head", "ForelegLeft"
     UPROPERTY(EditAnywhere) EBodyRole  Role = EBodyRole::Torso;
-    UPROPERTY(EditAnywhere) FBox       BoxCm;                 // in body space, centimetres
     UPROPERTY(EditAnywhere) float      HealthPerJoule = 0.5f;
     UPROPERTY(EditAnywhere) FName      NaturalArmourMaterial; // names a row of the impact table
     UPROPERTY(EditAnywhere) float      WoundJoules[4][3] = {};  // per damage kind: light, serious, grave thresholds
+};
+
+USTRUCT()
+struct FBodyVolume
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere) FName  Name;                  // "UpperTorso", "ArmpitLeft", "KneeRight"
+    UPROPERTY(EditAnywhere) uint8  RegionIndex = 0;       // the region whose cost and wounds this volume uses
+    UPROPERTY(EditAnywhere) FVector StartCm;              // capsule axis in body space, centimetres
+    UPROPERTY(EditAnywhere) FVector EndCm;
+    UPROPERTY(EditAnywhere) float  RadiusCm = 5.f;
+    UPROPERTY(EditAnywhere) bool   bArmourGap = false;    // a gap where armour stops: the neck, the armpits, the knees
+};
+
+USTRUCT()
+struct FBodyVolumes
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere) TArray<FBodyVolume> Set;      // sixteen for a person
 };
 
 UCLASS()
@@ -73,13 +96,23 @@ class UBodyPlan : public UPrimaryDataAsset
     GENERATED_BODY()
 public:
     UPROPERTY(EditAnywhere) TArray<FBodyRegion> Regions;
+    UPROPERTY(EditAnywhere) TMap<EPosture, FBodyVolumes> Volumes;   // one set of capsules per posture
     UPROPERTY(EditAnywhere) float MaxHealth = 100.f;          // players: from the Health stat; creatures: species and size
 };
 ```
 
-The regions are boxes, not bones, for the reason the creature attack shapes already follow (see the [Taming and Control (Technical)](<Taming-and-control (Technical).md#21-species-data>) body group): a dedicated server does not animate the skeleton of a body nobody renders, so a bone's position on the server is the reference pose and not where the head is on the client. A box in body space moves rigidly with the actor and is the same on the server and on every client, so a hit resolved on the server lands where the victim's body was. The region a head box belongs to is also what the specification's helmet and gap rules key on.
+The hit volumes are capsules in body space, not bones, for the reason the creature attack shapes already follow (see the [Taming and Control (Technical)](<Taming-and-control (Technical).md#21-species-data>) body group): a dedicated server does not animate the skeleton of a body nobody renders, so a bone's position on the server is the reference pose and not where the head is on the client. The server never reads a skeleton: each posture's set is baked when the content is built, from the bone positions of an idle, a crouching idle, and a prone idle, and a capsule in body space moves rigidly with the actor, so it is the same on the server and on every client and a hit resolved on the server lands where the victim's body was. A person has sixteen capsules in each set: the head, the neck, the upper torso, the belly, and on each side the armpit, the upper arm, the forearm, the thigh, the knee, and the shin. The neck, the armpits, and the knees are the armour gaps. The armpit gap sits between the arm and the chest and not along the arm, because a first placement along the arm made the outer shoulder of a mail wearer count as the gap. The prototype does not yet draw a knocked-down body lying down, so for now a downed body is struck as lying while it is seen standing.
 
-A region carries its own health cost per joule, which is how the head costs three times the torso; its own natural armour, a material row name that stands for hide, scale, shell, or bare skin; and the energy at which each damage kind first leaves a light, serious, or grave wound there.
+Hands, feet, and the neck have no capsules of their own. A hand is the end of the forearm capsule and a foot the end of the shin capsule, so a blow to either uses the arm's or the leg's region. The neck belongs to the head region, so its cost and daze are the head's.
+
+| Region | Volumes |
+|---|---|
+| Head | head, neck |
+| Torso | upper torso, belly, both armpits |
+| Arm (each side) | upper arm, forearm |
+| Leg (each side) | thigh, knee, shin |
+
+The region a head capsule belongs to is also what the specification's helmet and gap rules key on. A region carries its own health cost per joule, which is how the head costs three times the torso; its own natural armour, a material row name that stands for hide, scale, shell, or bare skin; and the energy at which each damage kind first leaves a light, serious, or grave wound there.
 
 ## 3. From Hit to Injury
 
@@ -94,27 +127,35 @@ struct FDamageEvent
     float        EnergyJ = 0.f;           // as delivered by the impact, before this body's armour
     EDamageKind  Kind = EDamageKind::Cut;
     FVector      ContactPointBody;        // in body space
-    TWeakObjectPtr<AActor> Instigator;
+    TWeakObjectPtr<AActor> Instigator;    // empty for a fall or a hazard with no attacker
+    bool         bIgnoresArmour = false;  // a fall: worn armour and natural armour are skipped
 };
 ```
 
-The component finds the region whose box contains the contact point, and the nearest box when the point lies on a seam. The energy then meets the armour layers from the outside in: each worn piece covering the region, then the region's natural armour. Each layer is a row of the same impact table that Melee Combat defines, so this guide does not restate how a layer stops or passes energy; what leaves the innermost layer is the energy that reached the body.
+The component finds the capsule of the body's current posture that the contact point lies in, and the nearest capsule when the point lies on a seam, and reads the region the capsule names. The energy then meets the armour layers from the outside in: each worn piece covering that capsule, then the region's natural armour. A gap capsule is covered by no piece, so the layers beneath resolve it. Each layer is a row of the same impact table that Melee Combat defines, so this guide does not restate how a layer stops or passes energy; what leaves the innermost layer is the energy that reached the body. A fall skips every layer: its energy is already what the legs take, and a greave, a mail legging, or a boot does not spare them.
 
 ```cpp
 void UVitalsComponent::ApplyDamage(const FDamageEvent& E)
 {
-    const FBodyRegion* R = Plan->FindRegion(E.ContactPointBody);
+    const FBodyVolume* V = Plan->FindVolume(Posture, E.ContactPointBody);
+    const FBodyRegion* R = &Plan->Regions[V->RegionIndex];
     float J = E.EnergyJ;
-    for (const FArmourLayer& L : LayersCovering(*R))          // outside in
-        J = L.Pass(E.Kind, J);                                 // glance, stop, or carry through
-    J = R->NaturalArmour().Pass(E.Kind, J);
+    if (!E.bIgnoresArmour)
+    {
+        for (const FArmourLayer& L : LayersCovering(*V))      // outside in
+            J = L.Pass(E.Kind, J);                             // glance, stop, or carry through
+        J = R->NaturalArmour().Pass(E.Kind, J);
+    }
 
-    Health -= J * R->HealthPerJoule;
+    const float Cost = J * R->HealthPerJoule;
+    Health -= Cost;
     RaiseWound(*R, E.Kind, J, E.Instigator);                   // section 4
     if (R->Role == EBodyRole::Head) ApplyDaze(J);              // 0.05 s per joule, capped
-    if (Health <= 0.f || (R->Role == EBodyRole::Head && J >= HeadKillJoules)) Die(E.Instigator);
+    if (Health <= 0.f || (R->Role == EBodyRole::Head && Cost >= HeadKillShare * Plan->MaxHealth)) Die(E.Instigator);
 }
 ```
+
+The head-kill rule is a share of the body's maximum health, not an energy: a blow to the head whose cost reaches `HeadKillShare` of `MaxHealth` kills at once, whatever health the body had left. Section 7 gives the default and what it means for a person.
 
 Death is immediate at zero health. There is no downed state to model, and the killing blow is resolved by the finisher rules of [Combat Skills](Skills/Combat.md#brutality-and-finishers) from the same region and energy. The instigator is stored with the death so the full-loot and bounty rules see who caused it.
 
@@ -135,20 +176,29 @@ struct FWound
     UPROPERTY() EDamageKind     Kind = EDamageKind::Cut;
     UPROPERTY() EWoundSeverity  Severity = EWoundSeverity::Scratch;
     UPROPERTY() double          DealtAtServerTime = 0.0;
-    UPROPERTY() TWeakObjectPtr<AActor> DealtBy;     // kept until treated
+    UPROPERTY() TArray<FWoundContribution> Contributions;   // every attacker's share of the energy delivered; kept until treated
     UPROPERTY() bool            bTreated = false;
+};
+
+USTRUCT()
+struct FWoundContribution
+{
+    GENERATED_BODY()
+
+    UPROPERTY() TWeakObjectPtr<AActor> Attacker;
+    UPROPERTY() float                  DeliveredJ = 0.f;    // summed over every blow of this attacker that reached this wound
 };
 ```
 
-`RaiseWound` picks the severity the delivered energy earns from the region's thresholds for that kind. If a wound of that region and kind exists, the result is the higher of its severity and the earned one, and one step higher when the earned severity equals the existing severity: a light cut met by a second light cut becomes serious. A grave wound stays grave. This is how repeated bites make a serious bleed on a creature that one bite would only have scratched.
+`RaiseWound` picks the severity the delivered energy earns from the region's thresholds for that kind. If a wound of that region and kind exists, the result is the higher of its severity and the earned one, and one step higher when the earned severity equals the existing severity: a light cut met by a second light cut becomes serious. A grave wound stays grave. This is how repeated bites make a serious bleed on a creature that one bite would only have scratched. Every raise, and the first blow too, adds the delivered joules to the attacker's entry in `Contributions`, creating the entry when the attacker is new to the wound, so a second blow escalates the wound without taking the first attacker's record from it. A hazard with no attacker adds no entry.
 
 Treatment sets `bTreated` and stops escalation and bleeding; it does not remove the wound. Time and rest, or healing magic, step the severity down. Infection is a later step-up that the [Swamp](Biomes/Swamp.md) ground and the remedies of [Crafting](Crafting.md) drive through the same record.
 
 ## 5. Bleeding and Attribution
 
-A cut or a pierce at light severity or above opens a bleed. The bleed is not a second record: it is a rate the wound's severity maps to, summed over all untreated wounds, and the component applies it as a single health drain per second.
+A cut or a pierce at light severity or above opens a bleed. A scratch only marks the body: it opens no bleed, has no rate, and has nothing to clot. The bleed is not a second record: it is a rate the wound's severity maps to, summed over all untreated wounds, and the component applies it as a single health drain per second.
 
-A scratch, and for a creature a light bleed, clots on its own after a clotting time of about 20 seconds from the moment the wound was dealt or last raised. Serious and grave bleeds, and a light bleed on a person, run until the wound is treated. The server holds the clot as a timestamp compared against server time, never a ticking timer, so a body in an unloaded cell settles correctly when it is next touched.
+A light bleed on a creature clots on its own after a clotting time of about 20 seconds from the moment the wound was dealt or last raised. Serious and grave bleeds, and a light bleed on a person, run until the wound is treated. The server holds the clot as a timestamp compared against server time, never a ticking timer, so a body in an unloaded cell settles correctly when it is next touched.
 
 ```cpp
 float UVitalsComponent::BleedPerSecond(double Now) const
@@ -156,7 +206,7 @@ float UVitalsComponent::BleedPerSecond(double Now) const
     float Rate = 0.f;
     for (const FWound& W : Wounds)
     {
-        if (W.bTreated || !OpensBleed(W.Kind)) continue;
+        if (W.bTreated || !OpensBleed(W.Kind) || W.Severity < EWoundSeverity::Light) continue;   // a scratch never bleeds
         if (ClotsByItself(W.Severity, Species) && Now - W.DealtAtServerTime >= ClotSeconds) continue;
         Rate += Rules->BleedPerSecond[(int32)W.Severity];
     }
@@ -164,7 +214,7 @@ float UVitalsComponent::BleedPerSecond(double Now) const
 }
 ```
 
-A body that dies from a bleed dies to whoever dealt the wounds still untreated: `DealtBy` of the highest-severity open bleeding wound is the instigator of that death, so fleeing with a deep cut and dying later does not escape the full-loot rules, and binding the wound ends the claim. A death from a fall during a stagger caused by a blow is attributed to the blow's instigator the same way, through the stagger's recorded cause.
+A body that dies from a bleed or from a fall dies to the largest contributor among the wounds still untreated: the server sums each attacker's `DeliveredJ` over every untreated wound and credits the death to the attacker with the largest total, so fleeing with a deep cut and dying later does not escape the full-loot rules, binding a wound removes its contributions from the count, and a finishing blow that only escalates a wound does not move the credit away from the one who did most of the damage. A death from a fall during a stagger caused by a blow, with no untreated wound from any attacker, is attributed to the blow's instigator through the stagger's recorded cause. A blow that kills outright is credited to its own instigator.
 
 The server drops a blood decal or marker at an interval proportional to the bleed rate, as light replicated data that creatures with a nose read through the perception layer of [Taming and Control (Technical)](<Taming-and-control (Technical).md#73-perception-and-fear>); the visual stain is a client cosmetic of the same event.
 
@@ -187,7 +237,7 @@ struct FConditionSource
 };
 ```
 
-The merge is fixed: scales multiply, and the role cap takes the lowest. A deep leg cut that caps the body at a jog and a heavy load that caps it at a walk produce a walk, and neither source overwrites the other, because each owns only its own named entry and the movement component owns the result. The injury source is rebuilt whenever a wound is raised, treated, or stepped down, and from the leg wounds alone: a serious cut takes the sprint, a fracture leaves a limping walk, a wounded torso lowers `RecoveryScale` and, at serious, `PoolScale`, and a wounded arm is read by the strike's force rather than by the gait. Movement owns what a change in a condition costs a running player and how the change is carried in the move to avoid a correction burst; this guide only writes the source, and does not restate that mechanism.
+The merge is fixed: scales multiply, and the role cap takes the lowest. A deep leg cut that caps the body at a jog and a heavy load that caps it at a walk produce a walk, and neither source overwrites the other, because each owns only its own named entry and the movement component owns the result. The injury source is rebuilt whenever a wound is raised, treated, or stepped down, and from the leg wounds alone: a serious cut takes the sprint, a fracture leaves a limping walk, a wounded torso lowers `RecoveryScale` and, at serious, `PoolScale`, and a wounded arm is read by the strike's force rather than by the gait. A wound is decided by the server from a hit the owning client may not yet have seen, so the client cannot put the new cap in a move it has already made. The server stamps the cap with the move index it applies from and sends it with the next move response, and the client applies it from that index when it replays; one correction per wound is accepted, as the replicated struct already gives. Movement owns the mechanism and what a change in a condition costs a running player ([Movement (Technical)](<Movement (Technical).md#3-intent-state-and-conditions>)); this guide only writes the source.
 
 ## 7. Server Defaults
 
@@ -196,28 +246,41 @@ Every number is an overridable default, in line with [Server Settings](Server-se
 | Setting | Default | Notes |
 |---|---|---|
 | Health per joule, head | 1,5 | Three times the torso |
-| Health per joule, torso | 0,5 | Arms and legs are set per body plan |
-| Daze per joule to the head | 0,05 s | Capped at 6 s |
-| Outright kill, head | 150 J delivered | After armour |
+| Health per joule, torso | 0,5 | A person's default pool of 100 health is 200 J to the torso |
+| Health per joule, arm | 0,35 | From the wolf's 40 J lunge costing 14 health on a bare arm |
+| Health per joule, leg | 0,22 | Chosen so that the fall rule below kills at the stated height |
+| Daze per joule to the head | 0,05 s | Capped at 6 s, a cap for larger bodies: a pool of 100 dies at 33,3 J, so the longest daze it lives through is just under 1,7 s |
+| `HeadKillShare` | 0,5 of maximum health | A single head blow whose cost reaches half the maximum kills whatever health remains; 33,3 J for a person. Lowering it makes the head more lethal, and 1,0 removes the rule |
 | Serious bleed | 1,2 health/s | About 80 s to empty 100 health |
 | Light bleed | 0,4 health/s | About four minutes to empty 100 health |
-| Clotting time | about 20 s | Scratches, and light bleeds on creatures |
-| Fall crush | 25 J per leg per metre beyond 4 m | Defined in [Movement](Movement.md#jumping-crouching-and-falling); about 7 m fractures both legs, about 13 m kills |
+| Grave bleed | 2,4 health/s | Untuned: double the serious rate, about 42 s to empty 100 health |
+| Scratch | no bleed | Marks the body only |
+| Clotting time | about 20 s | Light bleeds on creatures |
+| Torso crush, grave | 150 J | Untuned: set so that a full war hammer blow of about 160 J to an unarmoured torso leaves a grave wound; the other thresholds of a person, and every wolf threshold, are not yet measured |
+| Fall crush | 25 J per leg per metre beyond 4 m, times total mass over the reference mass | Defined in [Movement](Movement.md#jumping-crouching-and-falling); about 7 m fractures both legs, 13,1 m kills, for an unladen person |
 
-Falls enter through `ApplyDamage` as crush at each leg's contact point, produced by the landing step of the movement component, which Movement (Technical) specifies. In networked tests at 150 milliseconds of latency, drops of 7,1 to 7,4 metres fractured both legs and left the body limping at 0,9 metres a second, and drops of 13,1 to 13,5 metres killed.
+The arithmetic ties the table together. A full war hammer blow of about 160 J to an unarmoured torso costs 80 health and, with the grave threshold at 150 J, leaves a grave wound and a stagger; a second kills. Only a head blow kills in one: 33,3 J costs 50 health there, half a person's maximum, and `HeadKillShare` ends it at that point with 50 health still in the pool, while no other region kills a full pool in one blow short of 200 J. A leg costs 0,22 health a joule so that the legs together take the fall: at 13,1 metres each leg receives 9,1 × 25 = 227,5 J and the pair 455 J, which costs 100,1 health, while 13,0 metres leaves 1.
+
+Falls enter through `ApplyDamage` as crush at each leg's contact point with `bIgnoresArmour` set, produced by the landing step of the movement component, which Movement (Technical) specifies. The energy per leg is scaled by the body's total mass, carried load included, over a reference unladen person's mass of 80 kilograms (the prototype's person), so a person carrying 40 kilograms takes 1,5 times the energy and dies at about 10,1 metres. The 7-metre and 13-metre figures describe an unladen person. In networked tests at 150 milliseconds of latency, unladen drops of 7,1 to 7,4 metres fractured both legs and left the body limping at 0,9 metres a second, and drops of 13,1 to 13,5 metres killed. The fracture depends on the leg crush thresholds, which are not yet measured.
 
 ## 8. Design Validation Cases
 
 | Case | Expected result |
 |---|---|
-| The same 40 joules reach a person's head and torso with no armour. | The head takes 60 health and a 2 s daze; the torso takes 20 and no daze. |
-| A blow delivers 150 joules to an unhelmed head, then to a helmed one whose layers stop most of it. | The first kills at once; the second does not. |
+| The same 30 joules reach a person's head and torso with no armour. | The head takes 45 health and a 1,5 s daze; the torso takes 15 and no daze. |
+| A blow delivers 40 joules to an unhelmed head of a person at full health, then to a helmed one whose layers stop most of it. | The first costs 60 health, more than half the maximum, and kills with 40 health left in the pool; the second does not. |
+| Two blows of 30 joules reach an unhelmed head of a person at full health. | Neither reaches half the maximum alone, so the first costs 45 health and the second kills only because the pool is empty. |
+| A full war hammer blow of 160 joules reaches an unarmoured torso, then a second reaches it. | The first costs 80 health and leaves a grave crush wound and a stagger; the second kills. |
+| Two attackers wound the same arm, the first with 30 joules of cut and the second with 10, and the second lands a further blow that raises the wound to serious. | One wound; the first attacker's share stays on the record, and a bleed-out death is credited to whichever attacker has the largest total across the untreated wounds, the first. |
+| A person takes a scratch. | The body is marked and no bleed opens. |
 | A person takes a light cut on the right arm, then a second light cut on the same arm. | One wound record on the arm, now serious; the bleed rate rises from 0,4 to 1,2 a second. |
 | A wolf takes one bite to the foreleg, then none. | The light bleed clots after about 20 seconds and the foreleg's effect lapses with it. |
 | A pack bites the same hindleg of a deer three times in a chase. | The wound is serious, the bleed does not clot, and the deer dies of it unless it escapes and is treated. |
 | A person flees with a serious cut dealt by another player and dies 70 seconds later. | The death is credited to that player; had the wound been bound first, it is not. |
 | A body with a serious leg cut and a load that caps it at a walk. | The movement component grants a walk; removing the load leaves the injury's cap, not the load's. |
-| A drop of 7 metres, then 13 metres. | The first fractures both legs and leaves a limp; the second kills. |
+| An unladen person drops 7 metres, then 13,1 metres. | The first fractures both legs and leaves a limp; the second kills. |
+| An unladen person, then one carrying 40 kilograms, drop 10,5 metres. | The first takes 71,5 health and lives; the second takes 1,5 times the energy, 107 health, and dies. Worn armour stops none of either fall and counts only by its weight in the carried mass. |
+| A leg wound opens while a player sprints at 150 ms latency. | The server stamps the cap with its move index and sends it with the next response; one correction, and the client replays from that index. |
 
 ## 9. Further Reading
 

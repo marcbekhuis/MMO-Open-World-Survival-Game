@@ -83,7 +83,7 @@ public:
 };
 ```
 
-The building hierarchy is three asset types. A shape lists the functions it can hold; each function on that shape lists its styles; each style lists its variants. Weights are authoring values that bias the rolls.
+The building hierarchy is three asset types, and everything below the shape is made of the building system's own definitions: a variant's `FBuildingModule` entries name pieces and [patterns](<Building-system (Technical).md#37-patterns>) and carry no meshes of their own, so a variant can always be expanded into the same pieces a player places. A shape lists the functions it can hold; each function on that shape lists its styles; each style lists its variants. Weights are authoring values that bias the rolls.
 
 ```cpp
 USTRUCT()
@@ -117,13 +117,25 @@ public:
     UPROPERTY(EditAnywhere) TArray<TSoftObjectPtr<UBuildingVariant>> Variants;
 };
 
+// One entry of a variant's module list: a reference into the building system, never a raw mesh.
+USTRUCT()
+struct FBuildingModule
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere) FPrimaryAssetId Definition;   // BuildingPiece:... or BuildingPattern:..., both from the building guide
+    UPROPERTY(EditAnywhere) bool bIsPattern = false;      // a pattern expands to its FPatternEntry list; a piece is a one-entry pattern
+    UPROPERTY(EditAnywhere) FName Finish;                 // surface finish or face combination, as in FPatternEntry
+    UPROPERTY(EditAnywhere) FTransform Local;             // anchor of the module relative to the lot, on the kit grid
+};
+
 UCLASS()
 class UBuildingVariant : public UPrimaryDataAsset
 {
     GENERATED_BODY()
 public:
     UPROPERTY(EditAnywhere) float Weight = 1.f;
-    UPROPERTY(EditAnywhere) TArray<FBuildingModule> Modules;       // meshes and transforms the client assembles
+    UPROPERTY(EditAnywhere) TArray<FBuildingModule> Modules;       // pattern and piece references from the building system, see below
     UPROPERTY(EditAnywhere) TArray<FTransform> Doors;              // front, back, side; validated against street and alley edges
     UPROPERTY(EditAnywhere) bool bOpensAlley = false;              // a passage through the ground floor
     UPROPERTY(EditAnywhere) bool bOpensUnderpass = false;
@@ -140,7 +152,7 @@ struct FRepopulationTuning
 {
     GENERATED_BODY()
 
-    UPROPERTY(EditAnywhere) float BaseRatePerDay = 0.1f;         // fraction of the deficit recovered per day at full food and safety
+    UPROPERTY(EditAnywhere) float BaseRatePerDay = 0.4f;         // fraction of the deficit recovered per day at full food and safety; half-life ln 2 / 0.4, about 1.7 days
     UPROPERTY(EditAnywhere) float StaffRefillRatePerDay = 0.5f;   // service posts refill faster than general population
     UPROPERTY(EditAnywhere) float SafetyRecoveryDays = 3.f;       // how long fear lingers after a raid
     UPROPERTY(EditAnywhere) float SurplusFunctionWeight = 0.1f;   // floor weight for functions already at target on reroll
@@ -148,6 +160,7 @@ struct FRepopulationTuning
     UPROPERTY(EditAnywhere) float ClearingDays = 1.f;
     UPROPERTY(EditAnywhere) float ScaffoldingDays = 3.f;
     UPROPERTY(EditAnywhere) float RepairDays = 1.f;
+    UPROPERTY(EditAnywhere) float CollapseStandingShare = 0.25f;  // a materialised building collapses when fewer than this share of its pattern's pieces stand
 };
 
 USTRUCT()
@@ -159,7 +172,11 @@ struct FServiceQuota
     UPROPERTY(EditAnywhere) int32 ResidentsPerBuilding = 300;   // e.g. bakery 250, tavern 300, smithy 400, healer 600
     UPROPERTY(EditAnywhere) int32 Min = 0;
     UPROPERTY(EditAnywhere) int32 Max = 0;                      // 0 means no cap
+    UPROPERTY(EditAnywhere) bool bRequired = false;             // placed before any other function, and missing it is an authoring error
+    UPROPERTY(EditAnywhere) float Chance = 1.f;                 // probability the settlement has this function at all, rolled once; a hamlet's chapel is 0.5, say
 
+    // Any fraction of a catchment earns one whole building (round up), so a village of 150 gets one tavern
+    // before Min is applied; Min only matters where the population would round to zero.
     int32 TargetBuildings(int32 TargetResidents) const
     {
         const int32 ByPopulation = FMath::DivideAndRoundUp(TargetResidents, FMath::Max(1, ResidentsPerBuilding));
@@ -177,7 +194,7 @@ public:
     UPROPERTY(EditAnywhere) FGameplayTag People;
     UPROPERTY(EditAnywhere) FGameplayTag Realm;                 // empty for an independent settlement
     UPROPERTY(EditAnywhere) int32 TargetResidents = 0;
-    UPROPERTY(EditAnywhere) TArray<FServiceQuota> Quotas;       // required functions are quotas with Min >= 1
+    UPROPERTY(EditAnywhere) TArray<FServiceQuota> Quotas;       // required functions are quotas with bRequired set and Min >= 1
     UPROPERTY(EditAnywhere) TArray<FName> SupplyingSettlements; // the hamlets whose food this settlement relies on
     UPROPERTY(EditAnywhere) FRepopulationTuning Repopulation;   // see section 5
 };
@@ -190,7 +207,8 @@ Runtime state is engine-independent and is what the world persists. It stores id
 ```cpp
 enum class ELotBuildState : uint8
 {
-    Intact, Damaged, Repairing,                 // a standing building keeps its ids
+    Intact,                                     // abstract lot: one Health value, no pieces
+    Damaged, Repairing,                         // materialised: BaseId names a base record of real pieces (section 6.2)
     Collapsed, Rubble, Cleared, Scaffolding     // a collapsed lot rerolls; see section 6
 };
 
@@ -202,7 +220,8 @@ struct FLotState
     FPrimaryAssetId Variant;
     uint32 RebuildGeneration = 0;     // increments on every reroll; part of the seed
     ELotBuildState BuildState = ELotBuildState::Intact;
-    float Health = 1.f;               // 0..1
+    float Health = 1.f;               // 0..1; the abstract lot's single health value, authoritative only while Intact
+    uint32 BaseId = 0;                // the building system's base record while materialised, 0 otherwise
     float StageProgress = 0.f;        // 0..1 within the current rebuild stage
 };
 
@@ -228,6 +247,8 @@ struct FSettlementState
     TArray<FLotState> Lots;           // sorted by LotId
 };
 ```
+
+While a lot is `Intact` it is only this record: no `FPieceRecord`, no links, no stability value, and no per-piece health exist for it, which is what keeps a great city of thousands of lots affordable. Once it is materialised (section 6.2) the pieces live in the building system's base record, exactly as a player's base does, and the lot keeps only the `BaseId` that points at it.
 
 A lot's staff is not stored on the lot; it is the set of residents whose `WorkLot` points at it, so a death or an arrival updates the service it affects without a second record to keep in step.
 
@@ -315,11 +336,12 @@ Candidate arrays are always built in a fixed order, sorted by lot id or by asset
 The first roll assigns functions to the whole settlement at once, because quotas couple the lots: one lot becoming a smithy is one fewer smithy for every other lot. It runs on the server when the world is created, or when a settlement is first activated, and its result is written to the database before any client sees it.
 
 1. **Pins.** Landmark lots take their authored building and are skipped from then on. Function-pinned lots take their function and count against its quota.
-2. **Targets.** Each quota converts the blueprint's target residents into a building count with `TargetBuildings`.
-3. **Quota fill.** While any function still has buildings outstanding, take the function with the largest outstanding count, breaking ties by tag name, and place it on one free lot whose shape can hold it. The lot is a weighted pick over its position affinity and a spread penalty.
-4. **Leftovers.** Every lot still free takes its shape's default function, normally a dwelling.
-5. **Style and variant.** For every non-landmark lot, pick a style from those the shape lists for the lot's function, filtered to the settlement's people, then a variant from that style, each from its own stream.
-6. **Residents.** Create the blueprint's target residents one by one through the same `AddNewcomer` routine that repopulation uses (section 5.1), so every post is staffed and every resident has a home before the settlement first opens.
+2. **Targets.** Each quota with a `Chance` below 1 is rolled once from the assignment stream and dropped if it fails, unless it is required. Each remaining quota converts the blueprint's target residents into a building count with `TargetBuildings`.
+3. **Required functions.** Every quota marked `bRequired` is placed first, in tag-name order, up to its `Min`, before any other function takes a lot, so a guard post gets its gate lot before taverns compete for it. A required function with no compatible free lot is an authoring error: the roll logs it and fails the settlement's activation instead of dropping the function.
+4. **Quota fill.** While any function still has buildings outstanding, take the function with the largest outstanding count, breaking ties by tag name, and place it on one free lot whose shape can hold it. The lot is a weighted pick over its position affinity and a spread penalty.
+5. **Leftovers.** Every lot still free takes its shape's default function, normally a dwelling.
+6. **Style and variant.** For every non-landmark lot, pick a style from those the shape lists for the lot's function, filtered to the settlement's people, then a variant from that style, each from its own stream.
+7. **Residents.** Create the blueprint's target residents one by one through the same `AddNewcomer` routine that repopulation uses (section 5.1), so every post is staffed and every resident has a home before the settlement first opens.
 
 ```cpp
 void FSettlementRoller::AssignFunctions(FSettlementState& State, const USettlementBlueprint& Blueprint,
@@ -328,9 +350,13 @@ void FSettlementRoller::AssignFunctions(FSettlementState& State, const USettleme
     FRandomStream Stream = MakeRollStream({State.WorldSeed, HashSettlement(State.SettlementId), 0, 0, ERollLevel::Assignment});
 
     TMap<FGameplayTag, int32> Outstanding;
-    for (const FServiceQuota& Quota : Blueprint.Quotas)
+    for (const FServiceQuota& Quota : Blueprint.Quotas)             // Quotas sorted by function tag name
     {
-        Outstanding.Add(Quota.Function, Quota.TargetBuildings(Blueprint.TargetResidents));
+        const bool bPresent = Quota.bRequired || Quota.Chance >= 1.f || Stream.GetFraction() < Quota.Chance;
+        if (bPresent)
+        {
+            Outstanding.Add(Quota.Function, Quota.TargetBuildings(Blueprint.TargetResidents));
+        }
     }
 
     TArray<uint16> FreeLots;
@@ -352,7 +378,8 @@ void FSettlementRoller::AssignFunctions(FSettlementState& State, const USettleme
         }
     }
 
-    for (FGameplayTag Function = LargestOutstanding(Outstanding); Function.IsValid(); Function = LargestOutstanding(Outstanding))
+    // Places one building of Function on a free lot; false when no compatible free lot is left.
+    auto PlaceOne = [&](const FGameplayTag& Function)
     {
         const TArray<uint16> Candidates = FreeLots.FilterByPredicate(
             [&](uint16 LotId) { return Layout.ShapeOf(LotId).CanHold(Function); });
@@ -360,16 +387,36 @@ void FSettlementRoller::AssignFunctions(FSettlementState& State, const USettleme
         const int32 Pick = PickWeighted<uint16>(Candidates,
             [&](uint16 LotId) { return Layout.Affinity(LotId, Function) * SpreadPenalty(State, Layout, LotId, Function); },
             Stream);
-
         if (Pick == INDEX_NONE)
         {
-            Outstanding.Remove(Function);   // no compatible lot left; authoring validation (8.2) should prevent this
-            continue;
+            return false;
         }
 
         State.FindLot(Candidates[Pick]).FunctionTag = Function.GetTagName();
         FreeLots.Remove(Candidates[Pick]);
         --Outstanding[Function];
+        return true;
+    };
+
+    // Required functions go first, up to their Min, so a guard post is placed before anything competes for its lot.
+    for (const FServiceQuota& Quota : Blueprint.Quotas)
+    {
+        for (int32 Placed = 0; Placed < Quota.Min && Quota.bRequired; ++Placed)
+        {
+            if (!PlaceOne(Quota.Function))
+            {
+                State.ActivationError = FString::Printf(TEXT("No compatible lot for required function %s"), *Quota.Function.ToString());
+                return;                       // an authoring error, never a silent drop (8.2 prevents it)
+            }
+        }
+    }
+
+    for (FGameplayTag Function = LargestOutstanding(Outstanding); Function.IsValid(); Function = LargestOutstanding(Outstanding))
+    {
+        if (!PlaceOne(Function))
+        {
+            Outstanding.Remove(Function);   // an optional quota that no longer fits is dropped; required ones were placed above
+        }
     }
 
     for (const uint16 LotId : FreeLots)
@@ -387,13 +434,13 @@ Housing is checked after the roll rather than enforced during it: the sum of `Ho
 
 ### 5.1 Recovery Toward the Target
 
-The settlement's population recovers exponentially toward the target, so a settlement that has lost half its people regains most of them quickly and the last few slowly, which matches how the specification describes a city filling back up. The curve decides how many newcomers arrive; each newcomer is then created as an individual resident. The rate is the product of a base rate and three factors between 0 and 1.
+The settlement's population recovers exponentially toward the target, so a settlement that has lost half its people regains most of them quickly and the last few slowly, which matches how the specification describes a city filling back up. The curve decides how many newcomers arrive; each newcomer is then created as an individual resident. The rate is the product of a base rate and two factors between 0 and 1, food and safety, and a third condition, housing, caps the target itself. At the starting base rate of 0,4 a day the gap to the target halves in about 1,7 days at full food and safety, so a quiet week recovers more than nine tenths of it; the rate is an overridable tuning value. The two factors are these.
 
 - **Food** is the share of the blueprint's supplying settlements, its farming hamlets, that are standing and populated, blended with the settlement's own food stores. A city whose hamlets have been burnt recovers slowly.
 - **Safety** rises from 0 back to 1 over the days since the settlement was last raided, so a settlement under repeated attack stays depleted.
-- **Housing** caps the target itself: the settlement recovers toward the smaller of its target and the housing standing at the time.
+Housing is the cap: the settlement recovers toward the smaller of its target and the housing standing at the time.
 
-Because the factors are held constant across a step, the step has a closed form. That lets a settlement that nobody has visited for a week catch up in a few cheap steps, which is the elapsed-time catch-up the server guide applies to all [unobserved activity](<Server-architecture (Technical).md#104-unobserved-activity>). Steps longer than one in-game day are split so that the factors are re-evaluated daily.
+Because the factors are held constant across a step, the step has a closed form. That lets a settlement that nobody has visited for a week catch up with one cheap step per in-game day, seven for a week, which is the elapsed-time catch-up the server guide applies to all [unobserved activity](<Server-architecture (Technical).md#104-unobserved-activity>). Steps longer than one in-game day are split so that the factors are re-evaluated daily.
 
 ```cpp
 void FSettlementSimulator::Advance(FSettlementState& State, const USettlementBlueprint& Blueprint, double NowDays)
@@ -450,19 +497,34 @@ Residents exist at two levels of detail. Away from players, a resident is only t
 
 ### 6.1 Lot State Machine
 
-Every lot moves through a small state machine. A standing building keeps its identifiers no matter how badly it is damaged; only collapse rerolls it.
+Every lot moves through a small state machine. A standing building keeps its identifiers no matter how badly it is damaged; only collapse rerolls it. `Intact` is the abstract lot with one health value. The first damage materialises it into pieces (section 6.2), and from `Damaged` on it is a real base record that breaks as a player's base does.
 
 ```
-Intact ──damage──► Damaged ──repair begins──► Repairing ──► Intact          (same function, style, variant)
-                     │
-                     └──health reaches 0──► Collapsed ──► Rubble ──► Cleared ──► Scaffolding ──► Intact
-                                                                         ▲                  (new roll,
-                                                                  reroll happens here     RebuildGeneration + 1)
+Intact ──first damage──► Damaged ──repair begins──► Repairing ──all pieces whole──► Intact   (folds back to the abstract lot,
+(abstract)           (materialised: pieces,                                                    same function, style, variant)
+                      links, stability)
+                        │
+                        └──fewer pieces stand than CollapseStandingShare──► Collapsed ──► Rubble ──► Cleared ──► Scaffolding ──► Intact
+                                                                                                        ▲                    (new roll, folded
+                                                                                                 reroll happens here         RebuildGeneration + 1)
 ```
 
 The reroll happens when the lot is cleared, before scaffolding goes up, so players can see what is being built from the frame onward. Each stage has a duration in the blueprint's tuning, and player help shortens it: delivered materials, completed escort and defence quests, and builders protected from follow-up attacks all add to `StageProgress`.
 
-### 6.2 Rerolling a Collapsed Lot
+### 6.2 Materialising and Folding Back
+
+Materialisation turns an abstract lot into the building system's own records so that nothing about an NPC building's failure is special-cased. It runs on the server when a lot in `Intact` takes its first damage from a player, a creature, fire, or a siege tool, before that damage is applied:
+
+1. Expand the variant's `Modules` into an ordered list of `FPatternEntry` values, bottom up, exactly as a player's pattern placement does in the [building guide](<Building-system (Technical).md#37-patterns>), and place every entry through the ordinary validation with the settlement builder standing in for a character's inventory.
+2. Create one `FBaseRecord` holding the resulting `FPieceRecord` list with its links and stability values, owned by the settlement, and store its id in `FLotState::BaseId`.
+3. Set each piece's health to the lot's abstract `Health` share of the piece's maximum, then apply the damage that triggered the step through the building guide's damage function ([section 6.1 of the building guide](<Building-system (Technical).md#61-damage-kinds-and-resistance>)), so the first blow lands on a real piece.
+4. Set the lot to `Damaged`. From here the lot's health is the base record's, and collapse is judged on the record: when fewer than `CollapseStandingShare` of the variant's pieces stand, the lot becomes `Collapsed`, its record is deleted when the lot is `Cleared`, and the reroll of section 6.3 follows.
+
+Repair works on the same record. NPC builders and players restore missing and damaged pieces against the variant's pattern, and when every entry of the pattern is present at full health the server deletes the record, sets `Health` to 1 and `BaseId` to 0, and the lot returns to `Intact`. A rebuilt lot is assembled from its new variant's pattern as abstract state directly, with no record.
+
+The cost of this is paid in pieces, and it is bounded by what a raid touches. An abstract lot costs a replicated entry of about ten bytes and, on a client, an assembled building drawn as instanced meshes; a materialised lot costs its variant's full piece count against the [two-thousand-piece visible scene budget](<Building-system (Technical).md#106-asset-budgets-and-surface-standard>) and in the delta stream, the same as a player base of that size. A raid on a great city therefore materialises only the lots it damages, and the server keeps a cap on materialised lots per region, a tuning value whose starting figure is the budget divided by the piece count of the largest variant and which is unmeasured until prototyped. When the cap is reached, the least recently damaged lot that is repaired in full folds back first, and a lot that cannot materialise yet takes damage on its abstract health alone and materialises when room frees up.
+
+### 6.3 Rerolling a Collapsed Lot
 
 A reroll touches one lot, so it uses that lot's own streams rather than the settlement-wide assignment stream. The function is drawn from the shape's compatible functions, weighted by how far below its target each function currently stands, counting buildings that are standing or under construction. Functions at or above target keep a small floor weight, so a city can still end up with a fourth tavern now and then.
 
@@ -471,22 +533,42 @@ void FSettlementRoller::RerollLot(FSettlementState& State, const USettlementBlue
                                   const USettlementLayout& Layout, FLotState& Lot)
 {
     ++Lot.RebuildGeneration;
+    const FLotDefinition& Definition = Layout.Definition(Lot.LotId);
+
+    if (Definition.Pin == ELotPin::Landmark)
+    {
+        Lot.ApplyLandmark(Definition);            // rebuilt exactly as authored; nothing rolls
+        Lot.BuildState = ELotBuildState::Scaffolding;
+        Lot.StageProgress = 0.f;
+        return;
+    }
     const uint64 SettlementHash = HashSettlement(State.SettlementId);
 
-    FRandomStream FunctionStream = MakeRollStream({State.WorldSeed, SettlementHash, Lot.LotId,
-                                                   Lot.RebuildGeneration, ERollLevel::Function});
     const UBuildingShape& Shape = Layout.ShapeOf(Lot.LotId);
-    const TArray<FShapeFunctionOption>& Options = Shape.Functions;           // authored order, fixed
 
-    const int32 FunctionPick = PickWeighted<FShapeFunctionOption>(Options,
-        [&](const FShapeFunctionOption& Option)
-        {
-            const int32 Deficit = Blueprint.TargetBuildingsFor(Option.Function) - CountStandingOrBuilding(State, Option.Function);
-            return FMath::Max(Blueprint.Repopulation.SurplusFunctionWeight, static_cast<float>(Deficit));
-        },
-        FunctionStream);
+    if (Definition.Pin == ELotPin::Function)
+    {
+        Lot.FunctionTag = Definition.PinnedFunction.GetTagName();   // the pinned function stays; only style and variant roll
+    }
+    else
+    {
+        FRandomStream FunctionStream = MakeRollStream({State.WorldSeed, SettlementHash, Lot.LotId,
+                                                       Lot.RebuildGeneration, ERollLevel::Function});
+        const TArray<FShapeFunctionOption>& Options = Shape.Functions;       // authored order, fixed
 
-    Lot.FunctionTag = Options[FunctionPick].Function.GetTagName();
+        const int32 FunctionPick = PickWeighted<FShapeFunctionOption>(Options,
+            [&](const FShapeFunctionOption& Option)
+            {
+                // FindQuota returns null for a function with no quota (a dwelling, say), which then has no deficit.
+                const FServiceQuota* Quota = Blueprint.FindQuota(Option.Function);
+                const int32 Target = Quota ? Quota->TargetBuildings(Blueprint.TargetResidents) : 0;
+                const int32 Deficit = Target - CountStandingOrBuilding(State, Option.Function);
+                return FMath::Max(Blueprint.Repopulation.SurplusFunctionWeight, static_cast<float>(Deficit));
+            },
+            FunctionStream);
+
+        Lot.FunctionTag = Options[FunctionPick].Function.GetTagName();
+    }
     RollStyleAndVariant(State, Blueprint, Shape, Lot);   // Style and Variant streams, same key with their own level
     Lot.BuildState = ELotBuildState::Scaffolding;
     Lot.StageProgress = 0.f;
@@ -494,17 +576,17 @@ void FSettlementRoller::RerollLot(FSettlementState& State, const USettlementBlue
 }
 ```
 
-A function-pinned lot that collapses keeps its function and rerolls only its style and variant. A landmark lot is rebuilt exactly as authored.
+The sketch follows the specification's pins: a landmark lot is rebuilt exactly as authored and rolls nothing, and a function-pinned lot keeps its function and rerolls only its style and variant. The reroll also deletes the collapsed lot's base record if it still exists, and the rebuilt lot starts `Intact` as an abstract lot.
 
 ## 7. Assembly, Replication, and Streaming
 
 ### 7.1 Assembling Buildings
 
-Buildings are assembled at runtime from the variant's module list, which is a list of the building system's own piece and fitting definitions and [patterns](<Building-system (Technical).md#37-patterns>), so an NPC facade is made of exactly the parts a player can place: the client spawns one actor per lot and gives it instanced static mesh components for the repeated pieces, loading the variant's assets asynchronously through the Asset Manager first. Two engine features that look like a fit were ruled out after checking Epic's documentation. [Level Instances](https://dev.epicgames.com/documentation/unreal-engine/level-instancing-in-unreal-engine) in their default embedded mode exist only in the editor and are flattened into the World Partition grid at cook time, and Packed Level Actors are an authoring tool with no documented runtime assembly path. [`ULevelStreamingDynamic::LoadLevelInstance`](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/ULevelStreamingDynamic/LoadLevelInstance) does stream a level at runtime, but one level per building would mean thousands of levels in a city, which Epic advises against.
+Buildings are assembled at runtime from the variant's module list, which is a list of the building system's own piece and fitting definitions and [patterns](<Building-system (Technical).md#37-patterns>), so an NPC facade is made of exactly the parts a player can place: the client spawns one actor per intact lot and gives it instanced static mesh components for the pieces the expanded modules name, loading the variant's assets asynchronously through the Asset Manager first. That actor is a picture of the abstract lot and holds no piece records. A materialised lot is not drawn this way: the client receives its pieces through the building system's base replication and shows them like any player base, and the lot's actor is removed while the record stands. Two engine features that look like a fit were ruled out after checking Epic's documentation. [Level Instances](https://dev.epicgames.com/documentation/unreal-engine/level-instancing-in-unreal-engine) in their default embedded mode exist only in the editor and are flattened into the World Partition grid at cook time, and Packed Level Actors are an authoring tool with no documented runtime assembly path. [`ULevelStreamingDynamic::LoadLevelInstance`](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/ULevelStreamingDynamic/LoadLevelInstance) does stream a level at runtime, but one level per building would mean thousands of levels in a city, which Epic advises against.
 
 ### 7.2 Replication
 
-The server replicates each settlement's lot states as a compact array. Each entry carries the lot id, three indices, the build state, and the stage progress, which is about ten bytes per lot. The indices refer to a registry of every building asset id, sorted, which server and client both build at startup from the same cooked content; the connection already requires both to run the same build, and the registry's hash is checked during login as a second guard. Only the changed entries are sent when a lot is damaged, collapses, or advances a rebuild stage. Whether that array uses Unreal's fast array serializer or a custom delta is an implementation decision for prototyping and has not been verified against 5.8 here.
+The server replicates each settlement's lot states as a compact array. Each entry carries the lot id, three indices, the build state, and the stage progress, which is about ten bytes per lot for an abstract lot; a materialised lot's entry adds its base id and its pieces travel in the building system's own delta stream. The indices refer to a registry of every building asset id, sorted, which server and client both build at startup from the same cooked content; the connection already requires both to run the same build, and the registry's hash is checked during login as a second guard. Only the changed entries are sent when a lot is damaged, collapses, or advances a rebuild stage. Whether that array uses Unreal's fast array serializer or a custom delta is an implementation decision for prototyping and has not been verified against 5.8 here.
 
 ### 7.3 Distant Views
 
@@ -535,8 +617,9 @@ The design leans on authored content being consistent, so an editor validation p
 - every variant stays inside its shape's envelope, apart from its declared alley or underpass openings;
 - every door opens onto a street, square, alley, or yard that connects to the street network;
 - a declared alley or underpass connects two navigable spaces and does not cut the only route between two parts of the city;
-- each quota's target can be met by the free and function-pinned lots whose shapes can hold that function, at the settlement's full target population;
-- the housing in the dwellings the layout can hold reaches the blueprint's target residents;
+- each quota's target can be met by the free and function-pinned lots whose shapes can hold that function, at the settlement's full target population, and every required function has a compatible lot to itself;
+- the quota lots and the dwellings that housing needs fit into the free lots together: since one lot cannot be both a smithy and a dwelling, the lots left after every quota is placed must still hold housing enough to reach the blueprint's target residents;
+- every variant's modules resolve to piece and pattern definitions of the building system, and the expanded pattern passes the building guide's placement validation with no skipped entry and leaves every piece supported by its stability pass;
 - every function a shape lists has at least one style for each people that uses the shape, and every style has at least one variant;
 - every landmark lot names a building, and every function-pinned lot names a function its shape can hold.
 
@@ -549,6 +632,10 @@ Prototyping should demonstrate each of the following before the system is consid
 - Adding a new variant to the library changes no standing building in an existing world, and appears only on lots rebuilt afterwards.
 - A raid that collapses five buildings rebuilds them with functions weighted toward the services the raid destroyed, and never touches a landmark.
 - A district collapsing at once rebuilds the server navmesh within an acceptable frame budget, or the fallback in 7.4 is adopted.
+- The first blow on an intact lot materialises its pieces without a visible pop, and the building then fails like a player's: a raider who destroys a ground-floor pillar brings down what it carried, a wall can be breached, and fire spreads along links.
+- A fully repaired materialised lot folds back to an abstract lot, its base record is deleted, and the lot's function, style, and variant are unchanged.
+- A raid that damages many lots at once stays inside the visible-piece budget and the materialised-lot cap, and a lot waiting for room takes damage on its abstract health without error.
+- A great city with every lot intact holds no piece records at all, and a quota with a probability below 1 yields the same hamlet from the same seed.
 - A settlement left unvisited for an in-game week reaches the same population as one simulated continuously, within rounding.
 - A city whose supplying hamlets have all been destroyed recovers measurably slower than one whose hamlets stand.
 

@@ -28,7 +28,7 @@ That gives every player a clear choice at the end of a session. A player who wan
 
 ## Getting Back on Your Feet
 
-A fallen player respawns at a bound safe location, by default the [great city](Structures/Great-cities.md) they are tied to, or a bed or claimed point established through the [Building System](Building-system.md) so that groups working the frontier can return closer to the action. A character whose bound city has closed its gates to them binds elsewhere, as the [Reputation System](Reputation-system.md#standing-and-its-effects) sets out. From there the choice is immediate and familiar to the genre: re-equip from storage and cut the losses, or gear up and race back to the corpse before the window closes or a stranger arrives. Either way the loop turns again, a little wiser about what to bring next time.
+A fallen player respawns at a bound safe location, by default the [great city](Structures/Great-cities.md) they are tied to, or a bed set in a base through the [Building System](Building-system.md) so that groups working the frontier can return closer to the action. A character whose bound city has closed its gates to them binds elsewhere, as the [Reputation System](Reputation-system.md#standing-and-its-effects) sets out. From there the choice is immediate and familiar to the genre: re-equip from storage and cut the losses, or gear up and race back to the corpse before the window closes or a stranger arrives. Either way the loop turns again, a little wiser about what to bring next time.
 
 ## Continue Reading
 

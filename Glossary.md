@@ -60,7 +60,9 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Stability** — the share of support a building piece receives, full on a foundation or pillar resting on the ground and lessening with each connection away from it. Builders see it as a colour from blue to red, and a piece that loses all of it collapses. See [Building system](Building-system.md#stability-and-support).
 
-**Claim marker** — the crafted piece that claims land for a base, projecting building rights outward from every foundation connected to it and holding the materials the base draws on each day as upkeep. When the store runs dry the base decays, and in time the claim lapses and the land returns to the world. See [Building system](Building-system.md#claims-upkeep-and-decay).
+**Upkeep store** — the crafted piece set on a base's foundations that holds the materials the base is built from and pays its daily upkeep out of them. Access to the base's doors and containers belongs to it, and whoever sets and fills the first store on an ownerless base owns that base. Nothing in the game claims ground. When the store runs dry the base decays, and in time it lapses. See [Building system](Building-system.md#upkeep-exclusion-and-decay).
+
+**Building exclusion** — the ring around a base whose upkeep is paid in which no other player can place a building piece, 20 metres wide plus 1 metre for every 25 structural pieces to a ceiling of 60 metres, a starting value. The owner and the owner's guild build freely inside it, and outsiders may still place temporary siege pieces. It holds while an attack lasts and for an hour after a lost upkeep store. See [Building system](Building-system.md#upkeep-exclusion-and-decay).
 
 **Outskirts plot** — a small, taxed building plot leased inside a great city's guarded ring. It cannot be raided and a character sleeping there is safe, which makes it the home of players who want a base without the frontier's offline risk, at the cost of space and of the frontier's resources. See [Building system](Building-system.md#outskirts-plots).
 
@@ -90,13 +92,13 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Rivals and allies** — the relations between factions that carry a deed beyond the faction it touched. Harm done to a faction pleases its rivals and troubles its allies, by a fraction that grows with the size of the deed. See [Reputation system](Reputation-system.md#rivals-and-allies).
 
-**Bounty** — a reward for a player's death, posted on a settlement's board. A faction bounty is posted by an NPC faction against a player it hunts for what they did to its people. A player bounty is sworn out by one player against another who killed them, looted their corpse, or broke into their claim, and is paid from the poster's own coin. Both give rise to bounty hunters. See [Reputation system](Reputation-system.md#bounties) and [Conflict and PvP](Conflict-and-pvp.md#the-price-on-a-head).
+**Bounty** — a reward for a player's death, posted on a settlement's board. A faction bounty is posted by an NPC faction against a player it hunts for what they did to its people. A player bounty is sworn out by one player against another who killed them, looted their corpse, or broke into their base, and is paid from the poster's own coin. Both give rise to bounty hunters. See [Reputation system](Reputation-system.md#bounties) and [Conflict and PvP](Conflict-and-pvp.md#the-price-on-a-head).
 
 ## Conflict, loss, and economy
 
 **Early access** — the staged release that follows the closed tests. Players are admitted in waves under a population cap, at a reduced subscription price, and the world can still be wiped. It ends on the declared day the persistent world begins. See [Launch Scope](Launch-scope.md#a-staged-release).
 
-**Knockdown** — being thrown to the ground by a blow or a body whose momentum beats the target's stance. For about two seconds a knocked-down character cannot strike, cast or ready an item, but can raise a guard and roll aside. A stagger is the lesser result of the same contest. See [Melee combat](Melee-combat.md#stagger-and-knockdown).
+**Knockdown** — being thrown to the ground by a blow or a body whose momentum beats the target's stance. For about two seconds a knocked-down character cannot strike, cast or ready an item, but can raise a guard. A stagger is the lesser result of the same contest. See [Melee combat](Melee-combat.md#stagger-and-knockdown).
 
 **Wipe** — a reset of a world during early access. A wipe resets everything, the world and every character with its levels and skills. Once the persistent world begins there are no more wipes. See [Launch Scope](Launch-scope.md#a-staged-release).
 

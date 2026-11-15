@@ -26,7 +26,7 @@ Players adapt by travelling prepared: enough light and fuel for the trip back as
 
 ## Settlement Patterns
 
-No one settles the caverns in the ordinary sense. The [Dwarven Settlements](../Structures/Dwarven-settlements.md) carved into the mountains push their deepest workings toward them for ore and crystal, and the breaches those mines make are the main way the caverns and the surface meet, along with the cave mouths and sinkholes of the [Mountain Range](Mountain-range.md). Player groups build fortified camps at cavern entrances and in defensible galleries near crystal seams, outposts that depend on supply from above and exist to hold a claim on what the deep gives up.
+No one settles the caverns in the ordinary sense. The [Dwarven Settlements](../Structures/Dwarven-settlements.md) carved into the mountains push their deepest workings toward them for ore and crystal, and the breaches those mines make are the main way the caverns and the surface meet, along with the cave mouths and sinkholes of the [Mountain Range](Mountain-range.md). Player groups build fortified camps at cavern entrances and in defensible galleries near crystal seams, outposts that depend on supply from above and exist to hold what the deep gives up.
 
 ## Continue Reading
 

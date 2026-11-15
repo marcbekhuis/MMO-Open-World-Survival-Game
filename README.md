@@ -6,7 +6,7 @@ Unlike Rust, ARK, Valheim, or Albion Online, it is played in a fixed first-perso
 
 This repository is a living game-design document for a large-scale, persistent open-world survival RPG built around exploration, settlement building, social conflict, and long-term character growth. The game takes place in a single seamless world where players can leave the safety of great cities, cross dangerous biomes, build defensible homes, discover hidden ruins, trade with other players, and take part in factional conflict without feeling pushed through isolated levels or short-session arenas.
 
-The intended experience is a survival game with MMO scale and RPG depth, played entirely in first person. Moment-to-moment play should feel grounded and physical, seen through the character's own eyes: players gather resources, manage gear, navigate weather and terrain, fight creatures, and return to settlements with stories worth telling. Over weeks or months, those same actions feed into larger systems: reputations shift, guilds claim territory, settlements grow, trade routes become valuable, and the world remembers what players have changed.
+The intended experience is a survival game with MMO scale and RPG depth, played entirely in first person. Moment-to-moment play should feel grounded and physical, seen through the character's own eyes: players gather resources, manage gear, navigate weather and terrain, fight creatures, and return to settlements with stories worth telling. Over weeks or months, those same actions feed into larger systems: reputations shift, guilds hold territory, settlements grow, trade routes become valuable, and the world remembers what players have changed.
 
 ## Design Pillars
 
@@ -89,6 +89,7 @@ The game is funded by a single subscription, with no box price and no store of a
 - [Gathering](Gathering.md)
 - [Ranged Combat](Ranged-combat.md)
 - [Inventory System](Inventory.md)
+- [Inventory (Technical)](<Inventory (Technical).md>)
 - [Economy and Trade](Economy.md)
 - [Crafting](Crafting.md)
 - [Death and Loss](Death-and-loss.md)

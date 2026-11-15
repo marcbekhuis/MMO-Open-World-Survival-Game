@@ -4,7 +4,7 @@
 
 Quests are how the settled world speaks to the adventurers who work its edge. The realms in [Setting and Lore](Setting-and-lore.md#the-age-of-adventurers) now depend on adventurers to open a frontier that has beaten every settler before them, and the quest system is the form that dependence takes in play: [NPCs](NPCs.md) with real needs, in real places, offering work that only someone willing to leave the farm belts can do. A farming hamlet wants its road cleared of a predator, a mining outpost wants an escort for its ore, a city merchant wants a rare component from beyond the last milestone. Completion can grant experience, currency, equipment, materials, unlocks, and reputation, but the stronger purpose is to pull players into the frontier and give their actions context.
 
-Quests are also the delivery vehicle for the authored layer of the world's stories, the regional, faction, and discovery threads the setting describes. They sit beside the emergent story that players make by building, claiming, losing, and defending ground, and never replace it. There is no main quest that every character must walk, and nothing in the quest log is required to play the game well.
+Quests are also the delivery vehicle for the authored layer of the world's stories, the regional, faction, and discovery threads the setting describes. They sit beside the emergent story that players make by building, holding, losing, and defending ground, and never replace it. There is no main quest that every character must walk, and nothing in the quest log is required to play the game well.
 
 ## Quest Types
 
