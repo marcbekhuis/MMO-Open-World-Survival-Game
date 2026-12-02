@@ -439,7 +439,7 @@ The rider learns about the mount from what sits in front of them, so the head, e
 
 The rider uses Unreal's [first-person rendering](https://dev.epicgames.com/documentation/unreal-engine/first-person-rendering): the rider's arms and weapon use the First Person primitive type with the camera's First Person Field of View and First Person Scale, and the World Space Representation is the body others see in the saddle. Its advanced features, such as self-shadowing and the shadows of the world-space body, need first-person pixels marked in the GBuffer and do not work with the mobile or forward renderers, which makes a deferred PC renderer a requirement of the riding view.
 
-Quadruped locomotion has no Epic reference. [Motion Matching](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-in-unreal-engine) supports trajectory prediction, which suits gait changes driven by the steering solve, but parts of it remain Experimental and it says nothing about quadrupeds, so gait animation and quadruped foot placement are prototyping items.
+Quadruped locomotion has no Epic reference. [Motion Matching](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-in-unreal-engine) supports trajectory prediction, which suits gait changes driven by the steering solve, but parts of it remain Experimental and it says nothing about quadrupeds, so gait animation is a prototyping item. Foot placement and the alignment of a four-legged body to the ground under it, which tilts the seat on a slope, are specified in [Procedural Animation (Technical)](<Procedural-animation (Technical).md#3-the-ground-solve>).
 
 ## 14. Design Validation Cases
 

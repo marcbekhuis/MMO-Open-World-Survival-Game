@@ -270,7 +270,7 @@ The rules track each flyer's height above the world datum `h` and its velocity r
 
 Exhaustion aloft means the riding layer's stamina pool is empty: an exhausted flyer cannot climb or hold level flight, and it begins the forced landing of [section 4.3](#43-landing), trading height for distance in a glide to the nearest acceptable ground.
 
-Headwind costs more because a flyer holds its airspeed: at the same wingbeat it covers less ground, so the cost per kilometre over the ground rises even though the cost per second barely changes. That falls out of the model without a special case. The riding layer's stamina pool takes the charges, and the cosmetic tells — the rhythm of the wingbeats, laboured breathing, sinking between strokes — are driven on clients from the replicated stamina fraction.
+Headwind costs more because a flyer holds its airspeed: at the same wingbeat it covers less ground, so the cost per kilometre over the ground rises even though the cost per second barely changes. That falls out of the model without a special case. The riding layer's stamina pool takes the charges, and the cosmetic tells — the rhythm of the wingbeats, laboured breathing, sinking between strokes — are driven on clients from the replicated stamina fraction, by the flight solve of [Procedural Animation (Technical)](<Procedural-animation (Technical).md#4-the-flight-solve>), which shapes the wings, spine, and tail from this model's values and the wind field of section 6.
 
 ### 5.2 The Dive-to-Glide Curve
 
@@ -520,7 +520,7 @@ Prototyping should demonstrate each of the following before the system is consid
 
 ## Continue Reading
 
-Continue with the [Flight specification](Flight.md) this guide implements and [Creature Riding (Technical)](<Creature-riding (Technical).md>) for the mount architecture it builds on. [Taming and Control (Technical)](<Taming-and-control (Technical).md>) owns the bond and the creature's AI that flight defers to, [Building System (Technical)](<Building-system (Technical).md>) owns the leviathan's deck and the spatial queries landing uses, and [Server Architecture (Technical)](<Server-architecture (Technical).md>) owns relevance, transfer groups, and persistence.
+Continue with the [Flight specification](Flight.md) this guide implements and [Creature Riding (Technical)](<Creature-riding (Technical).md>) for the mount architecture it builds on. [Taming and Control (Technical)](<Taming-and-control (Technical).md>) owns the bond and the creature's AI that flight defers to, [Procedural Animation (Technical)](<Procedural-animation (Technical).md>) owns the pose a flyer takes from this model, [Building System (Technical)](<Building-system (Technical).md>) owns the leviathan's deck and the spatial queries landing uses, and [Server Architecture (Technical)](<Server-architecture (Technical).md>) owns relevance, transfer groups, and persistence.
 
 ## Draft
 

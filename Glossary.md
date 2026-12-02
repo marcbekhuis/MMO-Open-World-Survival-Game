@@ -136,6 +136,10 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Winded** — the state of a body whose stamina has run out, held to its recovering gaits until a quarter of its pool returns. An exhausted mount and a tired wolf are winded by the same rule. See [Movement](Movement.md#stamina).
 
+**Procedural animation** — the part of a pose that is solved against the world instead of authored: feet planted on the surface under them, the body carried across a slope as its skeleton dictates, and a flyer's wings and spine shaped by its flight and the wind. It shows what the rules have decided and never changes them. See [Procedural animation](Procedural-animation.md).
+
+**Support class** — how a body's skeleton meets the ground: upright on two legs, a beam between shoulders and hips on four, a platform slung between six or eight, or a chain lying along the surface with none. The class decides what stays level on a slope and what follows it. See [Procedural animation](Procedural-animation.md#how-a-body-meets-a-slope).
+
 **Bundle** — a single object on the ground that gathers small items of different kinds lying together, opened like a container. Stacks of the same item merge instead, and large items and items with their own condition always lie separately. See [Inventory](Inventory.md#items-in-the-world).
 
 **Condition** — how worn an item is, against its maximum condition. Use lowers both; repair restores condition up to the maximum but never lowers the maximum, which records how hard the item has been used over its life. See [Inventory](Inventory.md#wear-and-repair).

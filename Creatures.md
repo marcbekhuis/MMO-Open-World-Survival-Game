@@ -36,9 +36,11 @@ Creatures define the living pressure of the world. They are enemies, resources, 
 
 Creature design should connect behaviour, biome, and reward. A forest predator should teach different habits from a mountain giant or ocean apex creature. Whenever possible, creature mechanics should create decisions around preparation, terrain, group roles, and observation instead of relying only on larger health pools.
 
+A creature's body is part of that information. Its limb count and where its limbs attach decide how it stands on a slope, crosses rough ground, and, if it flies, how its wings and spine show the flight, as [Procedural Animation](Procedural-animation.md) sets out, which is one more reason every bestiary entry states those facts exactly.
+
 ## Continue Reading
 
-Continue with [World Design](World.md), [Biomes](Biomes/Ancient-forest.md), [Populations and Spawning](Populations-and-spawning.md) for how creatures come into the world, persist, breed, and age, and [Reputation System](Reputation-system.md).
+Continue with [World Design](World.md), [Biomes](Biomes/Ancient-forest.md), [Populations and Spawning](Populations-and-spawning.md) for how creatures come into the world, persist, breed, and age, [Procedural Animation](Procedural-animation.md) for how their bodies meet the ground and the air, and [Reputation System](Reputation-system.md).
 
 ## Draft
 

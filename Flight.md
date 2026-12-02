@@ -38,7 +38,7 @@ Landing is the most exposed moment in flight. A flyer on the ground is a large, 
 
 ## Flying in First Person
 
-Mounted flight uses the same reins and intent as riding on the ground, extended into three dimensions. The rider sets the heading, whether to climb or descend, and the pace, from a slow glide through a steady cruise to a hard sprint, and can tip the mount over into a dive. The mount does the flying: it handles the wingbeats, balance, and turbulence, and it pulls up on its own short of a cliff face. From the saddle the rider reads the animal the way a horseman does, through the rhythm of the wingbeats, the working of the shoulders under the saddle, and the breathing. When the beats grow laboured and the mount begins to sink between strokes, it is tiring.
+Mounted flight uses the same reins and intent as riding on the ground, extended into three dimensions. The rider sets the heading, whether to climb or descend, and the pace, from a slow glide through a steady cruise to a hard sprint, and can tip the mount over into a dive. The mount does the flying: it handles the wingbeats, balance, and turbulence, and it pulls up on its own short of a cliff face. From the saddle the rider reads the animal the way a horseman does, through the rhythm of the wingbeats, the working of the shoulders under the saddle, and the breathing. When the beats grow laboured and the mount begins to sink between strokes, it is tiring. None of this is a fixed flying animation: the wings, spine, and tail are shaped from the flight itself and the wind around it, as [Procedural Animation](Procedural-animation.md#bodies-in-the-air) sets out.
 
 Flying from the rider's own eyes is the most intense view in the game, and it is the main reason for the motion comfort options set out in [Accessibility](Accessibility.md).
 
@@ -114,7 +114,7 @@ Flyers can strike at a base from above, landing on its walls or inside its yard 
 
 ## Continue Reading
 
-Continue with [Creature Riding](Creature-riding.md) for the riding rules every flyer also follows, [Travel and Mounts](Travel-and-mounts.md) for where flight fits among the ways of crossing the world, and [Floating Islands](Biomes/Floating-islands.md) for the high country flight opens, and [Flight (Technical)](<Flight (Technical).md>) for how it is built in Unreal Engine 5.
+Continue with [Creature Riding](Creature-riding.md) for the riding rules every flyer also follows, [Travel and Mounts](Travel-and-mounts.md) for where flight fits among the ways of crossing the world, [Floating Islands](Biomes/Floating-islands.md) for the high country flight opens, [Procedural Animation](Procedural-animation.md) for how a flyer's body shows its flight, and [Flight (Technical)](<Flight (Technical).md>) for how it is built in Unreal Engine 5.
 
 ## Draft
 

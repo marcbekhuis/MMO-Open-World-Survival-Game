@@ -57,7 +57,9 @@ generators can find the reference; keep it when restructuring the file.
 
 State the physical facts concretely, because artists, 3D modellers, animators, and image generators
 work from them: metric size (comma decimals), limb count and where limbs attach, posture and how it
-moves, and colour zones. For a flying creature, also state its launch type — standing, run-up, or
+moves, and colour zones. The limb count also fixes how the body is aligned to the ground it stands on,
+by the support classes of [Procedural Animation](../../../../Procedural-animation.md#how-a-body-meets-a-slope),
+so say which limbs carry the body when that is not obvious. For a flying creature, also state its launch type — standing, run-up, or
 drop, as defined in [Flight](../../../../Flight.md#taking-off-and-landing) — or that it is mana-borne. For a
 tameable creature, state its shelter needs: the climate it requires and the space its body takes, as
 used by [Shelter for Creatures](../../../../Building-system.md#shelter-for-creatures). Describe encounters by what the creature does, the tell before its attacks,

@@ -80,6 +80,8 @@ The game is funded by a single subscription, with no box price and no store of a
 - [Survival](Survival.md)
 - [Movement](Movement.md)
 - [Movement (Technical)](<Movement (Technical).md>)
+- [Procedural Animation](Procedural-animation.md)
+- [Procedural Animation (Technical)](<Procedural-animation (Technical).md>)
 - [Actions](Actions.md)
 - [Melee Combat](Melee-combat.md)
 - [Melee Combat (Technical)](<Melee-combat (Technical).md>)
