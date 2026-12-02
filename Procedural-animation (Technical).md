@@ -38,13 +38,13 @@ Every rendered body runs the same four stages on the client that draws it. The a
  -------------------------------              -----------------
  actor transform, velocity ─────────┐
  FLocomotionView (movement guide) ──┤         ground traces (support points)
- flight sub-mode, stamina band ─────┼──► FPoseInputs ◄── UWindFieldSubsystem sample
+ flight sub-mode and attitude ──────┼──► FPoseInputs ◄── UWindFieldSubsystem sample
  behaviour state, action (taming) ──┘              │
                                                    ▼
    1. Authored pose      gait clips or Motion Matching, attack and tell clips,
                          wing stroke sampled by phase (section 4.2)
    2. Body alignment     pitch, roll, and height of the body from its support
-                         class (section 3.2); bank and path curve aloft (section 4.4)
+                         class (section 3.2); spine curve along the path aloft (section 4.4)
    3. Limb solve         feet, wrists, hands, wingtips to their targets:
                          Foot Placement, Leg IK, or Control Rig with Full Body IK
    4. Secondary motion   tail, membrane, and ear lag; gust response
@@ -53,7 +53,7 @@ Every rendered body runs the same four stages on the client that draws it. The a
                          skinned mesh, seat socket, first-person camera anchor
 ```
 
-The inputs are state every client already holds, so nothing in this guide adds to the replicated payload beyond one flight sub-mode byte that the flight guide already sends. Two clients compute the pose separately and do not produce identical bones; they produce the same stance from the same inputs, which is what the specification asks for.
+The inputs are state the movement and flight guides already replicate, a flyer's sub-mode and attitude among them, so this guide adds nothing to the replicated payload. Two clients compute the pose separately and do not produce identical bones; they produce the same stance from the same inputs, which is what the specification asks for.
 
 ## 2. Data Model
 
@@ -189,6 +189,7 @@ A flyer's pose is a function of values the flight rules already produce. On the 
 struct FFlightPoseInputs
 {
     EFlightSubMode SubMode;      // replicated by the flight guide
+    FQuat Attitude;              // heading, pitch, and bank from the flight step; replicated, never derived here
     float AirspeedMS;            // |velocity - wind sample|
     float ClimbRateMS;
     float TurnRateRadS;          // from the change of velocity heading
@@ -201,7 +202,7 @@ struct FFlightPoseInputs
 };
 ```
 
-Velocity and rotation replicate with the actor, and the wind field is deterministic from replicated weather state and cooked terrain, as the flight guide establishes, so an onlooker's client derives airspeed, turn rate, load factor, and the wind at each wingtip locally. `EffortFraction` follows from the energy model's table: it is highest in a climb, steady in level flight, and zero in a glide or a dive.
+The attitude is rule state, not pose. The flight rules produce the body's rotation in every step, as the `Step.Rotation` of [Flight (Technical)](<Flight (Technical).md#31-sub-modes-and-transitions>), because bank and pitch decide lift and turn, and it reaches onlookers with the body. It is carried as a quaternion end to end, since a vertical dive passes through the angles where pitch and roll as separate numbers are singular. Velocity replicates with the actor, and the wind field is deterministic from replicated weather state and cooked terrain, as the flight guide establishes, so an onlooker's client derives airspeed, turn rate, load factor, and the wind at each wingtip locally. `EffortFraction` follows from the energy model's table: it is highest in a climb, steady in level flight, and zero in a glide or a dive.
 
 ### 4.2 Wingbeats
 
@@ -213,7 +214,7 @@ Between strokes, and through the whole of a glide, dive, or pull-out, the wing i
 
 ### 4.4 The Body Along the Curve
 
-The body bends along its flight path. The path's curvature is `TurnRateRadS / AirspeedMS`, and a body of length `L` flying an arc of that curvature subtends an angle of curvature times `L`. The spine and tail chain is bent through that angle, clamped to the species' flexibility, with the head end leading the turn by a fraction of a second and the tail lagging it. Bank follows from the same two values, `atan(AirspeedMS * TurnRateRadS / g)`, and is applied to the body below the neck so the head stays closer to level. Pitch through a dive and a pull-out bends the chain in the vertical plane by the same rule. In a crosswind the flight rules already crab the heading into the wind, so the body's angle to its track needs nothing from this guide.
+The body bends along its flight path. The path's curvature is `TurnRateRadS / AirspeedMS`, and a body of length `L` flying an arc of that curvature subtends an angle of curvature times `L`. The spine and tail chain is bent through that angle, clamped to the species' flexibility, with the head end leading the turn by a fraction of a second and the tail lagging it. Bank, pitch, and heading are not solved here. They are the `Attitude` of section 4.1, which the flight rules own, and the pose applies it to the body as it stands; a bank derived on the client from the turn rate would disagree with the rules whenever a flyer slips, crabs, or rolls further than a level turn needs. The solve adds only what lies within the body: the curve of the spine along the arc, the head leading it, and a counter-rotation of the neck that holds the head closer to level than the banked chest. Through a dive and a pull-out the chain bends in the vertical plane by the same curvature rule, with the load factor giving the curvature. In a crosswind the flight rules already crab the heading into the wind, so the body's angle to its track needs nothing from this guide.
 
 ### 4.5 Wind
 
@@ -260,7 +261,7 @@ The solve is tiered by distance and by screen size, whichever is stricter, and e
 |---|---|---|---|
 | Full | Within 40 metres, and the local player always | Alignment, every limb, wing effectors, secondary motion | One per support, every frame |
 | Aligned | 40 to 150 metres | Alignment and flight shape; limbs play the authored pose | One per support at 10 Hz, interpolated |
-| Silhouette | Beyond 150 metres | Alignment from the slope under the actor alone; bank, sweep, and body curve aloft | None; uses the movement component's floor normal |
+| Silhouette | Beyond 150 metres | Alignment from the slope under the actor alone; the flight attitude, sweep, and body curve aloft | None; uses the movement component's floor normal |
 
 The ranges are starting values to be measured. Colossal bodies scale them by body length, so a [Titan Turtle](Creatures/Titan-turtle.md)'s feet are still placed at a distance where a wolf's are not. Above the tiers, Epic's [Animation Budget Allocator](https://dev.epicgames.com/documentation/unreal-engine/animation-budget-allocator-in-unreal-engine) caps total animation time per frame by throttling the update rate of budgeted skeletal mesh components, which is the backstop when a fight fills the screen. Bodies off screen stop evaluating through the visibility tick option. Flocks of [Birds](Creatures/Birds.md) are too many and too small for skeletal evaluation at all; their far representation is a vertex-animated mesh whose bank and flap rate are material parameters set from the same flight inputs. The engine's AnimToTexture plugin produces such meshes and is Experimental in 5.8, so the bird pipeline is a prototyping item.
 
@@ -307,6 +308,7 @@ How closely the server's two-trace tilt of [section 6](#6-servers-and-hit-volume
 | A flyer climbs, then glides, on a full and then a nearly empty stamina pool. | Strokes deepen and quicken in the climb and stop in the glide; on the low pool they are uneven and the body sags between them. |
 | The same dive pulled out cleanly and too sharply. | The clean pull-out ends with the wings locked and still; the sharp one bends the tips and shudders the membrane. |
 | A Highland Dragon flies a sustained turn. | The body is banked and visibly curved nose to tail along the arc, and the head turns into it first. |
+| A flyer holds a vertical dive, then banks hard out of the pull-out, watched by a second client. | The onlooker's body matches the owner's attitude throughout, with no flip as the dive passes vertical; the pose adds spine curve and head lead and never a bank of its own. |
 | A flyer glides past a cliff edge where ridge lift reaches one wingtip first. | That wing lifts, the body rolls away a few degrees, and a corrective stroke follows on that side. |
 | A standing flyer settles onto a wall top. | The hind feet reach for and close on the wall top before the weight comes down. |
 | Two clients watch the same wolf on a slope at 20 metres and at 200. | Both show the same stance at each distance; at 200 metres the body lies along the slope with no per-foot placement. |
