@@ -8,6 +8,8 @@ Every pose has two authors. An animator supplies the motion that makes a species
 
 The solve reads the rules and never writes them. Where a body stands, how fast it moves, what a slope costs it, and whether a blow lands are decided by [Movement](Movement.md), [Flight](Flight.md), [Melee Combat](Melee-combat.md), and [Health and Wounds](Health-and-wounds.md), and procedural animation only shows the result. This is what keeps it honest. A horse that leans into a climb is paying the stamina that the slope rules of [Movement](Movement.md#momentum) already charge, and a dragon whose wings shudder in a pull-out has already taken the strain that [Flight](Flight.md#diving) describes. Nothing a player reads off a body is decoration, because every solved pose is driven by a value the rules own.
 
+One part of the pose is shared with the rules: the lie of the whole body. A wolf or a horse standing on a bank is struck where it is seen. The shape that the blows of [Melee Combat](Melee-combat.md) and the regions of [Health and Wounds](Health-and-wounds.md) are judged against tilts along the slope with the animal's back, so a spear aimed at the raised shoulder of a horse climbing out of a ditch finds the shoulder. Its own attacks follow the same line, and a wolf lunging down a bank bites down the bank.
+
 A tell is never solved away. The readable cue before an attack, described for each creature in the [bestiary](Creatures.md), plays in full whatever the ground is doing, and the solve works around it. A wolf dropping its tail and rolling its shoulders low on a scree slope still drops and rolls exactly as it does on a road, with only its feet finding the stones.
 
 ## Feet on the Ground
@@ -42,7 +44,7 @@ The dragons walk this way too. A wyvern-bodied creature on the ground is a four-
 
 ### Six and Eight Legs
 
-A body on many legs has no upright to keep. It lies parallel to whatever its feet are holding, so a [Swamp Spider](Creatures/Swamp-spider.md) crosses from a cave floor onto the wall and then the roof in one unbroken walk, its body turning with the surface. Its legs are not played from a walk cycle laid over the ground. Each leg picks its own foothold within its reach and steps when the body has moved far enough past the last one, in the alternating pattern of its kind, so the legs find the stones, roots, and stalks that are actually there. The body rides steadily between them over ground rough enough to pitch a horse. A [Bamboo Spider](Creatures/Bamboo-spider.md) standing among real culms plants each leg beside one, which is the whole of its disguise.
+A body on many legs has no upright to keep. It lies parallel to whatever its feet are holding, so a [Swamp Spider](Creatures/Swamp-spider.md) crosses from a cave floor onto the wall and then the roof in one unbroken walk, its body turning with the surface. Its legs are not played from a walk cycle laid over the ground. Each leg picks its own foothold within its reach and steps when the body has moved far enough past the last one, in the alternating pattern of its kind, so the legs find the stones, roots, and stalks that are actually there. The body rides steadily between them over ground rough enough to pitch a horse. A [Bamboo Spider](Creatures/Bamboo-spider.md) standing among real culms plants each leg beside one, which is the whole of its disguise. Which surfaces such claws can hold, and the blow that breaks their hold, are rules of [Movement](Movement.md#climbing).
 
 ### No Legs and Grasping Limbs
 

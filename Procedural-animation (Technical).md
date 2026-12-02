@@ -8,7 +8,7 @@ This guide follows the same Unreal Engine 5.8 baseline as [Server Architecture (
 
 The migration boundary is the one the other guides set. What a pose needs to know, the ground under each support, the alignment of the body, and the flight values that shape a wing, is plain data computed by pure functions. Unreal is the integration layer that traces the world, runs the solvers, and skins the mesh. That matters more here than elsewhere, because two of the engine features best suited to this work are not production-ready in 5.8, and the rules must survive replacing them.
 
-Procedural animation is presentation. It reads the movement state of [Movement (Technical)](<Movement (Technical).md>), the flight state of [Flight (Technical)](<Flight (Technical).md>), and the wind field that guide defines, and it never writes to any of them. No rule in any other guide depends on a solved bone.
+Procedural animation is presentation. It reads the movement state of [Movement (Technical)](<Movement (Technical).md>), the flight state of [Flight (Technical)](<Flight (Technical).md>), and the wind field that guide defines, and it never writes to any of them. No rule in any other guide depends on a solved bone. The single value another guide reads from this one is the tilt of a four-legged body on a slope, which the server computes so that hit volumes lie where the body is drawn ([section 6](#6-servers-and-hit-volumes)).
 
 ---
 
@@ -173,7 +173,7 @@ A limp is an input, not a clip. The wound state of [Health and Wounds (Technical
 
 A body on six or eight legs has no authored walk laid over the ground. Each foot holds its foothold until the body has moved more than a step length past it, then swings to a new one traced ahead along the body's velocity, and the feet are grouped so that alternate sets step in turn. The engine's Locomotor rig unit, `FRigUnit_Locomotor`, implements this stepping model for a list of feet and foot sets, with sphere-cast ground collision, foot pitch and roll to the slope, and a pelvis that pitches and rolls with the ground by a signed fraction, negative for bipeds and positive for quadrupeds. It sits under the engine's experimental plugins in 5.8 and is flagged both Beta and Experimental, so the stepping rule above is specified here independently and the Locomotor is one implementation of it. Its output foot transforms drive Full Body IK either way.
 
-Walking a wall or a cave roof is a movement question before it is an animation one. The Character Movement Component accepts a per-character gravity direction through `SetGravityDirection`, so a platform body's movement turns its own floor toward the surface it holds and the animation layer aligns the body to the plane of its feet exactly as on flat ground. The movement mode that decides when a spider may leave the floor for the wall belongs to the movement guide and is not yet written.
+Walking a wall or a cave roof is a movement question before it is an animation one. The Character Movement Component accepts a per-character gravity direction through `SetGravityDirection`, so a platform body's movement turns its own floor toward the surface it holds and the animation layer aligns the body to the plane of its feet exactly as on flat ground. When a clinging body may leave the floor for a wall, which surfaces its claws hold, and how it loses its grip are movement rules, set out under clinging in [Movement (Technical)](<Movement (Technical).md#61-movement-modes>).
 
 ### 3.5 Chains and Grasping Limbs
 
@@ -235,7 +235,18 @@ Hands use the same limb solve with authored targets. A mantle or climb drives th
 
 A dedicated server evaluates none of this. The taming and wounds guides already place every server-side hit test in actor or body space because a server does not refresh the bones of a mesh nobody renders, and the 5.8 source agrees: a character's mesh defaults to `EVisibilityBasedAnimTickOption::AlwaysTickPose`, which advances the graph and skips the bone refresh when nothing renders. Servers go further and set `OnlyTickMontagesWhenNotRendered` on every body, under which the engine's own comment says the Animation Blueprint graph is not updated, so the cost of every solver in this guide falls on clients alone.
 
-The one value that touches gameplay geometry is the body's tilt. A Beam body drawn pitched along a slope while its hit volumes stay level would put a wolf's drawn shoulders outside its capsules on a steep bank. `SolveBodyAlignment` is engine-independent and needs only one trace per support, so the server can evaluate it on demand for a body whose hit volumes are about to be tested and apply the tilt to the body-space capsules of [Health and Wounds (Technical)](<Health-and-wounds (Technical).md>). Whether it should is recorded in [section 10](#10-open-implementation-questions).
+The one value the server does compute is the body's tilt, because hit volumes tilt with the body. A Beam body drawn pitched along a slope while its capsules stayed level would put a wolf's drawn shoulders outside them on a steep bank, and a blow that was fair on the attacker's screen would miss. The server therefore runs the same `SolveBodyAlignment` for every Beam body, with a cheaper set of hits: one trace under the centre of each girdle gives the pitch, and the floor normal the movement component already holds gives the side slope, so the cost is two traces where a client spends one per foot. The result passes through the same spring as on clients and is applied between the actor's transform and the body-space capsules of [Health and Wounds (Technical)](<Health-and-wounds (Technical).md#2-body-plans-and-regions>):
+
+```cpp
+// Server. World-space capsule = actor transform * tilt about the body origin * body-space capsule.
+FTransform UBodyAlignmentComponent::GetHitVolumeSpace() const
+{
+    const FTransform Tilt(Alignment.Tilt, FVector(0, 0, Alignment.HeightOffsetM * 100.0));
+    return Tilt * GetOwner()->GetActorTransform();
+}
+```
+
+The tilt is evaluated at 10 Hz and interpolated, only for a Beam body that is awake and has another character within 30 metres, both starting values; a dormant creature and one alone on a hillside cost nothing. Each sample is stored with the position in the hit-volume history that [Melee Combat (Technical)](<Melee-combat (Technical).md#6-hit-detection>) rewinds, so a strike is tested against the body as it lay at the attacker's view time. A rider's capsules take their mount's tilt about the mount's body origin, since the rider sits on the tilted back. A creature's attack shapes use the same space: the sphere or box that [Taming and Control (Technical)](<Taming-and-control (Technical).md>) places in front of the body is placed through `GetHitVolumeSpace`, so a wolf lunging down a bank bites down the bank, where its jaws are drawn. The other classes need nothing: an Upright body's capsules stay vertical with its spine, its few degrees of lean falling inside the hit tolerance, and a Platform body is turned to its surface as an actor by movement, which its capsules already follow.
 
 ## 7. First-Person Presentation
 
@@ -277,7 +288,7 @@ Epic publishes no reference for quadruped foot placement, for a wing driven by a
 
 ## 10. Open Implementation Questions
 
-Whether the server applies the body's tilt to hit volumes on demand, as [section 6](#6-servers-and-hit-volumes) sketches, or leaves the capsules level and accepts the mismatch on steep ground, is the first question, and it is decided by measuring how far a wolf's drawn shoulders leave its capsules at the walkable limit. The second is the Foot Placement node: it must be shown to plant four and more legs without sliding at this game's gaits before the Leg IK fallback is dropped, and its Experimental mark means it is re-checked at every engine upgrade. Platform bodies on walls need the movement mode that section 3.4 leaves to the movement guide, and forum reports of Locomotor-driven spiders tilting on uneven ground are untested here. The follow fractions, reaches, half-lives, and tier ranges in this guide are computed from the specification's wording and untried by hand. The cost of the Full tier is unmeasured, and the first measurement to take is a wolf pack fighting a mounted party at close range, with every body inside the 40-metre tier at once.
+How closely the server's two-trace tilt of [section 6](#6-servers-and-hit-volumes) matches the per-foot tilt a client draws is the first thing to measure, on a bank edge and on rubble, where the two differ most; the difference has to stay inside the hit tolerance, or the server takes one trace per foot for bodies in a fight. The next is the Foot Placement node: it must be shown to plant four and more legs without sliding at this game's gaits before the Leg IK fallback is dropped, and its Experimental mark means it is re-checked at every engine upgrade. Platform bodies on walls depend on the clinging mode of the movement guide, whose path finding across a turned floor is still open there, and forum reports of Locomotor-driven spiders tilting on uneven ground are untested here. The follow fractions, reaches, half-lives, and tier ranges in this guide are computed from the specification's wording and untried by hand. The cost of the Full tier is unmeasured, and the first measurement to take is a wolf pack fighting a mounted party at close range, with every body inside the 40-metre tier at once.
 
 ## 11. Design Validation Cases
 
@@ -300,6 +311,8 @@ Whether the server applies the body's tilt to hit volumes on demand, as [section
 | A standing flyer settles onto a wall top. | The hind feet reach for and close on the wall top before the weight comes down. |
 | Two clients watch the same wolf on a slope at 20 metres and at 200. | Both show the same stance at each distance; at 200 metres the body lies along the slope with no per-foot placement. |
 | A dedicated server runs a fight with thirty creatures. | No animation graph evaluates on the server; hit tests land as the wounds and taming guides specify. |
+| A player strikes at the drawn shoulders of a horse standing nose-up on a 30-degree bank, at 150 ms latency. | The server's capsules are pitched with the body and the blow lands on the shoulder; with the tilt disabled the same blow passes above the level capsules. |
+| A wolf sleeps alone on a hillside with no character within 30 metres, then a player approaches. | The server runs no alignment traces for it until the player comes within range, and the tilt is in the rewind history before the first strike can reach. |
 
 ## 12. Further Reading
 
