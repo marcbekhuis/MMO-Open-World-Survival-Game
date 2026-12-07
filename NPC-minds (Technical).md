@@ -21,8 +21,10 @@ Two findings shape the design. First, shipped games that give NPCs memory store 
 7. [The Conversation Layer](#7-the-conversation-layer)
 8. [Voice](#8-voice)
 9. [Legal Rules](#9-legal-rules)
-10. [Design Validation Cases](#10-design-validation-cases)
-11. [Further Reading](#11-further-reading)
+10. [Profiles, Mood, and Life Events](#10-profiles-mood-and-life-events)
+11. [Companions](#11-companions)
+12. [Design Validation Cases](#12-design-validation-cases)
+13. [Further Reading](#13-further-reading)
 
 ---
 
@@ -226,7 +228,40 @@ The 2025 SAG-AFTRA Interactive Media Agreement requires consent, disclosure, and
 
 Warner Bros. holds [US 10,926,179 B2](https://patents.google.com/patent/US10926179B2/en), "Nemesis characters, nemesis forts, social vendettas and followers in computer games", granted in 2021 with an adjusted expiry Google lists as 2036, and later filings in the same family. Its first claim, as summarised, covers detecting a game event between a player avatar and an NPC, changing the parameters on which an NPC opposing avatars is controlled, and outputting an indication of the change; commentary reads it as broad ([Legal 500](https://www.legal500.com/intelligence/united-states/intellectual-property/will-101-be-a-nemesis-to-warner-brothers%27-patent)). The hostile-memory boundary of [section 6](#6-hostile-memory) keeps opposing NPCs' parameters and presentation untouched by player encounters. Whether friendly memory, gossip, or rumour falls inside the claims, and the claims of the continuation filings, are questions for a patent attorney's freedom-to-operate opinion before launch.
 
-## 10. Design Validation Cases
+## 10. Profiles, Mood, and Life Events
+
+### 10.1 Profiles and Traits
+
+A resident's profile is data on the resident record: a trade, a home lot, family and neighbour links, a knowledge list of topic ids, a handful of opinion entries about people and places, and 2 or 3 traits from a fixed list.
+
+| Trait | What it weights |
+|---|---|
+| Brave / timid | Choice of reaction to danger events; flee or confront in raids |
+| Warm / wary | Familiarity gained per meeting; how readily small talk opens |
+| Gossipy / discreet | Chance and number of events passed on at gossip meetings (section 5) |
+| Greedy / generous | Salience of trades and gifts; opening offers in haggling |
+| Devout | Reactions to shrines, funerals, and omens; topics in small talk |
+| Proud | Salience of slights and of public help; how long a grudge lasts |
+
+Named story NPCs have hand-written profiles. All other profiles are generated when a resident is created, by the settlement generator of [Settlement Generation (Technical)](<Settlement-generation (Technical).md>), from authored archetype pieces per trade, culture, and settlement type: the trade comes from the lot, the family and neighbour links from the residents already there, and the knowledge list from trade, home region, and age. Generation combines authored fragments and never invents text, so a profile is content a writer has seen. Writers review samples from each settlement type rather than each resident.
+
+### 10.2 Town Mood
+
+Each settlement carries a mood vector — fear, grief, plenty, festivity, unease — on its record. Events add to it: a raid or a great creature's attack adds fear, deaths add grief, a good market week adds plenty, a feast day adds festivity, and empty roads add unease. Each component decays toward the settlement's baseline with a half-life of a reference 3 world days. The mood is replicated as a few quantised values and read by the StateTree's ambient behaviour (doors shut, pace, where residents gather), by the written line pools, which carry mood variants, by the AI packet, and by the music system. Residents' traits scale how strongly each one shows the mood.
+
+### 10.3 Life Events
+
+A weekly batch job over each settlement's records advances residents' lives. It reads relationships between residents, traits, and the town's mood and fortunes, and rolls a small number of life events from an authored table with conditions and weights: a courtship that has run long becomes a wedding, a quarrel between proud neighbours becomes a feud, a smith with work and a youngster nearby takes an apprentice, a resident killed becomes a funeral. Each event changes records — a relationship, a role, a lot's occupant — and schedules an episode of [Settlement Generation (Technical)](<Settlement-generation (Technical).md#54-crowd-life-episodes-bumps-and-mounts>) at a place and time, so a wedding is held in the square on its day whether or not players are present, and those who are remember it. Vacant posts are filled by the repopulation of the same guide. Life events respect [Content and Tone](Content-and-tone.md): courtship and marriage are shown, intimacy is not, and children take part only in safe roles.
+
+### 10.4 Criers
+
+In settlements of town size and above, a crier resident runs a reading task at set hours from a news digest: the most salient events in the settlement's gossip pool, weighted by recency and reliability, and the most urgent quest hooks. Each item is read from a written template per event type with its certainty, so a second-hand item is read as hearsay; with the AI layer on, the crier's wording is model-written from the same digest. Hearing the crier writes nothing to a player's memory and moves nothing; it only tells.
+
+## 11. Companions
+
+Hired guards and travel companions keep a companion record for their employer in place of an ordinary relationship: 16 event slots instead of 4, and a trip log of a reference 8 entries, each a place, a day, and the most salient event there. Companion events are promoted to long-term memory at a lower threshold, because shared danger is the weight that matters on the road. The companion's StateTree runs a recollection task at rest stops and on returning to a logged place, choosing an entry by salience and how long ago it was last mentioned and speaking a written line from it, or a model-written one with the AI layer on. Shared hardship raises the companion's loyalty, read by the hired-guard rules of [Non-Player Characters](NPCs.md#hired-guards) beside pay and reputation, and grievances — a comrade abandoned, wages late — lower it and are spoken aloud.
+
+## 12. Design Validation Cases
 
 Prototyping should demonstrate each of the following before the system is considered sound:
 
@@ -244,9 +279,12 @@ Prototyping should demonstrate each of the following before the system is consid
 | A guard's StateTree sets an urgency-3 directive to warn of a closed road while a player talks about the weather | The guard turns the talk to the road at once and returns to it; with the model failing, the written fallback warning is spoken |
 | A Royal Dragon passes low over a market with two players present, one with the AI layer on | The same three stallholders duck and shout for both; one player hears model-written lines, the other written ones |
 | A player walks past an open smithy with a notched sword on the belt, then again with the sword in the pack, then again past a closed smithy | The smith calls out an offer to repair it the first time, says nothing about a sword she cannot see, sees nothing through the closed walls, and does not repeat the offer within the cooldown |
+| A raid kills a baker in a town; a week passes | The town's fear and grief rise and fade over days; a funeral is held; the stall stands empty until repopulation fills it; the crier reads the raid as news and the funeral as hearsay to those who missed it |
+| Two bakers in one town, one timid and one brave, when a dragon passes | The timid one shutters and hides, the brave one comes out to look |
+| A guard who was at a hard fight with their employer, and one hired the same day | The veteran recalls the fight at the next rest stop and holds a post longer when wages run late |
 | A player speaks to a bartender by push-to-talk, then opens the memory view and clears it | No audio is stored; the bartender's note and events about the player are listed and then gone; the bartender greets them as a stranger |
 
-## 11. Further Reading
+## 13. Further Reading
 
 - [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442), memory streams, retrieval, and reflection
 - [Project Sid](https://arxiv.org/abs/2411.00114), many-agent memory and coherence

@@ -8,7 +8,7 @@ The score works in two registers that depend on each other. Through normal explo
 
 ## Regional Identity and Emotional Contrast
 
-Music mirrors the visual contrast set out in [Art Direction](Art-direction.md). Peaceful regions are scored warm and melodic, beautiful enough that a player lingers; horror regions turn to dissonance, drones, and near-silence broken by sounds that feel wrong, so a place can frighten through the ears before the eyes confirm it. Each realm and culture carries its own instrumentation, so that crossing from human lands into elven or dwarven territory is something a player can hear as well as see.
+Music mirrors the visual contrast set out in [Art Direction](Art-direction.md), and inside a settlement it follows the town's mood of [NPC Minds](NPC-minds.md#town-mood), subdued after an attack and lively on a feast day. Peaceful regions are scored warm and melodic, beautiful enough that a player lingers; horror regions turn to dissonance, drones, and near-silence broken by sounds that feel wrong, so a place can frighten through the ears before the eyes confirm it. Each realm and culture carries its own instrumentation, so that crossing from human lands into elven or dwarven territory is something a player can hear as well as see.
 
 ## Sound Design: Visceral and Diegetic
 

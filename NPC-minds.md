@@ -4,6 +4,12 @@ The people of this world remember. A bartender knows the face of a regular and w
 
 This document is the conceptual design. Its implementation in Unreal Engine 5, from the memory records to the conversation and voice pipeline and the legal rules they follow, is set out in [NPC Minds (Technical)](<NPC-minds (Technical).md>).
 
+## Who They Are
+
+Every resident is somebody in particular. Each has a profile: a trade, a home, a family and neighbours, habits, opinions about the town and the people in it, and what they know about the world, which is what their life has taught them and little more. On top of the profile sit a few traits of character — brave or timid, warm or wary, greedy, devout, gossipy, proud — and the traits decide much of how a person behaves when something happens. A timid baker bolts her shutters at the first shout and a brave one comes out with a rolling pin; a warm innkeeper knows a newcomer's name by the second evening and a wary one takes a month; a gossip passes on everything they hear and a discreet neighbour keeps it to themselves. Two people with the same trade in the same street are never the same person.
+
+The people who carry a settlement's authored stories, a quest giver, a shrine keeper, a foreman stretched past breaking, are written by hand. Everyone else is drawn from the same pieces: a profile built from the settlement's place, size, and trades and from the family and neighbours a resident already has, so a whole city of thousands is populated by people who fit where they live.
+
 ## What an NPC Remembers
 
 Every NPC remembers what happens to them and around them: who they met, what was done, what was given or taken, what was talked about, and how it felt. Most of it is short-term memory. A stranger who bought a drink, a passer-by who asked the way, a neighbour's argument in the street are remembered for a few days and then fade, exactly as they would for a person. Two things move a memory into long-term memory. The first is repetition: the same person coming back to the same stall, the same game of catch played on different days, the same topic raised again and again. The second is weight: a rescue, a theft, a gift that mattered, a fight, a kindness at a bad moment. A single strong moment is remembered for months; the trivial is gone within a week; and the things that defined a relationship, the person who saved a life or killed a brother, are remembered for years.
@@ -24,11 +30,27 @@ People talk. Strong memories spread from those who saw something to those they m
 
 Gossip shapes how individual people treat a player: whether the baker smiles, whether the guard watches them a little longer, whether a mother calls her child in. It never moves a faction's standing. That stays the work of the [Reputation System](Reputation-system.md#witnesses), which moves standing only from what its own people witnessed, so a rumour cannot ruin a player by itself and a player cannot buy a faction's trust by charming its gossips. Gossip carries what NPCs saw done to their own people; a killing between players is no NPC's business, as the Reputation System already holds, and no rumour turns into a bounty.
 
+## Town Mood
+
+A settlement feels what happens to it, as a whole. Its mood is set by recent events and fades back toward its ordinary self over days: fear after a dragon attack or a raid, grief after deaths, plenty after a good harvest or a profitable season, celebration on feast days, unease when the roads have gone quiet. Mood shows in everything at once. After an attack people keep their doors shut, walk quickly, and talk low, and the tavern is half empty; after a harvest there is music in the square and people linger in the street. It shapes what people say and how readily they talk to strangers, and the [score](Audio-direction.md) follows the town's mood as it follows the land's.
+
+## Lives That Move On
+
+Residents' lives change over the weeks a player knows them. Two neighbours who have been courting marry, and the square is decked for it. A quarrel over a field boundary becomes a feud that the whole street takes sides in. A smith takes on an apprentice, and the boy who used to hang around the forge is now working at it. A raid leaves dead, and the town holds a funeral; the dead baker's stall stands empty until someone new takes it on, and her neighbours remember her. These changes follow from the residents' relationships and the town's mood and fortunes, play out where players can see them, and are remembered like anything else, so a player who was at the wedding is someone the couple remembers.
+
+## News in the Square
+
+In towns and cities, a crier or a notice-reader turns the town's talk into news. At set hours they read out the strongest local news the town has heard — the burned bandit camp, the dragon seen over the eastern farms, the wedding, the price of grain — along with the work that most needs doing, so a player arriving in a town learns what has been happening there and where help is wanted. The crier tells only what the town knows and believes, with the same uncertainty gossip carries, so a rumour is read out as a rumour.
+
 ## Remembering Without Knowing Everything
 
 An NPC remembers only what it could know. It saw something, was there when it was said, or heard it from someone who did. It never knows what a player did elsewhere unless the story reached it, and it never recognises a player it has not met, so familiarity grows slowly. A stranger is greeted as a stranger, a regular is known by face, and only someone a person knows well hears that person speak of their own life.
 
 Memory never becomes a lever on the rules. Bringing the same gift every day stops pleasing an NPC long before it becomes a strategy, and no amount of friendship makes a merchant sell below the market or a guard look away from a theft that the Reputation System has already counted.
+
+## Companions on the Road
+
+The people who travel with a player remember the road more richly than anyone else. A hired guard or a companion of [Non-Player Characters](NPCs.md#hired-guards) keeps the trips they shared: the fight at the ford, the night the rain would not stop, the dragon that passed over without seeing them. They bring it up later, by a fire or on a familiar stretch of road, and a guard who has been through hard days with an employer stands by them more steadily than one hired yesterday. A companion remembers the bad too, a comrade left behind or wages paid late, and says so.
 
 ## Foes Remember as the World Does
 

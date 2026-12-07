@@ -36,6 +36,8 @@ A little over a dozen species ship with behaviour of their own, written to the s
 
 The [Building System](Building-system.md), upkeep stores, outskirts plots, offline raids and siege from [Raids and Conquest](Raids.md) all ship, along with hired guards from [Non-Player Characters](NPCs.md). If the schedule slips, siege magic and warded stone are the first things to leave the first release, and bases are then raided with tools, fire and creatures. Enslaved NPC labour and guards come later, and so do the conquest of contested ground and the diplomacy of [Guilds and Factions](Guilds-and-factions.md); at launch guilds build, raid, and defend, but do not yet hold territory. The [Economy](Economy.md) ships as written, with per-settlement ledgers and prices that drift around authored regional bases.
 
+[NPC Minds](NPC-minds.md) ships its memory, story threads, gossip, town mood, life events, criers, and written dialogue and reactions. The optional AI layer of free conversation and model-written reactions follows after launch, once its running cost, quality, and legal review are proven with players in early access, and the game is complete without it.
+
 [Quests](Quests.md) at launch are systemic, settlement contracts, bounties, and the situations of the bestiary's story hooks, with a short authored arc for each starting city. [Dungeons](Structures/Dungeons.md) are hand-built: a few great dungeons, made with the care that only authored spaces receive, while generated dungeons follow later.
 
 ## Production Discipline
