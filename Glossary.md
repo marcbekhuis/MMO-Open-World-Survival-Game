@@ -16,6 +16,12 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Heartland** — the settled interior of a realm, where great cities, their farm belts, farming hamlets, villages, and towns lie close together and the countryside thins out toward the frontier. See [Structures](Structures.md#how-settlements-spread).
 
+**Wind field** — the single description of what the air is doing at any point and moment, built from prevailing wind, height, ridge lift, thermals, cloud turbulence, and the air that great flyers push around. Flight, fire, smoke, foliage, cloth, and clouds all read it. See [Wind](Wind.md).
+
+**Downwash** — the air a flyer drives toward the ground to hold itself up, strongest in a standing launch, a hover, or a landing. A great flyer's downwash bends trees, blows out small flames, fans large fires, and scatters smoke. See [Wind](Wind.md#wings-in-the-air).
+
+**Cloud deck** — a flat, continuous layer of cloud over a region, which hides what is above it from the ground and what is below it from the sky. See [Weather, Time, and Seasons](Weather-time-and-seasons.md#clouds).
+
 ## Settlements and structures
 
 **Great city** — a city of capital scale where players begin, train, trade, and organise: a safe city with trainers, banking, markets, and a portal. Each playable people has several. Some are the seat of a realm, but most are not. See [Great cities](Structures/Great-cities.md).
@@ -205,6 +211,8 @@ This glossary defines the recurring archetype terms the design relies on, so the
 **Upgrade direction** — a build choice an upgrade point is spent on, such as more slots, lower mana drain, or preservation for the Item Box. Each direction trades depth in one spell against everything else the points could buy. See [Magic](Magic.md) and [Item Box](Magic/Spells/Misc/Item-box.md).
 
 **Item Box** — a late-game mage spell that gives the caster a private pocket of magical space reachable by the caster alone. Its contents sit outside carry weight and never appear on the corpse after death, and the cost is mana: a significant sum to open it, a continuous drain while items are stored, and a finite number of slots. See [Item Box](Magic/Spells/Misc/Item-box.md) and [Death and loss](Death-and-loss.md).
+
+**Clinging fire** — the burning liquid of dragon fire, which sticks to what it strikes and keeps burning. A splash of water only weakens it; soaking or smothering puts it out. See [Fire](Fire.md#dragon-fire).
 
 ## Server and technical
 

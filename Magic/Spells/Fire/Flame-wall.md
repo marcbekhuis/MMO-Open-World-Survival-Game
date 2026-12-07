@@ -16,7 +16,7 @@ Upgrades can lengthen the wall, raise it higher, extend its duration, or improve
 
 ## Trade-Offs
 
-Length, duration, and heat all increase mana upkeep. The wall is highly visible, can reveal a hidden group, and is unreliable on open water or in severe rain. Poor placement may obstruct allies as effectively as enemies, and the caster cannot move an existing wall once it has formed.
+Length, duration, and heat all increase mana upkeep. The wall is highly visible, can reveal a hidden group, and is unreliable on open water or in severe rain. Its flames lean with the wind, so a wall raised into a stiff breeze leans back over its caster, and the wingbeats of a great flyer fan it into something harder to control, as [Fire](../../../Fire.md#wind-and-fire) describes. Poor placement may obstruct allies as effectively as enemies, and the caster cannot move an existing wall once it has formed.
 
 ## Continue Reading
 

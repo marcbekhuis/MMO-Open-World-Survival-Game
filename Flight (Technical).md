@@ -10,7 +10,7 @@ Flight is built on top of the riding architecture in [Creature Riding (Technical
 
 The same migration boundary applies as in the server guide. The flight rules in this guide — launch feasibility, the energy and pull-out model, the wind field, breath, the mana reserve, and the harness — are plain functions over plain data, specified independently of Unreal actors. Unreal is the integration layer that moves the capsule, replicates the result, and draws the sky, and that layer can be replaced without changing a rule or a stored record.
 
-Three engine gaps shape the design. Epic's 5.8 documentation describes no built-in flying navigation and no breath or oxygen system, and it states that the [Wind Directional Source](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UWindDirectionalSourceComponent) affects SpeedTree assets only. The game therefore builds its own server-side wind field, breath stat, and air steering, and drives the visual wind from the same field.
+Two engine gaps shape the design. Epic's 5.8 documentation describes no built-in flying navigation and no breath or oxygen system, so the game builds its own breath stat and air steering. The wind every flight step reads is the game's own server-side wind field, defined in [Wind (Technical)](<Wind (Technical).md>), because the engine's wind features are presentation systems.
 
 ---
 
@@ -291,39 +291,15 @@ On every dive step `Instinct::Apply` projects the flyer's path forward and measu
 
 ## 6. The Wind Field
 
-### 6.1 Composition
+`UWindFieldSubsystem`, its layers, and how clients draw it are defined in [Wind (Technical)](<Wind (Technical).md#2-the-wind-field>). Flight reads the base field only, through `SampleBase`, so a flyer's own downwash never acts on it and the owning client's prediction never depends on another creature's wake ([Wind (Technical)](<Wind (Technical).md#22-who-samples-what>)). The base field already includes the turbulence of convective and storm cloud.
 
-`UWindFieldSubsystem` answers one question: what is the air doing at this point at this time. It is a deterministic function of replicated weather state and cooked terrain data, so the server and the owning client get the same answer for prediction, and every client can drive its visual wind from it.
-
-```cpp
-struct FWindSample
-{
-    FVector3f Horizontal;   // m/s, prevailing wind adjusted for height and terrain
-    float Vertical;         // m/s; positive is lift (ridge, thermal), negative is sink
-    float Turbulence;       // 0..1, gust amplitude used for drift and pull-out margin
-};
-```
-
-The sample sums four layers:
-
-1. **Prevailing wind.** Each region's direction and strength for the current season and weather, from the weather state that [Weather, Time, and Seasons](Weather-time-and-seasons.md) defines, replicated as a few numbers per region and blended across region edges.
-2. **Height profile.** Wind speed grows with height above ground by a power law whose exponent depends on surface roughness, so it is weak and broken near the ground and strong and steady higher up. Roughness — forest, open water, built-up ground — comes from a land-cover grid baked with the level, and the same grid sets the near-ground turbulence that decays with height.
-3. **Ridge lift.** Where the wind blows against rising terrain, the air is pushed upward in proportion to the wind speed and the slope facing it, decaying with height above the slope. The terrain gradient is precomputed per tile, so the term costs a lookup.
-4. **Thermals and sink.** By day, thermals rise over surfaces with a heat factor from their biome, strongest over the [Mesa](Biomes/Mesa.md) and the [Scorching Desert](Biomes/Scorching-desert.md), scaled by sun elevation. Cold water gives gentle sink, and night removes thermals entirely.
-
-Thermals are discrete columns with a position, radius, strength, and lifetime. The server rolls them for each region and time window and replicates the short list, rather than having clients reproduce them from a seed, for the same reason the [Settlement Generation guide](<Settlement-generation (Technical).md>) gives: Epic makes no promise that a seeded random stream matches across platforms.
-
-### 6.2 Uses
-
-Every flight step samples the field once at the flyer's position; the wing-rig does the same. Crosswind drift follows from airspeed-plus-wind integration without extra rules. While the rider is steering, the mount's heading-hold crabs into the wind to keep its track, at the small cost of flying partly sideways; when the rider stops correcting, the mount holds its heading rather than its track and drifts. A leviathan treats the horizontal wind as force on a sail, as [section 11](#11-mana-borne-flight) describes.
-
-Clients drive what a rider reads the wind from with the same field: foliage through the Wind Directional Source, and smoke, banners, grass, cloud drift, and whitecaps through material and effect parameters. Epic exposes the scene's wind parameters only in C++, through [`FSceneInterface`](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FSceneInterface) on the rendering side, and their availability on a headless dedicated server is unverified, so the game's field is the source and the rendering wind its consumer.
+Every flight step samples the field once at the flyer's position; the wing-rig does the same. Crosswind drift follows from airspeed-plus-wind integration without extra rules. While the rider is steering, the mount's heading-hold crabs into the wind to keep its track, at the small cost of flying partly sideways; when the rider stops correcting, the mount holds its heading rather than its track and drifts. A leviathan treats the horizontal wind as force on a sail, as [section 11](#11-mana-borne-flight) describes. In return, flight supplies the wind system with each flyer's sub-mode, mass, wingspan, and airspeed, from which the downwash and wakes of [Wind (Technical)](<Wind (Technical).md#3-local-sources-from-flyers>) are derived.
 
 ## 7. Load, Weather, and Altitude
 
 ### 7.1 Load
 
-A flyer's mass is its body plus everything the riding layer's tack-based inventory says it carries, rider included. Flight reads the total and uses it in four places: launch feasibility and run length ([section 4.1](#41-launch-feasibility)), the climb cost, the usable pull-out load factor, and stall speed, which also scales with the square root of the mass ratio. No separate cargo limit exists for flyers; light saddlebags are simply all a winged flyer can carry and still launch, and an overloaded flyer refuses through the launch check. A mana-borne flyer reads the mass of its deck instead, as [section 11.2](#112-the-mana-reserve) describes.
+A flyer's mass is its body plus everything the riding layer's tack-based inventory says it carries, rider included, plus any ice its wings have gathered in cloud ([Wind (Technical)](<Wind (Technical).md#63-cloud-in-play>)). Flight reads the total and uses it in four places: launch feasibility and run length ([section 4.1](#41-launch-feasibility)), the climb cost, the usable pull-out load factor, and stall speed, which also scales with the square root of the mass ratio. No separate cargo limit exists for flyers; light saddlebags are simply all a winged flyer can carry and still launch, and an overloaded flyer refuses through the launch check. A mana-borne flyer reads the mass of its deck instead, as [section 11.2](#112-the-mana-reserve) describes.
 
 ### 7.2 Weather
 
@@ -513,14 +489,12 @@ Prototyping should demonstrate each of the following before the system is consid
 - [Environment Query System](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-in-unreal-engine)
 - [AI Perception](https://dev.epicgames.com/documentation/unreal-engine/ai-perception-in-unreal-engine)
 - [Navigation System](https://dev.epicgames.com/documentation/unreal-engine/navigation-system-in-unreal-engine)
-- [UWindDirectionalSourceComponent API reference](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UWindDirectionalSourceComponent)
-- [FSceneInterface API reference](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FSceneInterface)
 - [First Person Rendering](https://dev.epicgames.com/documentation/unreal-engine/first-person-rendering)
 - [Unreal Engine 5.8 Release Notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes)
 
 ## Continue Reading
 
-Continue with the [Flight specification](Flight.md) this guide implements and [Creature Riding (Technical)](<Creature-riding (Technical).md>) for the mount architecture it builds on. [Taming and Control (Technical)](<Taming-and-control (Technical).md>) owns the bond and the creature's AI that flight defers to, [Procedural Animation (Technical)](<Procedural-animation (Technical).md>) owns the pose a flyer takes from this model, [Building System (Technical)](<Building-system (Technical).md>) owns the leviathan's deck and the spatial queries landing uses, and [Server Architecture (Technical)](<Server-architecture (Technical).md>) owns relevance, transfer groups, and persistence.
+Continue with the [Flight specification](Flight.md) this guide implements and [Creature Riding (Technical)](<Creature-riding (Technical).md>) for the mount architecture it builds on. [Wind (Technical)](<Wind (Technical).md>) owns the wind field every flight step samples. [Taming and Control (Technical)](<Taming-and-control (Technical).md>) owns the bond and the creature's AI that flight defers to, [Procedural Animation (Technical)](<Procedural-animation (Technical).md>) owns the pose a flyer takes from this model, [Building System (Technical)](<Building-system (Technical).md>) owns the leviathan's deck and the spatial queries landing uses, and [Server Architecture (Technical)](<Server-architecture (Technical).md>) owns relevance, transfer groups, and persistence.
 
 ## Draft
 

@@ -116,7 +116,7 @@ The region a head capsule belongs to is also what the specification's helmet and
 
 ## 3. From Hit to Injury
 
-A hit arrives as energy of a kind at a contact point, produced by the impact resolution of [Melee Combat (Technical)](<Melee-combat (Technical).md#7-impact-resolution>) or by a fall, a fire, or a creature's attack shape.
+A hit arrives as energy of a kind at a contact point, produced by the impact resolution of [Melee Combat (Technical)](<Melee-combat (Technical).md#7-impact-resolution>) or by a fall, a fire, or a creature's attack shape. Fire is the one source that keeps arriving: a body standing in fire, or carrying a burning patch on a region, receives a `Burn` event at that region every second for as long as [Fire (Technical)](<Fire (Technical).md#41-bodies-and-items>) says it burns, and each event raises the region's burn wound in the ordinary way of section 4.
 
 ```cpp
 USTRUCT()
@@ -291,7 +291,7 @@ Falls enter through `ApplyDamage` as crush at each leg's contact point with `bIg
 
 ## Continue Reading
 
-Continue with the [Health and Wounds specification](Health-and-wounds.md) this guide implements, [Melee Combat (Technical)](<Melee-combat (Technical).md>) for the impact that produces a damage event, [Movement (Technical)](<Movement (Technical).md>) for the conditions injury feeds and the falls that wound, and [Taming and Control (Technical)](<Taming-and-control (Technical).md>) for the creature attack shapes and perception that share its reasoning.
+Continue with the [Health and Wounds specification](Health-and-wounds.md) this guide implements, [Melee Combat (Technical)](<Melee-combat (Technical).md>) for the impact that produces a damage event, [Movement (Technical)](<Movement (Technical).md>) for the conditions injury feeds and the falls that wound, and [Taming and Control (Technical)](<Taming-and-control (Technical).md>) for the creature attack shapes and perception that share its reasoning, and [Fire (Technical)](<Fire (Technical).md>) for the burning that feeds burn wounds.
 
 ## Draft
 

@@ -54,7 +54,7 @@ The design should support cooperation without making it mandatory for every acti
 
 ## Technical Direction
 
-The game targets Unreal Engine 5 and assumes a distributed server model designed for a seamless persistent world. The conceptual networking model lives in [Server Architecture](Server-architecture.md), while implementation-oriented notes live separately in [Server Architecture (Technical)](<Server-architecture (Technical).md>). Rendering and synchronization decisions should stay aligned with [Dynamic Culling & Render Distance](Dynamic-culling-and-render-distance.md), especially for fast-moving creatures, flying entities, and large outdoor spaces. What ships first, what follows, and how the launch falls back to one server per world if multi-server handoff is not ready are set out in [Launch Scope](Launch-scope.md).
+The game targets Unreal Engine 5 and assumes a distributed server model designed for a seamless persistent world. The conceptual networking model lives in [Server Architecture](Server-architecture.md), while implementation-oriented notes live separately in [Server Architecture (Technical)](<Server-architecture (Technical).md>). Rendering and synchronization decisions should stay aligned with [Dynamic Culling & Render Distance](Dynamic-culling-and-render-distance.md), especially for fast-moving creatures, flying entities, and large outdoor spaces. Engine features worth evaluating but not yet adopted are kept in the [Engine Feature Watchlist](Engine-feature-watchlist.md). What ships first, what follows, and how the launch falls back to one server per world if multi-server handoff is not ready are set out in [Launch Scope](Launch-scope.md).
 
 The game is funded by a single subscription, with no box price and no store of any kind: the subscription is the only thing ever sold, and it is built for PC first with consoles kept within reach for later. The full reasoning, including the refusal to sell anything else, is set out in [Monetization and Platforms](Monetization.md).
 
@@ -64,12 +64,17 @@ The game is funded by a single subscription, with no box price and no store of a
 - [Setting and Lore](Setting-and-lore.md)
 - [Content and Tone](Content-and-tone.md)
 - [Art Direction](Art-direction.md) (including [authoring an asset](Art-direction.md#authoring-an-asset))
+- [Art Direction (Technical)](<Art-direction (Technical).md>)
 - [Building Materials](Art-direction/Building-materials.md)
 - [Surface Authoring](Art-direction/Surface-authoring.md)
 - [Audio Direction](Audio-direction.md)
 - [UI and HUD](UI-and-HUD.md)
 - [Biomes](World.md#biome-variety)
 - [Weather, Time, and Seasons](Weather-time-and-seasons.md)
+- [Wind](Wind.md)
+- [Wind (Technical)](<Wind (Technical).md>)
+- [Fire](Fire.md)
+- [Fire (Technical)](<Fire (Technical).md>)
 - [Creatures](Creatures.md)
 - [Populations and Spawning](Populations-and-spawning.md)
 - [Races](Races.md)
@@ -120,6 +125,7 @@ The game is funded by a single subscription, with no box price and no store of a
 - [Server Architecture](Server-architecture.md)
 - [Server Architecture (Technical)](<Server-architecture (Technical).md>)
 - [Dynamic Culling & Render Distance](Dynamic-culling-and-render-distance.md)
+- [Engine Feature Watchlist](Engine-feature-watchlist.md)
 - [Monetization and Platforms](Monetization.md)
 - [Launch Scope](Launch-scope.md)
 - [Glossary](Glossary.md)

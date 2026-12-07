@@ -84,7 +84,7 @@ Every piece has a stability value, and nothing stands without it. A foundation o
 
 Each material carries support in its own way. Stone stands tall but spans poorly without support beneath it, while timber spans further but cannot rise as high, and reinforced stone does both well. A builder sees all of this as they work. The placement preview colours each piece by its stability, shading from blue through green and yellow to red as support thins out, and a builder's hammer shows the same colours on anything already built. A structure's weak points are therefore visible to its owner and, at a glance, to anyone planning to bring it down.
 
-Stability is recalculated only around a piece that is placed, removed, or destroyed, never across a whole base at once, which keeps large settlements cheap for the servers to hold. When a piece is destroyed, every piece that depended on it loses support. Anything that drops to zero collapses, and the falling rubble damages whatever lies beneath it. Raiders who understand this go for the pillars rather than the walls. A chest, bed, or trough that stood on a piece that falls drops as a damaged item, and whatever it held spills into a pile that anyone may loot.
+Stability is recalculated only around a piece that is placed, removed, or destroyed, never across a whole base at once, which keeps large settlements cheap for the servers to hold. When a piece is destroyed, every piece that depended on it loses support. Anything that drops to zero collapses, and the falling rubble damages whatever lies beneath it. A collapse is seen as it would happen: a stone wall breaks into blocks that tumble and settle in a cloud of dust, a timber floor splinters and drops through, and a wall struck by a [Fireball](Magic/Spells/Fire/Fireball.md) bursts outward. Raiders who understand this go for the pillars rather than the walls. A chest, bed, or trough that stood on a piece that falls drops as a damaged item, and whatever it held spills into a pile that anyone may loot.
 
 ### A Wall Raised Step by Step
 
@@ -110,7 +110,7 @@ Anything that stands can be brought down, and almost anything can do it, at very
 
 - **Cutting** from axes and blades bites quickly into thatch and timber and barely scratches stone.
 - **Crushing** from picks, hammers, battering rams, catapults, and the weight of great creatures is what stone fears, and it is the steady work of any siege.
-- **Fire** from torches, burning oil, fire magic, and the breath of a [Royal Dragon](Creatures/Royal-dragon.md) devours thatch and timber and only scorches stone. Burning pieces keep losing strength until the fire is put out or rain douses it, and flames spread from one timber piece to the next.
+- **Fire** from torches, burning oil, fire magic, and the breath of a [Royal Dragon](Creatures/Royal-dragon.md) devours thatch and timber and only scorches stone. Burning pieces keep losing strength until the fire is put out or rain douses it, and flames spread from one timber piece to the next. The burning liquid of dragon fire clings to whatever it splashes, stone included, and keeps burning there until it is smothered or soaked, as [Fire](Fire.md#dragon-fire) describes.
 - **Explosive** force from the largest fire spells, such as [Fireball](Magic/Spells/Fire/Fireball.md), damages every material, and it is the closest thing this world has to a breaching charge.
 - **Earth** magic shakes and cracks stone and the ground under foundations, turning a mage into a sapper; [Fissure](Magic/Spells/Earth/Fissure.md) is the school's siege spell.
 

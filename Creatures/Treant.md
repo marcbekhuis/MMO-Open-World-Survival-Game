@@ -20,7 +20,7 @@ The response climbs in steps, and each step gives the player a chance to stop. I
 
 The ladder ends when the offender leaves the area or stops the act that started it. The treants do not pursue past the edge of their grove, and the forest reopens its paths behind a player who is walking away. Treants judge what is done to the forest, not who does it: no race, faction, or settlement is exempt, and an elf who fells a tree is met exactly as anyone else would be.
 
-Fire deserves its own warning. Bark burns, and flame drives a treant back further than any blade, but a fire in the forest is the most serious offence there is. It moves the offender several steps up the ladder at once, and the treants it draws in do not break off while the forest is still burning. Striking a treant is a shortcut of the same kind: a Sapling's cry calls the Guardians without waiting for the warnings in between.
+Fire deserves its own warning. Bark burns, and flame drives a treant back further than any blade, but a fire in the forest, which runs through the undergrowth as [Fire](../Fire.md#how-fire-spreads) describes, is the most serious offence there is. It moves the offender several steps up the ladder at once, and the treants it draws in do not break off while the forest is still burning. Striking a treant is a shortcut of the same kind: a Sapling's cry calls the Guardians without waiting for the warnings in between.
 
 ## Habitat and Ecology
 

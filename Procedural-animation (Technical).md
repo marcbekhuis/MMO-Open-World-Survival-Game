@@ -8,7 +8,7 @@ This guide follows the same Unreal Engine 5.8 baseline as [Server Architecture (
 
 The migration boundary is the one the other guides set. What a pose needs to know, the ground under each support, the alignment of the body, and the flight values that shape a wing, is plain data computed by pure functions. Unreal is the integration layer that traces the world, runs the solvers, and skins the mesh. That matters more here than elsewhere, because two of the engine features best suited to this work are not production-ready in 5.8, and the rules must survive replacing them.
 
-Procedural animation is presentation. It reads the movement state of [Movement (Technical)](<Movement (Technical).md>), the flight state of [Flight (Technical)](<Flight (Technical).md>), and the wind field that guide defines, and it never writes to any of them. No rule in any other guide depends on a solved bone. The single value another guide reads from this one is the tilt of a four-legged body on a slope, which the server computes so that hit volumes lie where the body is drawn ([section 6](#6-servers-and-hit-volumes)).
+Procedural animation is presentation. It reads the movement state of [Movement (Technical)](<Movement (Technical).md>), the flight state of [Flight (Technical)](<Flight (Technical).md>), and the wind field of [Wind (Technical)](<Wind (Technical).md>), and it never writes to any of them. No rule in any other guide depends on a solved bone. The single value another guide reads from this one is the tilt of a four-legged body on a slope, which the server computes so that hit volumes lie where the body is drawn ([section 6](#6-servers-and-hit-volumes)).
 
 ---
 
@@ -18,7 +18,7 @@ Procedural animation is presentation. It reads the movement state of [Movement (
 2. [Data Model](#2-data-model)
 3. [The Ground Solve](#3-the-ground-solve)
 4. [The Flight Solve](#4-the-flight-solve)
-5. [Hands, Reins, and Heads](#5-hands-reins-and-heads)
+5. [Hands, Reins, Heads, and Blows](#5-hands-reins-heads-and-blows)
 6. [Servers and Hit Volumes](#6-servers-and-hit-volumes)
 7. [First-Person Presentation](#7-first-person-presentation)
 8. [Cost and Level of Detail](#8-cost-and-level-of-detail)
@@ -228,9 +228,11 @@ Tail, membrane, and ear lag are simulated after the solve. The production-ready 
 
 The [Flying Leviathan](Creatures/Flying-leviathan.md) uses the same body curve and none of the wing-load terms. Its fluke stroke is phase-sampled from the surge and drift sub-modes, its pectoral fins are aimed by the turn rate, and its mana reserve reaches the pose only through the crystal glow, which is a material parameter.
 
-## 5. Hands, Reins, and Heads
+## 5. Hands, Reins, Heads, and Blows
 
 Hands use the same limb solve with authored targets. A mantle or climb drives the hands to the measured edge, as the movement guide's traversal section already specifies with IK or [Motion Warping](https://dev.epicgames.com/documentation/unreal-engine/motion-warping-in-unreal-engine). A two-handed weapon carries a socket for the off hand, and the off hand is solved to it after the swing's pose is sampled. A rider's hands are solved to rein sockets on the mount's bridle and the feet to stirrup sockets on the saddle, in the rider's own animation graph, since the rider keeps its animation while attached to the seat. The head and neck turn through the engine's Look At node from the `HeadYaw` of `FLocomotionView` and the replicated view pitch.
+
+A blow is drawn as a force on a physics layer over the solved pose. Control Rig Physics, Beta and enabled by default in 5.8 ([section 9](#9-engine-features-and-their-status)), composites a physics rig over existing animation without a separate layered rig, and the 5.8 notes add forces applied directly within it and animated over time, which is the shape a hit takes. Each hit that clients receive for its sound and blood carries the contact point, the direction, and the energy of the server's damage event in [Health and Wounds (Technical)](<Health-and-wounds (Technical).md#3-from-hit-to-injury>); the client applies an impulse of that energy, scaled by the body's mass, at the body of the struck region and lets the physics layer return to the pose over a few tenths of a second. A stagger or knockdown from [Melee Combat (Technical)](<Melee-combat (Technical).md>) plays its authored reaction with the same impulse layered on it. The layer is cosmetic: the server's hit volumes of section 6 never see it, and its displacement is capped well inside the hit tolerance.
 
 ## 6. Servers and Hit Volumes
 
@@ -277,7 +279,7 @@ Status is what the 5.8 plugin descriptor or header declares, read on 2 December 
 | Stride, Orientation, and Slope Warping | Production (Animation Warping) | Fitting authored gaits to the locomotion solve's speed and facing |
 | Leg IK, Two Bone IK, Spline IK, Look At, Rigid Body | Production (engine animation graph) | Fallback foot solve, hands, chains, heads, secondary motion |
 | Locomotor (`FRigUnit_Locomotor`) | Experimental folder, flagged Beta and Experimental | One implementation of platform stepping; not relied on |
-| Control Rig Physics | Beta, enabled by default | Candidate for membrane and tail motion |
+| Control Rig Physics | Beta, enabled by default | Hit reactions ([section 5](#5-hands-reins-heads-and-blows)); candidate for membrane and tail motion |
 | Control Rig Dynamics | Experimental | Candidate for cheap cosmetic motion at scale |
 | Motion Warping | Beta | Hands to edges, as the movement guide uses it |
 | IK Rig and IK Retargeter | Production | Sharing authored clips between related skeletons, such as the forms of one species |
@@ -314,6 +316,7 @@ How closely the server's two-trace tilt of [section 6](#6-servers-and-hit-volume
 | Two clients watch the same wolf on a slope at 20 metres and at 200. | Both show the same stance at each distance; at 200 metres the body lies along the slope with no per-foot placement. |
 | A dedicated server runs a fight with thirty creatures. | No animation graph evaluates on the server; hit tests land as the wounds and taming guides specify. |
 | A player strikes at the drawn shoulders of a horse standing nose-up on a 30-degree bank, at 150 ms latency. | The server's capsules are pitched with the body and the blow lands on the shoulder; with the tilt disabled the same blow passes above the level capsules. |
+| A fighter is struck by a heavy mace mid-swing, then a deer by an arrow. | The fighter's torso rocks back while the swing continues; the deer flinches hard; neither displacement moves a server hit volume. |
 | A wolf sleeps alone on a hillside with no character within 30 metres, then a player approaches. | The server runs no alignment traces for it until the player comes within range, and the tilt is in the rewind history before the first strike can reach. |
 
 ## 12. Further Reading
