@@ -24,7 +24,7 @@ A faction can hold against a character only what it knows they did. An act again
 
 This makes the quiet crime a real choice with a real cost. A theft nobody notices and an ambush that leaves no survivors move no standing, but leaving no survivors means killing everyone who saw, and each of those deaths is a further act that needs the same silence. On a lonely frontier track that can be done. In a hamlet it means killing the hamlet, and in a great city it cannot be done at all. The faction still feels what it lost and answers the loss itself, with the stronger patrols and closed services of [Raids and Conquest](Raids.md#npc-settlement-raids). It simply holds no name to it.
 
-Help is seldom unseen, since it is given to someone: a contract has its giver, an escort its convoy, a defence the people defended. Once an act is known where it happened, it travels as [Reputation Types](#reputation-types) describes, far and fast for a great deed and hardly at all for a small one.
+Help is seldom unseen, since it is given to someone: a contract has its giver, an escort its convoy, a defence the people defended. Once an act is known where it happened, it travels as [Reputation Types](#reputation-types) describes, far and fast for a great deed and hardly at all for a small one. What individual people say about it to one another is gossip, which colours how they treat a player but never moves standing, as [NPC Minds](NPC-minds.md#gossip) describes.
 
 ## Rivals and Allies
 

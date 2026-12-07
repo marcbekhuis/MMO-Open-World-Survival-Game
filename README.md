@@ -102,6 +102,8 @@ The game is funded by a single subscription, with no box price and no store of a
 - [Death and Loss](Death-and-loss.md)
 - [Quest System](Quests.md)
 - [Non-Player Characters](NPCs.md)
+- [NPC Minds](NPC-minds.md)
+- [NPC Minds (Technical)](<NPC-minds (Technical).md>)
 - [Building System](Building-system.md)
 - [Building System (Technical)](<Building-system (Technical).md>)
 - [Reputation System](Reputation-system.md)

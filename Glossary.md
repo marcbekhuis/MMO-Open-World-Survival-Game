@@ -96,6 +96,12 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Witness** — one of a faction's own people who sees or hears an act against it and is alive and free when the encounter ends. A faction holds against a player only what a witness can tell, so an act nobody survives to report moves no standing. See [Reputation system](Reputation-system.md#witnesses).
 
+**Story thread** — an open matter between an NPC and someone it knows, such as a promised game or a question about a hunt, which the NPC picks up again on a later meeting. It grants nothing; its reward is the relationship. See [NPC Minds](NPC-minds.md#stories-that-keep-going).
+
+**Gossip** — what NPCs tell one another about what they saw, weakening with each telling and staying local. It changes how individual people treat a player and never moves standing. See [NPC Minds](NPC-minds.md#gossip).
+
+**Free conversation** — the optional AI layer in which a player types or speaks to an NPC and the NPC answers in its own words through a language model limited to what that NPC would know, and in which NPCs react aloud to events; it can raise a quest or react to a shown item but never changes any rule. See [NPC Minds](NPC-minds.md#talking-freely).
+
 **Rivals and allies** — the relations between factions that carry a deed beyond the faction it touched. Harm done to a faction pleases its rivals and troubles its allies, by a fraction that grows with the size of the deed. See [Reputation system](Reputation-system.md#rivals-and-allies).
 
 **Bounty** — a reward for a player's death, posted on a settlement's board. A faction bounty is posted by an NPC faction against a player it hunts for what they did to its people. A player bounty is sworn out by one player against another who killed them, looted their corpse, or broke into their base, and is paid from the poster's own coin. Both give rise to bounty hunters. See [Reputation system](Reputation-system.md#bounties) and [Conflict and PvP](Conflict-and-pvp.md#the-price-on-a-head).

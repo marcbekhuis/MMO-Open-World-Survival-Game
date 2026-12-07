@@ -42,7 +42,7 @@ What holds an enslaved NPC is coercion, and it behaves as the force that holds a
 
 Because NPCs move through the same world as players, they generate trouble as well as services. A merchant convoy delayed on the road, a guard patrol that fails to return, a village musician carrying rumours between inns, or a mage sent to repair depleted groves can all become the beginning of an event rather than a static menu. These events tie settlements to the wilderness around them: players meet civilisation on the road, not only behind walls.
 
-NPCs share the player races' visual language so they feel like part of the same societies described in [Races](Races.md), with variety coming from clothing, armour, accessories, posture, animation, and the work they are performing. This makes each settlement legible as a place where people live, need things, fear things, and remember what players do.
+NPCs share the player races' visual language so they feel like part of the same societies described in [Races](Races.md), with variety coming from clothing, armour, accessories, posture, animation, and the work they are performing. This makes each settlement legible as a place where people live, need things, fear things, and remember what players do, as [NPC Minds](NPC-minds.md) sets out: what each person remembers, how stories between them and players continue, and how players can talk to them freely.
 
 ## Continue Reading
 
