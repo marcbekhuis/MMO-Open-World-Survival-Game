@@ -4,7 +4,7 @@ A technical design and implementation research guide based on the [Flight specif
 
 ## Research Baseline
 
-This guide follows the same Unreal Engine 5.8 baseline as [Server Architecture (Technical)](<Server-architecture (Technical).md>). Engine facts were checked against Epic's 5.8 documentation on 11 October 2026, and each is linked where it is first used. The code is an implementation sketch: it shows the shape of the data and the order of the logic, and every API call needs validating against the engine version in use before it becomes production code.
+This guide follows the same Unreal Engine 5.9 baseline as [Server Architecture (Technical)](<Server-architecture (Technical).md>). Engine facts were checked against Epic's 5.8 documentation on 11 October 2026, and each is linked where it is first used. The code is an implementation sketch: it shows the shape of the data and the order of the logic, and every API call needs validating against the engine version in use before it becomes production code.
 
 Flight is built on top of the riding architecture in [Creature Riding (Technical)](<Creature-riding (Technical).md>), which owns the mount and rider model, the `FRiderIntent` input, the refusal check, stamina, mount inventory, and the movement baseline: the [Character Movement Component](https://dev.epicgames.com/documentation/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine) now, with flight as `MOVE_Custom` sub-modes, and [Mover](https://dev.epicgames.com/documentation/unreal-engine/mover-in-unreal-engine) (Experimental in 5.8) as the documented migration path behind an intent layer. This guide does not repeat that decision; it describes what the air adds.
 

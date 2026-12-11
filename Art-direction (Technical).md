@@ -4,7 +4,7 @@ A technical design and implementation research guide based on the [Art Direction
 
 ## Research Baseline
 
-This guide follows the same Unreal Engine 5.8 baseline as [Server Architecture (Technical)](<Server-architecture (Technical).md>). Engine facts were checked against the [5.8 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes) and Epic's feature pages on 7 December 2026, and each is linked where first used. The code is an implementation sketch: it shows the shape of the data and the order of the logic, and every API call needs validating against the engine version in use before it becomes production code.
+This guide follows the same Unreal Engine 5.9 baseline as [Server Architecture (Technical)](<Server-architecture (Technical).md>). Engine facts were checked against the [5.8 release notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes) and Epic's feature pages on 7 December 2026, and each is linked where first used; a fact rechecked against the 5.9 engine on 11 December 2026 says so. The code is an implementation sketch: it shows the shape of the data and the order of the logic, and every API call needs validating against the engine version in use before it becomes production code.
 
 Everything in this guide is presentation. No rule reads a rendered pixel, a composed mesh, or a ground mark; where a mark or a look must match for every player, it is drawn from replicated state, as the wind and fire guides already do. Engine features this guide considered but did not adopt, because they are still Experimental, are kept in the [Engine Feature Watchlist](Engine-feature-watchlist.md).
 
@@ -51,7 +51,7 @@ A mark is a decal-like primitive written into the virtual texture with a surface
 
 ## 4. Composing Characters, Gear, and Creatures
 
-A survival world is full of mismatched gear, worn in every combination, and every piece shows where it has been hit. [Mutable](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes), Production Ready in 5.8, composes skeletal meshes and textures at runtime from parameters, which is how the game draws that variety without an asset for every combination. The 5.8 notes describe dataless customizable objects whose parameters are evaluated at runtime, optimised for mesh operations and simple texture composition, and a skeletal-mesh pin that works at the level of whole meshes.
+A survival world is full of mismatched gear, worn in every combination, and every piece shows where it has been hit. [Mutable](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes), which left Beta in 5.9 and carries no Beta or Experimental flag in the 5.9.0 plugin descriptor (rechecked 11 December 2026), composes skeletal meshes and textures at runtime from parameters, which is how the game draws that variety without an asset for every combination. The 5.8 notes describe dataless customizable objects whose parameters are evaluated at runtime, optimised for mesh operations and simple texture composition, and a skeletal-mesh pin that works at the level of whole meshes.
 
 Three things are composed this way:
 
@@ -77,6 +77,7 @@ Prototyping should demonstrate each of the following before the system is consid
 ## 6. Further Reading
 
 - [Unreal Engine 5.8 Release Notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes): MegaLights, Lumen Lite, Mutable
+- [Unreal Engine 5.9 Release Notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes): Mutable leaving Beta
 - [Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine)
 - [Virtual Shadow Maps](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine)
 - [Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine)

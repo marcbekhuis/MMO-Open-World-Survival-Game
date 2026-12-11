@@ -4,7 +4,7 @@ A technical design and implementation research guide based on the [Building Syst
 
 ## Research Baseline
 
-This guide follows the same Unreal Engine 5.8 baseline as [Server Architecture (Technical)](<Server-architecture (Technical).md>). Engine facts were checked against Epic's 5.8 documentation on 11 October 2026, and each is linked where it is first used. The code is an implementation sketch: it shows the shape of the data and the order of the logic, and every API call needs validating against the engine version in use before it becomes production code.
+This guide follows the same Unreal Engine 5.9 baseline as [Server Architecture (Technical)](<Server-architecture (Technical).md>). Engine facts were checked against Epic's 5.8 documentation on 11 October 2026, and each is linked where it is first used. The code is an implementation sketch: it shows the shape of the data and the order of the logic, and every API call needs validating against the engine version in use before it becomes production code.
 
 The same migration boundary applies as in the server guide. A base — its pieces, their joints, health, and stability, its upkeep store, and its upkeep — is plain data specified independently of Unreal actors, and the rules that act on it never ask an actor for the truth. Unreal is the integration layer that renders the pieces, provides their collision, replicates the records, and rebuilds navigation, and it can be replaced without changing a stored world.
 
