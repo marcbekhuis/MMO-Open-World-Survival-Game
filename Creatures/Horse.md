@@ -54,6 +54,12 @@ A drovers' camp on the plains has lost eleven horses over three nights, each tim
 
 See also: [Creatures index](../Creatures.md) and the [Plains](../Biomes/Plains.md) it runs on.
 
+## Concept Drawing
+
+![Horse bestiary entry](../Assets/Creatures/Bestiary/horse-bestiary.png)
+
+![Horse model reference](../Assets/Creatures/Model-references/horse-model-reference.png)
+
 ## Draft
 
 <!-- Raw notes land here. Add new content in any form; an AI assistant reworks it into the body above as finished prose, then clears what it has integrated. -->
