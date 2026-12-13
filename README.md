@@ -68,6 +68,7 @@ The game is funded by a single subscription, with no box price and no store of a
 - [Building Materials](Art-direction/Building-materials.md)
 - [Surface Authoring](Art-direction/Surface-authoring.md)
 - [Audio Direction](Audio-direction.md)
+- [Music Situations](Audio-direction/Music-situations.md)
 - [UI and HUD](UI-and-HUD.md)
 - [Biomes](World.md#biome-variety)
 - [Weather, Time, and Seasons](Weather-time-and-seasons.md)

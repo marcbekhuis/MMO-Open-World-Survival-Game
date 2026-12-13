@@ -4,7 +4,7 @@ Non-player characters are the human, elven, and dwarven people who make settleme
 
 ## Roles and Routines
 
-NPCs are readable by role at a glance while still feeling like people who belong to a place. Merchants move goods between cities and frontier settlements, guards hold gates and patrol roads, city mages maintain protective work around crowded hubs, and craftspeople visibly perform the labour that keeps a settlement functioning. Civilians such as farmers, bartenders, musicians, weavers, butchers, and builders add ordinary life around the services players use. Children appear only in safe, non-combat routines where they add life to urban spaces without becoming targets or rewards.
+NPCs are readable by role at a glance while still feeling like people who belong to a place. Merchants move goods between cities and frontier settlements, guards hold gates and patrol roads, city mages maintain protective work around crowded hubs, and craftspeople visibly perform the labour that keeps a settlement functioning. Civilians such as farmers, bartenders, [musicians](Audio-direction.md#music-in-the-world), weavers, butchers, and builders add ordinary life around the services players use. Children appear only in safe, non-combat routines where they add life to urban spaces without becoming targets or rewards.
 
 These roles scale with settlement size. A roadside outpost has a handful of armed guards, a trader, and a tired cook; a great city supports patrols, guild representatives, trainers, specialist vendors, craftsmen, performers, and city mages. The larger the settlement, the more its NPCs communicate its power, wealth, and vulnerabilities through what they are seen doing.
 

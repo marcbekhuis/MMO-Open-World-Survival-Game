@@ -41,6 +41,12 @@ These features concern how full and varied the world can be at its scale.
 |---|---|---|---|
 | [Learning Agents](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/LearningAgents) | Experimental in 5.9 (plugin descriptor) | Machine-learning training of agent behaviour, by reinforcement or imitation, run cheaply at runtime once trained; a research track for creature locomotion, flight steering, or hunting behaviour, never a dependency of a rule | [Taming and Control (Technical)](<Taming-and-control (Technical).md>), [Flight (Technical)](<Flight (Technical).md>) |
 
+## Audio
+
+| Feature | Status | What it could do here | Would land in |
+|---|---|---|---|
+| [Harmonix plugin](https://dev.epicgames.com/documentation/unreal-engine/harmonix-plugin-in-unreal-engine) | Experimental in 5.9 | Music-aware MetaSound nodes, MIDI sequencing, and audio analysis, as used for Fortnite Festival. They could carry the score's piece families, layer entries, and bar-aligned handovers instead of a hand-built graph on Quartz | [Audio Direction](Audio-direction.md#music-that-flows) |
+
 ## Interface
 
 These features concern the screens a player opens over the first-person view.
