@@ -32,7 +32,7 @@ In a settlement, most of what the player hears comes from people rather than the
 | Situation | Register | What plays | Tempo and metre |
 |---|---|---|---|
 | [Great city](../Structures/Great-cities.md) by day | In-world, with ambient between | Street musicians on corners and in squares, and between them the city's tradition played softly beneath the crowd | Moderate, about 90–110 BPM |
-| Tavern | In-world | The tavern band plays jigs, reels, and drinking songs in the language of their tradition, and slows to ballads late at night | Jigs in 6/8 at about 110–125 BPM, reels in 4/4 at about 100–115 BPM |
+| Tavern | In-world | The tavern band plays jigs, reels, and drinking songs with choruses the room sings along to, and slows to ballads late at night | Jigs in 6/8 at about 110–125 BPM, reels in 4/4 at about 100–115 BPM |
 | Temple or shrine | In-world, then ambient | Chant from the priests, Latin for the old faiths, with bells. The score adds only a held drone beneath it | Free, unmeasured |
 | Feast day or harvest | In-world | Dance music in the square from more players than usual, and people singing along | Fast, about 120–135 BPM, 6/8 and 4/4 |
 | A town after an attack | In-world or silence | A single singer's lament, or no music at all. The score stays silent | Free, very slow |
