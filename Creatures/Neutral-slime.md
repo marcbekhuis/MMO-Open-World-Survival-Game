@@ -14,6 +14,10 @@ Standing off with the heavy, fiery, and salted answers from the hub works best, 
 
 A neutral slime is usually found in the hollows of the [Forest](../Biomes/Forest.md), near the carcasses and kills that turned it, and in the damp, carrion-strewn hollows of the [Deep Caverns](../Biomes/Deep-caverns.md), where it sits unseen in the dark beside the bodies that [Golden Goblins](Golden-goblin.md) come to strip.
 
+## Voice and Sound
+
+The neutral slime is a heavier, lower sound. Its bubbling is slow and fat, each bubble rising with a deep burble and bursting with a wet slap, and a resting slime beside a carcass sounds like a pot left simmering in a quiet room, audible at ten metres or so in still air. That slow burble is the creature at peace. When it is struck, the pace doubles within a few heartbeats and the body draws back with a long, dragging squelch, and that quickening is the audible tell for the surge, a beat before the heavy slap of the lunge. In the caverns the simmer echoes off wet stone and can seem to come from the wrong side of a hollow.
+
 ## Story Hook
 
 Two hunters tracking a wounded deer into a forest hollow find the carcass already inside a neutral slime, half dissolved, with their own arrowhead drifting in the gel beside it. The hollow is the only way through to the herd they were following, and arrows are wasted on the thing. Somebody has to decide whether to lure the slime off the trail, burn it out, or leave it feeding and trust it to stay put.

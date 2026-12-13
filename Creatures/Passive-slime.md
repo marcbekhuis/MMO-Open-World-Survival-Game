@@ -12,6 +12,10 @@ A passive slime never attacks. It avoids players and other creatures alike and g
 
 Killing one is safe and pays little: a few heavy blunt blows burst it and leave gel, the family's base crafting and alchemy material, and nothing else. Left alive, it is where cultivation starts. Whatever it is fed from here on decides which form it grows into, as [Slime](Slime.md) lays out, and a player who notices the cool blue clouding can stop feeding at any point and keep it as it is.
 
+## Voice and Sound
+
+The smallest slime is also the quietest: a faint, damp tick of gel parting from the ground, a squeak when a pseudopod pushes through wet grass, and the thin pop of a bubble the size of a pea. It carries a few metres at most and vanishes under any wind. A frightened slime gives itself away with a rapid, trembling patter as it flattens and slides, a sound that could be raindrops on a leaf until the player sees the grass moving the wrong way.
+
 ## Story Hook
 
 A seed-trader camped on the plains keeps losing the scraps he leaves at the edge of his stall and finally follows the trail to a passive slime the width of a serving bowl, sitting contentedly in a hollow and shining with his missing seed. He could crush it in one blow. A caravan guard passing through offers a better idea: a corpse-fed slime makes a fine deterrent against thieves, and the trader has to decide how far he is willing to let a harmless thing change.

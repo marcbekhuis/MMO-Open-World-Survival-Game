@@ -63,7 +63,11 @@ so say which limbs carry the body when that is not obvious. For a flying creatur
 drop, as defined in [Flight](../../../../Flight.md#taking-off-and-landing) — or that it is mana-borne. For a
 tameable creature, state its shelter needs: the climate it requires and the space its body takes, as
 used by [Shelter for Creatures](../../../../Building-system.md#shelter-for-creatures). Describe encounters by what the creature does, the tell before its attacks,
-how players counter it, and what it drops, without stat numbers. When a species has several distinct
+how players counter it, and what it drops, without stat numbers. Give its voice and sounds their own
+`## Voice and Sound` section before the `Story Hook`, because sound designers and audio generators work
+from it the way artists work from the appearance: its calls and what each means, the sound of the tell
+before an attack, how far it carries, when the creature falls silent, and the sounds its body makes.
+When a species has several distinct
 sizes or forms (such as Treant Sapling, Guardian, and Elder), keep the species file as a hub for what
 they share and give each form its own file.
 
@@ -79,6 +83,10 @@ they share and give each form its own file.
 ## <Behaviour, ecology, or combat section as fits>
 
 <Develop its behaviour and how it reads in play: attacks and their tells, counterplay, and rewards, framed in terms of gameplay rationale.>
+
+## Voice and Sound
+
+<Its calls and what each means, the sound of each tell, how far it carries, when it goes silent, and the sounds of its body: footfalls, wings, scales, armour.>
 
 ## Story Hook
 

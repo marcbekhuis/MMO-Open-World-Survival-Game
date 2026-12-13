@@ -56,6 +56,12 @@ Not all music comes from the score. Settlements have their own musicians among t
 
 Town musicians follow the town's mood. After a good harvest there is dancing in the square, and the band plays reels until late. After a dragon attack the tavern is quiet, and a single singer offers a lament, or no one plays at all. A player can tell how a town is doing from the street before speaking to anyone. Their songs are sung in the language of their tradition, like the score, so a ballad sounds the same in every language the game is played in.
 
+## Sacred Music
+
+The gods never answer, so the music of worship is entirely human. There is no heavenly choir from an empty sky and no light that sings, only people singing toward something that stays silent. Temples and shrines sound of unaccompanied chant, voices in unison or in plain parallel harmony over a held drone, with bells marking the hours and the rites. Each faith of each people chants in the language of its tradition. The oldest faiths keep Latin, which is why Latin also carries the score's great set-pieces: when the choir rises over a siege, it is the sound of the temple brought onto the walls.
+
+Sacred music belongs to the moments of a community's life as much as to its buildings. A funeral procession moves to a slow chant and a single tolled bell, a feast day opens with a hymn before the dancing starts, and a sworn order marches to a chant of its own. In the wild a forgotten shrine has no singers, and the only sounds are a wind-chime of bones or bronze and the wind across a stone mouth. A player learns to find shrines by those sounds.
+
 ## Reference Listening
 
 These works set the target sound for composers and for anyone generating or briefing music for the game. In each case, the acoustic qualities are the target; any synthesised layering in the references is not.
@@ -72,9 +78,38 @@ Combat audio matches the photoreal violence held to in [Content and Tone](Conten
 
 Sound is also gameplay, not only atmosphere. Directional danger cues, the tells a creature gives before it strikes, and the shift in weather a careful player learns to read all let preparation pay off through the ears. This is why the audio layers and accessibility alternatives in [Player Settings](Player-settings.md) treat important danger cues as information that must survive at low volume, never as decoration.
 
+Every creature's calls, tells, and silences are set out in a `Voice and Sound` section of its own file in the [bestiary](Creatures.md), and every biome describes how it sounds to someone standing in it, by day and by night, in its opening section on terrain.
+
+## The Sound of Horror
+
+Horror is made with the same acoustic means as everything else, which is what makes it work: the instruments that played the tavern reel are the ones that turn wrong. Strings are bowed on the bridge until they hiss, or struck with the wood of the bow. A harp is detuned so its intervals land between the notes the ear expects. A hurdy-gurdy drone sags as its wheel slows. Metal is bowed until it moans, a bell is cracked, breath is drawn across a reed with no note in it, and a voice whispers too close to the ear. None of it has a melody. A horror region such as the [Swamp](Biomes/Swamp.md) or the [Deep Caverns](Biomes/Deep-caverns.md) uses these sounds sparingly, between long stretches of a silence that should be full of life.
+
+The sound design does the rest by putting familiar sounds out of place. A bird call comes from underground, footsteps behind the player stop a moment after the player stops, a child's song drifts from a ruin, and water drips upward in a cave that should be dry. These sounds unsettle, but they never imitate the tell of a real creature. A tell that a player has learned stays trustworthy everywhere, so fear comes from the place and never from being lied to about the danger.
+
+## The Sound of Magic
+
+Magic wells from the world rather than from the gods, as [Setting and Lore](Setting-and-lore.md) teaches, and it sounds like the world. Every element sounds like its own substance, raised: fire roars and spits, water rushes and slaps, earth grinds, wind tears, and lightning cracks the air. Underneath each of them runs the shared voice of mana, a clear, ringing resonance like a wet finger drawn round the rim of a glass. The resonance is the same in every element, so a player always knows that what they hear is magic and not weather.
+
+Gathering a spell is audible, as [Magic](Magic.md#casting) describes it. The ringing rises as mana gathers into the caster's hands, climbing in pitch and volume toward the threshold of a charged spell. Anyone in earshot hears it, friend or enemy, and a caster gathering a great spell behind a wall gives themselves away to a careful listener. That makes the sound a tell, and it is part of what a spell trades for its power. Spells upgraded for a wider area gather louder, and the noise a spell makes is one of the costs its upgrades weigh.
+
+The land's own magic is heard too. The air over a strong leyline carries a faint hum that a still player can pick out. The high, bright currents that lift the [Floating Islands](Biomes/Floating-islands.md) ring high and glassy, while the deep currents under the mountains thrum below hearing and are felt more than heard. Ground that sustained casting has drained sounds dead and flat, with the resonance gone out of it.
+
 ## Voice
 
 Voice acting is selective by design. Key quest-givers, faction figures, and cinematic moments are fully voiced, creatures and combat are fully vocalized, and ambient barks keep settlements and camps feeling lived-in, while the bulk of branching and systemic dialogue is delivered as well-written text. This balances the immersion of a voiced world against the cost and localization load that full voicing would impose at MMO content volume, and it leaves room to expand voiced coverage where it earns its place.
+
+## Delivering Music and Sound
+
+Every piece of music is delivered in a form the game can blend, as [Music That Flows](#music-that-flows) requires.
+
+- **Masters.** Uncompressed WAV at 48 kHz and 24-bit.
+- **Mixes and stems.** A full stereo mix of each piece, plus one stem per layer that can enter or leave on its own: the folk band, its percussion, the orchestra, and the voices (soloists and choir).
+- **Tempo map and markers.** Each piece carries a tempo map and marked entry and exit points on bar lines. Families also carry the bridges that join their pieces.
+- **Loops.** Loop points are cut on a bar, with the tail that rings over the loop delivered separately, so a loop never clips its own reverb.
+
+The game is mixed to the reference level used across the industry for console and PC titles: an average loudness of −24 LUFS integrated, within 2 LU, with true peaks no higher than −1 dBTP, as set out in the [IESD mix reference levels](https://www.audiogang.org/wp-content/uploads/2015/04/IESD-Mix-Ref-Levels-v03.02.pdf). Music sits beneath the creature cues and weather warnings that [Accessibility](Accessibility.md) treats as information. A piece is never mastered loud to stand out, because the mix, not the master, decides what the player hears first.
+
+Creature voices and environmental sounds are delivered as dry mono sources with several variations of each call, so the game can place them in the world, give them the acoustics of the space they sound in, and never play the same howl twice in a row.
 
 ## Technical Approach
 

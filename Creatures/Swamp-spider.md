@@ -38,6 +38,14 @@ This cycle lets the creature change the biome without permanently stripping it. 
 
 Dead spiders leave chitin plates that work as light armour stock and, from the adults, pale reagents prized in alchemy. A cleared nest yields egg clusters, which alchemists buy for their potent, unstable contents.
 
+## Voice and Sound
+
+The swarm is the voice. A single spider is almost silent, a light, dry skitter of clawed feet on stone and a faint clicking of the mouthplates, but a nest in a cave is a continuous rustle like a gale in dead leaves, rising and falling as the layers shift, with a high, thin chittering threaded through it when the young are disturbed. Bodies crushed underfoot burst with a soft crunch, and a feeding frenzy sounds like handfuls of gravel poured into a bucket of water, a pattering crackle of chitin and a thin shrill from the cannibalised. The spiders have no call for one another. Their coordination travels as vibration through the web and the stone, which a player never hears, so the nest seems to act with one mind and no signal.
+
+An overflow arrives as a sound before it arrives as a sight. In the swamp the water and mud soak up the rustle, but a moving flood of juveniles still makes a continuous, whispering hiss that carries sixty or seventy metres on a still night and a good deal less in rain, where it is mistaken for the rain itself. Inside a cave the same noise rolls along the tunnels and returns from three directions at once, which is why a party in a nest loses its sense of where the pressure is coming from. An adult is quieter than the young it steers: a heavy, deliberate scrape of claws on the ceiling, a slow tick of hairs bending, and the faint wet click of the mouthplates before the pounce. That overhead scraping is the one sound worth stopping for, and a party that hears it can look up and find the perch before the spider springs.
+
+Silence tells the swamp's story from outside. A marsh emptied of frogs, insects and the calls of its ordinary animals, with a faint rustle somewhere beyond a cave mouth, means the brood is near saturation, and a swamp gone completely quiet means it has begun to spill.
+
 ## Story Hook
 
 Trappers report that an entire stretch of swamp has gone silent. Their bait remains untouched, no birds call from the reeds, and the last supply boat returned with pale hatchlings clinging beneath its hull. At the nearest cave, the ground appears white until the mass turns toward the players at once. They can descend to destroy the egg chambers before the colony spills out, or retreat and face the swarm when it reaches the raised settlements downstream.

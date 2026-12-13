@@ -16,6 +16,10 @@ Killing one is a siege in the full sense. The heart is buried under the strata, 
 
 Feeding an elder is not sustainable. Its hunger is greater than anything a settlement can mine, and a feeding buys only a short lull, long enough to move out of its way but not long enough to settle beside it.
 
+## Voice and Sound
+
+An elder giant has one sound that every veteran of the high country learns, and it is the signature that announces it from far away: a single, immense, sustained tone, deep enough to be felt in the ribs before it is heard, that wells up from the whole length of its body when the crystals flare along the spine and chest. It is not a call but the crystal seams ringing as one, like a struck bell the size of a valley with a slow wave of stone-grinding beneath it, and it rises in pitch over several seconds before a major attack. Heard on a clear day it carries for many kilometres through the rock and through the cold, thin air, and hearing it means the giant has marked a place and is about to act. Its ordinary movement is lower still: a landslide that takes hours to cross a valley, the endless grinding of terraced strata, the soft rattle of gravel and loose scree running off its shoulders and the creak of the shrubs and old moss on its back in the wind. An elder that stands still makes nothing but the faint, deep ringing of the banked crystals, the sound of a mountain with its engine idling, and when that ringing stops the giant is dying. The shockwave it strikes into the ground is not so much a sound as a pressure, followed seconds later by the roar of the slopes sliding down behind it, and in a pass the echo of the whole event returns from every wall for a long time after.
+
 ## Story Hook
 
 A high pass has been closed for a season because an elder stone giant has lain down across it, and the nearest dwarven holds are running short of the goods that used to cross it. The dwarves would prefer the giant to leave without being killed, but the elder has begun to stir toward a crystal-rich slope above their forge, and a guild of miners has offered to lead it away with a trail of crystals if someone else will protect the trail.

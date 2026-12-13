@@ -24,6 +24,14 @@ No slime can be tamed, and none will accept a saddle or a bond of any kind from 
 
 Slimes are found wherever soft ground and plentiful scraps let them feed unnoticed, which in practice means the open [Plains](../Biomes/Plains.md), where passive slimes creep through the grass, the hollows of the [Forest](../Biomes/Forest.md), where carrion turns them neutral, and the damp hollows of the [Deep Caverns](../Biomes/Deep-caverns.md), where neutral slimes compete with scavenging goblins for the dead. Wild aggressive slimes are rare; most exist because someone fed them.
 
+## Voice and Sound
+
+Slimes are voiceless. They have no throat, no lungs and nothing to call with, so the whole family speaks through its body, and the body is loud in a wet, small way. A creeping slime sounds like a hand drawn slowly out of cold porridge: a soft suck at the leading edge, a sticky release behind, and a faint ticking where the gel lets go of grit. Small bubbles form and burst inside the mass with a thin pop, and the quicker they come, the more the slime has been disturbed. Nothing a slime does is meant to be heard, which is why a player who listens for it learns so much.
+
+Feeding gives a slime's diet away. Plants are taken with a gentle squeak and a long, patient settling. Flesh and carrion go down with a thick gulp and a slow bubbling that carries on for minutes afterwards, and metal dissolves to a dry fizz like salt on a hot pan, with the occasional crack of a hard inclusion giving way. The corrosion the hub describes hisses on contact, and gear caught in the gel ticks and spits as it goes. All of this is quiet, rarely carrying more than a few metres in open country and less in wet grass or leaf litter, though the hollows of the [Deep Caverns](../Biomes/Deep-caverns.md) throw every wet noise back off the walls and make a feeding slime audible well before it is seen.
+
+A slime never falls silent in any way that means something, since it is never loud to begin with. The warning is in the change of pitch and pace: the bubbling quickens and sharpens as the body gathers itself, and the heavier the form, the lower the note under it. How each form sounds at its own scale is set out in its tier file.
+
 ## Story Hook
 
 A frontier outpost once kept a passive slime in a pit to dispose of refuse and the occasional corpse, a tidy arrangement until someone discovered how much faster it grew on the dead and began feeding it in secret. By the time the colour turned, it was too large for the pit and too aggressive to approach, and the outpost found it had bred its own siege engine. Who fed it, whether it can still be steered, and toward whose gate are the questions the outpost now has to answer.

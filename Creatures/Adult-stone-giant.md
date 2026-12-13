@@ -16,6 +16,10 @@ Killing an adult takes planning. The heart is high on the chest, so the pickaxe 
 
 Feeding an adult is a serious obligation. A settlement has to set aside a large and steady share of its crystal to keep one docile, and the settlement that pays it becomes a prize for any larger giant that follows the same crystals.
 
+## Voice and Sound
+
+An adult giant sounds like a cliff face working loose. Its stride is a deep, slow boom, each footfall felt through the soles of the feet from about a kilometre off and heard as a dull, rolling thump a little later, with the long grind of its hips and shoulders carrying over the top. The crystals on its back and fists are large enough to ring rather than hum, a chord of two or three glassy notes that hangs in the air around it and thickens when the seams flare, so the warning at this size is audible long before the shockwave: the grinding drops lower, the glass tones rise together, and then everything goes briefly quiet as the giant raises both fists, a held breath of stone that tells a party to get behind cover. The shockwave itself is a flat, heavy boom that arrives through the ground first. Hurled boulders come in numbers and can be heard as a rattle of splitting rock high on the shoulders, then as a rising whistle on the way down. In a ravine its footsteps are thrown back from both walls and seem to come from two places at once.
+
 ## Story Hook
 
 A caravan route through a high pass runs beneath a ridge that has started to move. The traders who use it say an adult giant has taken to following the wagons that carry crystals, and that the guild escorting them has found it will leave a wagon alone if the crystals are dropped a day's march back. The escort wants the players to find out whether the giant can be led off the pass, or whether it has to be brought down.

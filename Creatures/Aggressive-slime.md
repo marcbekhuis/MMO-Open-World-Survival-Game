@@ -20,6 +20,10 @@ Its core brightens and the body heaves inward just before a surge and an engulfi
 
 A dead aggressive slime leaves gel, acid sacs, and the dissolved metals its diet put into it, which make it worth hunting for crafters who can use them.
 
+## Voice and Sound
+
+At this scale the slime's wet sounds become a heavy, low thing felt as much as heard. A moving mass sounds like a loaded cart dragged through deep mud, with a long sucking drag at its leading edge and a slow thud as each surge lands that the ground carries well beyond the reach of the ears. The dark core adds a deep, uneven throb under everything, slower than a heartbeat, and it is that throb which quickens in step with the brightening of the core before an engulfing sweep, followed by a rising churn as the body heaves inward. Corrosion over a large surface is a continuous harsh hiss with the crackle of rust and bone breaking up inside it, and a slime that has fed on metal sounds like a forge quenching. The surges carry a hundred metres or more across open ground and less through forest, where trunks soak up the thud but not the hiss. A dying specimen collapses with one long liquid roar of gas and gel and then falls quiet.
+
 ## Story Hook
 
 A rival guild has been baiting a slime along the river road for a week, leaving dead livestock every few hundred metres, and the trail now points at the palisade of a small mining outpost. The miners cannot outrun it, cannot shoot it, and cannot afford to burn the road, so the foreman posts a reward for anyone who can reach the dark core, or find whoever is laying the bait and make them stop.
