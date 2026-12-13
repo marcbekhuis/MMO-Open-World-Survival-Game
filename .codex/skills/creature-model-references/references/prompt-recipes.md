@@ -488,6 +488,82 @@ Pose: standing square on all four legs, legs slightly apart and slightly stagger
 Image requirements: three-quarter front view at about 45 degrees, camera slightly above the horse so the far legs show, the whole horse including ears, hooves and the tail tip inside the frame with a small margin. Every leg clearly visible and separate. Plain light-grey background, soft even studio lighting, no cast shadows, no ground scenery, no text, no props, no rider, no saddle, no bridle. Photorealistic rendering like a high-end game creature model.
 ```
 
+### Qwen Image 2.1 replacements — December 2026
+
+All 32 references were regenerated as plain text-to-image runs of Qwen Image 2.1 (25 steps, cfg 1, about 1,6 megapixels at the aspect ratio of the image it would replace, two seeds each, no anchor image and no fix rounds) and compared with the existing set against the creature files. The nine below beat the existing image and replaced it; the other references were kept. Prompts are as run.
+
+#### Aggressive Slime
+
+Saved as `Assets/Creatures/Model-references/aggressive-slime-model-reference.png`, seed 202. Fix rounds: 0. Known weak spot: The bones and rusted plates sit on the surface of the gel rather than suspended inside it.
+
+```text
+Create a photorealistic high-end game-creature 3D model reference for single-image image-to-3D reconstruction: one creature, full body, neutral resting pose, three-quarter front view from slightly above, plain light-grey studio background, soft even studio lighting, no cast shadows. Every part fully inside the frame with a 5 percent margin. No scenery, no people, no scale markers, no text, no weapons or props. Subject: an Aggressive Slime, a resting siege-scale mass of opaque, dense red gel at least 3 metres wide, low and heavy with one single connected amorphous silhouette. It has no face, no eyes, no bones and no permanent limbs. A darker nucleus pulses inside it, black around the core and visible only as an internal shadow through the gel. Exactly TWO temporary broad pseudopods, each as thick as a tree trunk, extend to the sides, clearly separated from the main mass, as a representative resting shape. Swallowed rusted metal fragments and rib bones are entirely submerged beneath continuous smooth red gel; nothing protrudes through the surface. A faint localised corrosion haze sits on the surface without obscuring the contour. Glossy wet gel surface, red at the edges deepening to black near the core. Photoreal material rendering.
+```
+
+#### Ancient Deer
+
+Saved as `Assets/Creatures/Model-references/ancient-deer-model-reference.png`, seed 202. Fix rounds: 0. Known weak spot: The thin antler tines and the long winter coat will need cleanup after image-to-3D.
+
+```text
+Create a photorealistic high-end game-creature 3D model reference for single-image image-to-3D reconstruction: one creature, full body, neutral rig-friendly pose, three-quarter front view from slightly above, plain light-grey studio background, soft even studio lighting, no cast shadows. Every appendage fully inside the frame with a 5 percent margin and every limb visible separately with negative space. No scenery, no people, no scale markers, no text, no weapons or props. Subject: an Ancient Deer, a majestic adult tundra deer, 3 metres at the shoulder and 4,5 metres long. Anatomy: exactly FOUR long legs, each ending in one broad hoof split into two toes, deep chest, long neck and a narrow high head, a short tail clear of the legs. Both sexes carry antlers: a large branch-shaped crown of bone-grey, wind-shaped antlers spanning about 3 metres, the entire crown fully visible. Appearance: a thick white and silver coat with pale grey guard hairs, darker underfur around the joints, and frost caught in the mane. Faint blue mana veins run along the neck and flanks, subtle blue glowing cracks line the antlers, and the eyes glow a faint calm blue. Pose: standing square with all four legs slightly staggered and clearly separated, head level, mouth closed. Photoreal fur detail.
+```
+
+#### Bamboo Spider
+
+Saved as `Assets/Creatures/Model-references/bamboo-spider-model-reference.png`, seed 202. Fix rounds: 0. Known weak spot: The eight long, thin legs are the likeliest parts to break or fuse in reconstruction.
+
+```text
+Create a photorealistic high-end game-creature 3D model reference for single-image image-to-3D reconstruction: one creature, full body, neutral rig-friendly pose, plain light-grey studio background, soft even studio lighting, no cast shadows. Every appendage fully inside the frame with a 5 percent margin and every limb visible separately with negative space. No scenery, no people, no scale markers, no text, no weapons or props. Subject: a Bamboo Spider, 6 metres tall. Anatomy: exactly EIGHT extremely long, slender, segmented legs of about 7 metres each, ALL attached to the small forepart (cephalothorax) of the body. They rise steeply outward and then bend down to the ground, so the body is perched HIGH at the top of a tall cage of legs. Raised ring joints like bamboo nodes, muted green-yellow with dark scars and fine leaf-fibre bristles. The body is two compact parts: a forepart about 1,5 metres long and a round abdomen slightly longer, in dark lacquered green and brown mottled with pale straw. Small eyes set low under a forward ridge, compact precise mouthparts, NO extra pincer arms. A fringe of pale fibrous tendrils, each as thick as an arm and several metres long, hangs coiled under the abdomen, soft fibres distinct from the eight rigid legs. Pose: radial specimen spread, four legs to the left and four to the right, every leg visible separately from root to tip with gaps, camera high at about 30 degrees above, the entire tall leg tips in frame. Photoreal.
+```
+
+#### Golden Goblin — Gleaner
+
+Saved as `Assets/Creatures/Model-references/golden-goblin-model-reference.png`, seed 202. Fix rounds: 0. Known weak spot: The flaking paint is surface detail that image-to-3D will flatten into the texture.
+
+```text
+Create ONE photorealistic high-end fantasy game-creature model reference for single-image image-to-3D reconstruction, full body, neutral standing A-pose, three-quarter front view at about 30 degrees, slightly above. Plain light-grey seamless studio background with no colour cast, soft even lighting, no cast shadows, subtle contact shading only. Entire figure centred with at least 8 percent clear margin around ear tips, fingertips and toes. No scenery, treasure, people, scale markers, text, weapons or props. Subject: an adult Golden Goblin Gleaner, a pale emaciated cave scavenger 1,40 metres tall and 25 to 32 kilograms. Anatomy: exactly TWO arms from the shoulders and exactly TWO legs from the pelvis, no extra appendages, each arm tracing shoulder, elbow, wrist and a long-fingered hand, each leg tracing hip, knee, ankle and a long-toed bare foot. Skeleton-thin limbs, protruding knuckles, visible ribs, a slightly distended lower belly, and a permanent stoop with rounded upper back and head carried low and forward, still standing with both feet flat and knees softly bent, not crouching. Large pointed ears, huge dark wet eyes, narrow sunken face, closed wide mouth. Skin: sickly pale white, almost translucent, with a cold grey-blue undertone and clearly visible fine blue veins at temples, wrists and chest; not beige, not pink. Gold is only surface paint: gritty pyrite and mica flakes in greasy tallow as streaks, handprints and daubs with cracked flaking edges and small metallic glints, matte overall, majority of pale skin still visible. A short ragged cloth wrap at the hips; cheap brass buttons, buckles and glass scraps on cords at neck, wrists and ears. Pose: arms out and down about 45 degrees, elbows nearly straight, both hands empty and open with five fanned fingers, palms slightly toward the camera, legs shoulder-width apart, clear gaps along every limb. Photoreal.
+```
+
+#### Highland Dragon
+
+Saved as `Assets/Creatures/Model-references/highland-dragon-model-reference-v6.png`, seed 101. Fix rounds: 0. Known weak spot: The mouth is slightly open, against the pose rule, and the torn wing membranes will come out as holes or slabs.
+
+```text
+Create one photorealistic full-body creature model reference of a Highland Dragon for single-image 3D reconstruction. Plain light-grey seamless studio background, soft even lighting, no cast shadows. One adult, very old 40-metre wyvern with an open wingspan of 90 metres. Anatomy is paramount: exactly four limbs, two hind legs and two wings. The two thick hind legs are a left-right pair on one pelvis at the rear hips where the tail begins, like a Tyrannosaurus: the near leg hangs from the near side of the pelvis and the far leg from the far side, with the belly between them, both thighs clearly attached to their hips, much thicker and more muscular than a lizard's, built to carry 70 tonnes. Two enormous pterosaur-like bat wings emerge from the shoulders as the only front limbs, their bones running from the shoulder through the elbow to a hooked wrist claw and long finger spars. Clear empty space under the chest. Both wings spread fully to the sides, each as long as the whole dragon, a span of about 2,25 times the body length. Build: long and heavy, lean but well fed, deep keeled chest, hunched shoulders, firm tapering flanks, no ribs or hip bones showing; long thick neck in a gentle arch, head low and forward; tail nearly half the body length ending in a blunt rounded tip. Head: blunt, broad, wagon-long skull, small deep-set pale green eyes, closed mouth with uneven yellowed teeth showing, a ragged ring of short chipped backward-curving horns, low worn ridges on the spine, no crest. Skin: jowly neck with heavy folds under the jaw, throat and belly, and only a few soft, ragged, leathery flaps of uneven length hanging from the jaw. Colour: muted dull grey-green hide, deep green in shadow and faded olive in light, pale grey-tan pleated belly, a few small grey-white barnacle-like clusters, only three or four small flat lichen patches, healed scars. Membranes thick dark grey-green-brown with raised veins and a few ragged tears. Pose: standing level on both hind feet, mouth closed, long-lens slightly elevated three-quarter view with at least 5 percent margin beyond every tip. Matte, photoreal.
+```
+
+#### Red Deer
+
+Saved as `Assets/Creatures/Model-references/red-deer-model-reference.png`, seed 101. Fix rounds: 0. Known weak spot: The antler tines are thin and close together.
+
+```text
+A photorealistic 3D creature reference for a game model, to be fed into an image-to-3D generator: one creature, full body, clearly readable, on a plain light-grey studio background with soft even studio lighting and no cast shadows. Subject: a Red Deer stag, a real long-legged, deep-chested woodland deer 1,25 metres at the shoulder and about 2 metres from nose to rump, with a short 0,15 metre tail. Anatomy: exactly four long legs in a front pair and a hind pair, each ending in a narrow two-toed cloven hoof; front legs under the shoulders, hind legs at the hips. A slim neck, a fine head, and large mobile ears pricked outward. Antlers: hard, bone-brown, up to six points on each side, a span of about 0,9 metres, all tines clearly separated, with a shaggy darker mane on the neck. Appearance: warm reddish-brown summer coat over back, flanks and neck, shading to pale buff on the belly and inside the legs, a cream patch on the rump, dark nose and eyes, short glossy hair with visible muscle definition. Feeling: alert, graceful, wary. Pose: standing square on all four legs, legs slightly apart and slightly staggered so all four are clearly separated, head level and slightly raised, mouth closed, tail visible. Three-quarter front view at about 45 degrees, camera slightly above the animal so the far legs show, the whole deer including antler tips, hooves and tail inside the frame with a small margin. No scenery, no people, no scale markers, no text, no props. Photorealistic, like a high-end game creature model.
+```
+
+#### Red Goblin — Grunt
+
+Saved as `Assets/Creatures/Model-references/red-goblin-model-reference.png`, seed 202. Fix rounds: 0. Known weak spot: The ears are smaller than the file's oversized goblin ears.
+
+```text
+A photorealistic 3D creature reference for a game model, to be fed into an image-to-3D generator: one creature, full body, clearly readable, on a plain light-grey studio background with soft even studio lighting and no cast shadows. This is a humanoid creature, not an animal. Subject: an adult Red Goblin Grunt, a war goblin with the proportions of an adult human soldier, 1,8 metres tall and 78 kilograms. Proportions: about 7,5 heads tall, a normal-sized head on a full-length torso and long legs, like a man-at-arms; only the oversized pointed ears, narrow angular jaw, slightly long arms and large hands mark it as a goblin. Build: fit soldier, square shoulders, solid chest, strong forearms, normal neck and waist; not wiry, not hulking. Anatomy: exactly two arms at the shoulders and two legs at the hips, four limbs in total, five clearly separated fingers on each open empty hand, no horns, tail or wings. Appearance: matte brick-red skin fading to dark rust on the back, shoulders and scalp, paler warm red on the chest and inner arms, pale healed scar lines, small deep-set yellow eyes, coarse black hair in a single topknot, a closed mouth and a severe, narrow, angular face. Armour: forge-blackened mismatched scrap-iron plates riveted on leather, covering the chest and stomach, spiked shoulder guards, a plated leather hip skirt, bracers and greaves, and heavy hobnailed leather boots fitted to the feet, capped with scrap plate at toe and shin, not oversized. No helmet, no weapon, no shield. Pose: neutral A-pose with a slight forward lean, both arms angled about 45 degrees away from the body, nearly straight elbows, open hands with fingers fanned apart, legs shoulder-width apart, both boots flat and separated. Three-quarter front view at about 30 degrees, camera slightly above, the whole figure including topknot, spike tips, fingers and boots inside the frame with a margin of at least 5 percent. No scenery, no people, no text, no props. Photoreal skin pores, hammered iron and leather stitching, like a high-end game asset.
+```
+
+#### Skeleton Archer
+
+Saved as `Assets/Creatures/Model-references/skeleton-archer-model-reference.png`, seed 101. Fix rounds: 0. Known weak spot: The open ribcage and thin bones are hard for a single-view generator.
+
+```text
+A photorealistic 3D creature reference for a game model, to be fed into an image-to-3D generator: one creature, full body, clearly readable, on a plain light-grey studio background with soft even studio lighting and no cast shadows. This is a humanoid creature. Subject: a Skeleton Archer, an undead humanoid skeleton 1,8 metres tall with a slender build. Anatomy: exactly two arms and two legs, four limbs in total, with long finger bones on open skeletal hands, exposed ribs, spine and pelvis, and shoulders pulled slightly back. Armour is partial: a cracked helm, a small breastplate, forearm guards and scraps of leather. Appearance: pale yellowed long bones of the fingers and shins; cold blue magic threads through the spine and arms and glow in the eye sockets. Dark red, half-congealed blood stains the exposed ribs, spine, pelvis and skull, with a restrained static residue and no spraying. Feeling: fragile, wrong, hollow. Pose: neutral A-pose, arms angled down about 45 degrees away from the body with open empty hands and separate bones, legs slightly apart, both feet flat and visible. No bow, no arrows, no quiver and no held props, so the anatomy is clear. Three-quarter front view at about 45 degrees, camera slightly above, the whole figure including the helm, fingers and feet inside the frame with a small margin. No scenery, no people, no scale markers, no text. Photorealistic bone, rusted metal and worn leather, like a high-end game creature model.
+```
+
+#### Treant Sapling
+
+Saved as `Assets/Creatures/Model-references/treant-sapling-model-reference.png`, seed 101. Fix rounds: 0. Known weak spot: The root-toes and twig fingers are thin and splayed.
+
+```text
+A photorealistic 3D creature reference for a game model, to be fed into an image-to-3D generator: one creature, full body, clearly readable, on a plain light-grey studio background with soft even studio lighting and no cast shadows. Subject: a Treant Sapling, a wiry wooden biped 1 to 2 metres tall, made entirely of living wood. Anatomy: exactly two long flexible green-wood bough arms growing from the top of a narrow split trunk torso, and exactly two long root legs growing from the base, four limbs total. Thin branch-fingers on each hand, splayed root-toes on each foot. The head is a narrow oval of knots and cracks with a faint amber sap glow in the cracks of the face. Clusters of leaves grow from the head and shoulders like loose hair, kept clear of the arms. Appearance: fresh pale green-brown bark, lighter yellow wood showing where the bark splits at the joints; a face made of bark cracks and knots, never carved or painted; no held branches, no props. Feeling: quick, watchful, young. Pose: neutral A-pose, standing upright, arms angled down about 45 degrees away from the trunk with branch-fingers open and distinct, legs slightly apart, root feet planted, all four limbs separated with background gaps between them. Image requirements: three-quarter front view at about 45 degrees, camera slightly above, every leaf tip, finger and root-toe inside the frame with at least a 5 percent margin. No scenery, no ground, no people, no scale markers, no text. Photorealistic rendering like a high-end game creature model.
+```
+
 ### Mermaid — charmed appearance revision
 
 Saved as `Assets/Creatures/Model-references/mermaid-model-reference-v2.png` and now embedded in the Mermaid entry. This supersedes the earlier accepted reference for the displayed model image: the user requested the beautiful feminine glamour appearance, not the grey predatory true form. Generation used the Wolf only as a neutral studio-render anchor to avoid reptilian surface drift. Fix rounds after regeneration: 0. Visually checked: two arms, one fish tail, no legs or wings, every tip in frame. Known weak spots: long hair overlaps the far shoulder/upper arm; thin tail fins and attached pearl strands may fuse in image-to-3D reconstruction.
@@ -685,39 +761,14 @@ Plain LIGHT GREY seamless studio background, neutral soft even light, subtle con
 Final correction consolidated: Entire character centred vertically with at least 5 percent clear margin around highest hair, ear tips, fingertips and toes; preserve stooped back and visible independent arm and leg outlines.
 ```
 
-### Goblin model-reference corrections — pending (reviewed 10 October 2026, second round)
+### Goblin model-reference corrections — pending (reviewed 10 October 2026, second round; updated December 2026)
 
-The corrected Green Goblin reference is accepted apart from the shared background note below. Apply each fix as its own edit, one message per fix, then re-run the quality checklist. Remove an entry once its corrected image is saved and its fix round is recorded above.
+The Red Goblin and Golden Goblin corrections were resolved by the Qwen Image 2.1 replacements above. One fix remains. Remove this entry once its corrected image is saved and its fix round is recorded above.
 
-#### All three — background colour
+#### Green Goblin — background colour
 
-All three corrected references sit on a lavender-blue background instead of the plain light grey every other creature reference uses. It does not affect reconstruction, but keep the set consistent: when each image is next edited, finish with this fix.
+The accepted Green Goblin reference sits on a lavender-blue background instead of the plain light grey every other creature reference uses. It does not affect reconstruction, but keep the set consistent: when the image is next edited, finish with this fix.
 
 ```text
 Background: The background is lavender-blue. Change it to a plain, neutral light grey seamless studio backdrop with no colour cast, matching soft even lighting. Keep the creature, its colours and every other detail identical.
 ```
-
-#### Red Goblin — Grunt
-
-Regenerate this one rather than editing it. The accepted image has the proportions of a short goblin, about 5 heads tall, where a 1,80 metre adult human is about 7½, and its face, scowl, ears and chunky oversized boots are near copies of the Green Goblin's. The cause is the anchor: the Green render was attached and its body plan carried over. The build is also slim and wiry rather than square-shouldered, and the chest armour is a cropped harness that leaves the stomach bare.
-
-Start a new conversation. Attach no goblin image; if a studio anchor is needed, use the Wolf reference for background and lighting only. Build the prompt from the current [Red Goblin](../../../../Creatures/Red-goblin.md) file, which now also specifies boots, and add these lines to the subject:
-
-```text
-Proportions: ADULT HUMAN proportions, about 7.5 heads tall: a normal-sized head on a full-length torso and long legs, like a 1.80 metre man-at-arms. NOT the large-headed, short-bodied proportions of a small goblin. Only the oversized pointed ears, narrow jaw, slightly long arms and large hands mark it as a goblin. Face its own: severe, narrow and angular, with small deep-set yellow eyes; not the Green Goblin's face.
-Build: fit human soldier, square shoulders, solid chest, strong forearms, normal neck and waist; not wiry, not hulking.
-Armour: riveted scrap plates covering the chest and stomach on leather, spiked shoulder guards, plated hip skirt, bracers and greaves. Boots: heavy hobnailed leather boots FITTED to the feet, capped with scrap plate at toe and shin; not oversized, not stolen-looking.
-```
-
-#### Golden Goblin — Gleaner
-
-The stoop, belly, hands and framing are now correct. Two material fixes remain.
-
-```text
-Skin tone: The skin still reads beige-pink. Shift all bare skin to a sickly, almost translucent pale white with a cold grey-blue undertone, and make the fine blue veins at the temples, wrists and chest clearly visible. Keep the paint, pose and every other detail identical.
-```
-
-```text
-Gold paint: The paint reads as yellow stains on the skin. Make it read as dull gold PAINT: gritty pyrite and mica flakes in greasy tallow, applied in streaks, handprints and daubs with cracked, flaking edges, catching small metallic glints where the light hits. Still matte overall, not polished gold. Keep the skin, pose and every other detail identical.
-```
-

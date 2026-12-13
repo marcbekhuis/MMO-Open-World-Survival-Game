@@ -58,9 +58,9 @@ See also: [Creatures index](../Creatures.md), the [Mountain Range](../Biomes/Mou
 
 ![Highland Dragon bestiary entry](../Assets/Creatures/Bestiary/highland-dragon-bestiary.png)
 
-![Highland Dragon model reference](../Assets/Creatures/Model-references/highland-dragon-model-reference-v5.png)
+![Highland Dragon model reference](../Assets/Creatures/Model-references/highland-dragon-model-reference-v6.png)
 
-Alternate views include a [bestiary plate](../Assets/Creatures/Bestiary/highland-dragon-bestiary-v2.png) and earlier model references ([original](../Assets/Creatures/Model-references/highland-dragon-model-reference.png), [second version](../Assets/Creatures/Model-references/highland-dragon-model-reference-v2.png), [third version](../Assets/Creatures/Model-references/highland-dragon-model-reference-v3.png), [fourth version](../Assets/Creatures/Model-references/highland-dragon-model-reference-v4.png)).
+Alternate views include a [bestiary plate](../Assets/Creatures/Bestiary/highland-dragon-bestiary-v2.png) and earlier model references ([original](../Assets/Creatures/Model-references/highland-dragon-model-reference.png), [second version](../Assets/Creatures/Model-references/highland-dragon-model-reference-v2.png), [third version](../Assets/Creatures/Model-references/highland-dragon-model-reference-v3.png), [fourth version](../Assets/Creatures/Model-references/highland-dragon-model-reference-v4.png), [fifth version](../Assets/Creatures/Model-references/highland-dragon-model-reference-v5.png)).
 
 ## Inspiration
 
