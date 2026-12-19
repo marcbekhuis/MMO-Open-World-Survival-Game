@@ -204,24 +204,38 @@ Clouds are drawn by the engine but decided by the game, for the reason the wind 
 
 ```cpp
 enum class ECloudClass : uint8 { Clear, Fair, Layer, Towering, Storm };
+enum class ECloudLayer : uint8 { Low, High };
+
+struct FCloudLayerState    // one per layer in each region's replicated weather state
+{
+    ECloudClass Class;     // the high layer takes only Clear, Fair, or Layer
+    float Coverage;        // 0..1
+    float BaseAltitudeM;   // above the world datum
+    float TopAltitudeM;
+};
 
 struct FCloudSample
 {
-    float Coverage;        // 0..1 at this column
-    float BaseAltitudeM;   // above the world datum
-    float TopAltitudeM;
-    float Density;         // 0..1 at the queried point, 0 outside the column's base and top
-    ECloudClass Class;
+    float Coverage;        // 0..1 at this column, both layers combined
+    float Density;         // 0..1 at the queried point, 0 in clear air
+    ECloudLayer Layer;     // the layer the point lies in; undefined when Density is 0
+    ECloudClass Class;     // that layer's class
 };
 ```
 
-Each region's weather state carries its cloud class, coverage, base, and top, blended across region edges like the prevailing wind. The fine shape inside that envelope comes from tiling noise textures cooked with the game, sampled at positions advected by the wind aloft, so the same clouds drift past the same ridge for everyone. The noise is a cooked texture rather than a seeded random stream, for the cross-platform reason given in [section 2.1](#21-composition).
+Each region's weather state carries a `FCloudLayerState` for each of the two layers, blended across region edges like the prevailing wind. The low layer holds every class. Its base follows the region's ground, with valley mist as a low base in a `Layer` class and mountain caps as `Fair` coverage pinned to the peaks, and in clear and settled weather its top stays at least a reference 800 metres below the high layer's base, which is the gap flyers cross and the [Floating Islands](Biomes/Floating-islands.md) ride in. The high layer is a thin band of ice cloud whose base is set at a reference 300 metres below the world's thin-air altitude from [Flight (Technical)](<Flight (Technical).md#73-altitude-and-cold>), with a reference thickness of 600 metres, so its height moves with that one server setting rather than drifting apart from it. Its density is capped at a reference 0,3, so it veils the sun rather than blacking it out. A `Towering` low layer raises tower tops through the gap into the high band. A `Storm` low layer sets its top above the high layer's top and fills the gap across its coverage, which is how the gap closes. The fine shape inside each envelope comes from tiling noise textures cooked with the game, sampled at positions advected by the wind at that layer's mid-height, so the high layer drifts faster than the low one, as the height profile of [section 2.1](#21-composition) gives, and the same clouds drift past the same ridge for everyone. The noise is a cooked texture rather than a seeded random stream, for the cross-platform reason given in [section 2.1](#21-composition).
 
 ### 6.2 Rendering
 
 Clients draw clouds with the [Volumetric Cloud component](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine) and its [cloud material](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-material-in-unreal-engine), alongside the Sky Atmosphere. The cloud material is a Volume-domain material, and the game's material reads a cloud layout texture each client builds from `UCloudFieldSubsystem` around the camera, plus the same cooked noise, so what is drawn and what the server evaluates come from one function.
 
 Epic's guidance for gameplay that flies through cloud is followed as written: Quality Mode 0, Beer shadow maps rather than ray-marched shadows, and a single multiple-scattering octave. Epic documents that the highest quality mode does not support intersection with opaque meshes and that the cloud system does not support ray tracing; the game uses neither.
+
+The component draws a single slab of cloud between its Layer Bottom Altitude and Layer Height, listed in the [component properties](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-properties-in-unreal-engine), so both layers live in one component. Its bottom sits at the world datum and its height reaches the top of the high band, and the material builds each layer inside the slab from the sample's altitude, read through the Cloud Sample Attributes node, masked to that layer's base and top from the layout texture, then joins the two by taking the larger density at each sample. That joining method comes from a [community forum thread](https://forums.unrealengine.com/t/multiple-volumetric-cloud-layers/229217) and is unverified. Epic's pages disagree on whether Layer Height counts from the ground or from Layer Bottom, so the value is checked against 5.9 when the component is set up. The slab is thicker than a single deck would need, and most of it is empty air between the layers, so the march's cost over the empty gap is a validation case below.
+
+Clouds cast their shadows on the land through the sun's [directional light](https://dev.epicgames.com/documentation/en-us/unreal-engine/directional-lights-in-unreal-engine) with Cast Cloud Shadows enabled; the moon's light, the second of the two directional lights the component accepts, does the same more faintly. The engine builds a cloud shadow map by marching the cloud material toward the light, so the darkening on the ground is the transmittance through the cloud above it, and a shadow's depth follows the density the sun passes through without any rule of the game's own. Thin high cloud and the ragged edges of a heap shade lightly, a dense deck heavily, and the two layers stack because the march passes through both. Because both layers are one volume, the Beer shadow map that lights the cloud itself also lets the high layer shade the top of the low deck, which is the shadow a flyer in the gap sees sliding across the floor beneath it. The light's Cloud Shadow on Surface Strength is a global multiplier set below 1, so the darkest storm leaves the ground readable; forum reports of terrain going black at full strength are the reason, and the value is tuned in prototyping. The cloud shadow's extent around the camera and its map resolution are scalability settings. A flyer high in the gap sees cloud shadows across the land to the extent's edge and none beyond it, so the extent is set against the [render distance](Dynamic-culling-and-render-distance.md) at which that view still reads. Cloud shadows are presentation only: no server rule reads them, and every client derives them from the same cloud field, so every player sees the same shade in the same place.
+
+The golden orange of the layers at sunrise and dusk comes from the light that reaches them, never from a tint the game paints on. The sun's directional light is the Sky Atmosphere's sun light, so the atmosphere filters it along its long, low path at dawn and it arrives at the cloud already warm. The component's Use Per Sample Atmospheric Light Transmittance is enabled, which the [component properties](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-properties-in-unreal-engine) describe as applying the atmosphere's transmittance at each cloud sample rather than once for the whole light. That lets the top of the low deck and the underside of the high layer, at different heights, take their own shades of gold and copper. The option costs more than the global transmittance, and a [community report](https://community.cesium.com/t/terrain-lighting-bug-in-scene-with-volumetric-clouds-after-upgrading-to-ue5/23371) links it to wrong terrain lighting with the sun at grazing angles, which is the sunrise case itself; the report is unverified and is a validation case below. Epic's [SIGGRAPH 2020 course](https://blog.selfshadow.com/publications/s2020-shading-course/hillaire/s2020_pbs_hillaire_slides.pdf) notes that multiple scattering is what keeps a sunset from looking yellowish, so the single multiple-scattering octave chosen above is judged at dawn as well as at noon. Whether the layers catch the sun while the valleys below are still in the planet's shadow depends on how the Sky Atmosphere's planet model lights the cloud with the sun near the horizon, which is unverified and measured in the same case.
 
 ### 6.3 Cloud in Play
 
@@ -268,6 +282,10 @@ Prototyping should demonstrate each of the following before the system is consid
 | Two dragons exchange fire inside a cloud bank, watched from the ground | The cloud glows from within at each jet, from the same places for every observer; the cost of the light loop and any temporal smearing of the flash are measured |
 | A rider flees a hunting dragon into a cloud bank | The dragon's sight test fails inside the cloud and its abandonment timer starts |
 | A flyer crosses sub-freezing cloud for several minutes | Ice builds, the flight load rises measurably, and the ice sheds once the flyer is in clear air above freezing |
+| Fair weather with a high veil, then a low deck under a high sheet, watched from a valley floor | Heaps throw dark cores with paler fringes, the veil only softens the light, and the deck under the sheet is darker than either alone; the ground stays readable at the darkest; two observers see the same shade |
+| A flyer climbs through a low deck into the gap and crosses it | Clear air between a white floor and the high veil, with the high layer's shadow moving over the deck faster than the deck drifts; the march's added cost for the empty gap is measured on the target PC |
+| A flyer holds in the gap through sunrise | The deck's top and the high layer's underside turn golden orange, each its own shade, and fade toward white as the sun climbs; terrain lighting stays correct at grazing sun with per-sample transmittance on; whether the clouds light before the valleys below is recorded |
+| A storm builds while a flyer is in the gap | Towers rise through the gap first, then the storm fills it, and the flyer's sight test and turbulence change as each tower reaches it |
 
 ## 9. Further Reading
 
@@ -278,6 +296,10 @@ Prototyping should demonstrate each of the following before the system is consid
 - [Chaos Cloth: Set Wind](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/ClothingSimulation/SetWind)
 - [Volumetric Cloud Component](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine)
 - [Volumetric Cloud Material](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-material-in-unreal-engine)
+- [Volumetric Cloud Component Properties](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-cloud-component-properties-in-unreal-engine): the layer altitudes and shadow settings
+- [Directional Lights](https://dev.epicgames.com/documentation/en-us/unreal-engine/directional-lights-in-unreal-engine): cloud shadows on the land
+- [Physically Based and Scalable Atmospheres in Unreal Engine, SIGGRAPH 2020](https://blog.selfshadow.com/publications/s2020-shading-course/hillaire/s2020_pbs_hillaire_slides.pdf), multiple scattering and the colour of clouds at sunset
+- [Multiple volumetric cloud layers, Unreal Engine forums](https://forums.unrealengine.com/t/multiple-volumetric-cloud-layers/229217), the unverified method for building two layers in one material
 - [Volumetric Fog](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-fog-in-unreal-engine)
 - [UWindDirectionalSourceComponent API reference](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UWindDirectionalSourceComponent)
 - [FSceneInterface API reference](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FSceneInterface)

@@ -20,7 +20,9 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Downwash** — the air a flyer drives toward the ground to hold itself up, strongest in a standing launch, a hover, or a landing. A great flyer's downwash bends trees, blows out small flames, fans large fires, and scatters smoke. See [Wind](Wind.md#wings-in-the-air).
 
-**Cloud deck** — a flat, continuous layer of cloud over a region, which hides what is above it from the ground and what is below it from the sky. See [Weather, Time, and Seasons](Weather-time-and-seasons.md#clouds).
+**Cloud deck** — a flat, continuous sheet of the low cloud layer over a region, which hides what is above it from the ground and what is below it from the sky. See [Weather, Time, and Seasons](Weather-time-and-seasons.md#clouds).
+
+**Cloud layers** — the two heights at which the sky holds cloud: the low layer of heaps, decks, caps, and mist that a traveller lives under, and the thin high layer of ice cloud near the limit of breathable air. The clear air between them is the gap, which flyers cross above the low deck and which rising weather breaks up and storms close. See [Weather, Time, and Seasons](Weather-time-and-seasons.md#clouds).
 
 ## Settlements and structures
 
