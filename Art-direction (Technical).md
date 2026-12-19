@@ -1,6 +1,6 @@
 # Art Direction in Unreal Engine 5
 
-A technical design and implementation research guide based on the [Art Direction specification](Art-direction.md), covering the rendering stack and its scalability tiers, light from fire and magic, the marks the world keeps on its ground, and how characters, gear, and creatures are composed from parts.
+A technical design and implementation research guide based on the [Art Direction specification](Art-direction.md), covering the rendering stack and its scalability tiers, light from fire and magic, the marks the world keeps on its ground, how characters, gear, and creatures are composed from parts, and how coloured glass colours the light through it.
 
 ## Research Baseline
 
@@ -16,8 +16,9 @@ Everything in this guide is presentation. No rule reads a rendered pixel, a comp
 2. [Light from Fire and Magic](#2-light-from-fire-and-magic)
 3. [Ground Marks](#3-ground-marks)
 4. [Composing Characters, Gear, and Creatures](#4-composing-characters-gear-and-creatures)
-5. [Design Validation Cases](#5-design-validation-cases)
-6. [Further Reading](#6-further-reading)
+5. [Light Through Coloured Glass](#5-light-through-coloured-glass)
+6. [Design Validation Cases](#6-design-validation-cases)
+7. [Further Reading](#7-further-reading)
 
 ---
 
@@ -61,7 +62,19 @@ Three things are composed this way:
 
 Every input is state the server already replicates — the race and appearance parameters, the equipped item ids and their quantised condition, a creature's variant values, chosen by the server at spawn, its tack — so every client composes the same character. Composition runs when an input changes, never per frame, and composed results are cached by their inputs, so a crowd wearing the same town guard's kit shares one result.
 
-## 5. Design Validation Cases
+## 5. Light Through Coloured Glass
+
+The specification asks that sunlight through a coloured window take the colour of the glass and lay the window's design across the room, as [Building System](Building-system.md#fittings) describes. The engine does not do this for a moving sun. Epic's page on [coloured translucent shadows](https://dev.epicgames.com/documentation/unreal-engine/using-colored-translucent-shadows-in-unreal-engine) limits them to static lights baked with Lightmass, and to movable lights only in the Path Tracer; Lumen and hardware ray tracing do not support the shadow colour, and [MegaLights](https://dev.epicgames.com/documentation/en-us/unreal-engine/megalights-in-unreal-engine) lights translucent surfaces without tinting the light that passes through them. The 5.9 release notes add nothing that changes this, and the game has no static lights to bake. No shipped game or engine sample found during research does dynamic stained-glass light, so the method below is the game's own and every part of it is a validation case.
+
+The light is projected rather than filtered. Each coloured window that the sun or moon can reach gets a projector on the client: a shadow-casting spot light placed back along the ray toward the sun at a reference 100 metres from the pane, its cone fitted to the window. A [light function](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-light-functions-in-unreal-engine) on the projector samples the window definition's `GlassTransmittance` texture from [Building System (Technical)](<Building-system (Technical).md#22-piece-definitions>), so the light that leaves the window is coloured per pixel by the design and black along the lead. Light functions are greyscale by default; the project sets the Light Function Atlas format to 8-bit RGB colour. Directional lights do not sample the atlas, which is why each window has a spot light of its own rather than a function on the sun. The distance keeps the rays close to parallel, so the pattern on a floor 15 metres inside a nave is about 15 per cent larger than the window, and because the projector casts its own shadows, a neighbouring roof or a hill between the window and the sun puts the window in shade exactly as it would for sunlight. Pews, pillars, and people inside cast shadows in the coloured light.
+
+The projector moves with the sun on a slow update and fades out when the sun or moon is behind the window's wall. Its colour and intensity are the sun's: the light's colour after the atmosphere's transmittance, so the pattern burns warmer at dawn and evening, times the cloud above the window. That term marches the cloud field of [Wind (Technical)](<Wind (Technical).md#61-the-cloud-layout>) along the sun ray from the pane, so a cloud passing over dims the pattern by its density, in step with the cloud shadows outside. The moon drives the same projector faintly at night.
+
+The pane itself must not let the sun through white. A coloured pane casts an opaque shadow for the sun and moon, and the projector must not be shadowed by it. The intended separation is a lighting channel the projector does not share with the pane's shadow; this is unverified. Lumen bounces the coloured patch on the floor into the room as it would any lit surface, so a sunlit nave is faintly tinted by its windows; this follows from how Lumen lights opaque surfaces and is unverified for this case. From outside at night, the pane's material adds an emissive term, its transmittance times the light of the sources within a reference 10 metres behind it, so a candle-lit chapel shows its windows to the street.
+
+Projectors share the light budget of [section 2](#2-light-from-fire-and-magic). They are ranked by the screen area of the pattern they throw, the farthest stop casting shadows first, and beyond the budget a window keeps its glowing pane and loses its pattern. A great temple with a dozen windows in sunlight is the heavy case, and its cost is measured below. Nothing here is replicated: the inputs are the window's definition, the world clock, and the cloud field, so every player in the room sees the same pattern in the same place, and no rule reads it.
+
+## 6. Design Validation Cases
 
 Prototyping should demonstrate each of the following before the system is considered sound:
 
@@ -73,13 +86,21 @@ Prototyping should demonstrate each of the following before the system is consid
 | A caravan crosses a muddy ford and a snowfield, watched by two players | Both see prints and ruts behind it; the mud prints fade over minutes, the snow prints stay until the next snowfall; a burned hillside looks the same to both and survives a restart |
 | A warrior's breastplate takes three heavy blows on the left side, then is repaired | Dents appear where the blows landed and the plate's texture moves to the damaged band; repair restores it |
 | Fifty town guards in the same kit and a herd of twenty deer | The guards share one composed result; each deer shows its own markings, the same on every client |
+| A chapel with a coloured window, watched from inside from morning to evening, two players present | The design lies on the floor in its colours and black lead, moves and stretches with the sun, warms at evening, and pews and players shadow it; no white sunlight comes through the pane; both players see the same pattern |
+| The same chapel as a cloud passes over, then as a neighbouring roof shades the window | The pattern dims with the cloud's density and goes out under the roof's shadow, in step with the shade outside |
+| A great temple with twelve coloured windows in full sun on the medium tier | The frame budget holds; beyond the light budget the farthest windows keep their glowing panes and lose their patterns; the room's bounce light is faintly tinted |
+| The chapel at night, candles lit inside, watched from the street | The windows glow in their colours from outside |
 
-## 6. Further Reading
+## 7. Further Reading
 
 - [Unreal Engine 5.8 Release Notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-release-notes): MegaLights, Lumen Lite, Mutable
 - [Unreal Engine 5.9 Release Notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes): Mutable leaving Beta
 - [Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine)
 - [Virtual Shadow Maps](https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine)
+- [Using Colored Translucent Shadows](https://dev.epicgames.com/documentation/unreal-engine/using-colored-translucent-shadows-in-unreal-engine): why coloured glass cannot tint a moving sun's light directly
+- [Using Light Functions](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-light-functions-in-unreal-engine): the Light Function Atlas and its RGB format
+- [MegaLights](https://dev.epicgames.com/documentation/en-us/unreal-engine/megalights-in-unreal-engine)
+- [Creating a stained glass light effect in UE5, Unreal Engine forums](https://forums.unrealengine.com/t/creating-a-stained-glass-light-effect-in-ue5/680386), the projector-light approach as practitioners suggest it
 - [Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine)
 - [Runtime Virtual Texturing](https://dev.epicgames.com/documentation/unreal-engine/runtime-virtual-texturing-in-unreal-engine)
 

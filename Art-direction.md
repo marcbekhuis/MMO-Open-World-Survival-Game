@@ -22,7 +22,7 @@ Each people carries a material palette of its own, and it is kept narrow so that
 
 This discipline is applied material by material in the [Building Materials](Art-direction/Building-materials.md) briefs, which say what thatch, planked timber, cobblestone, or warded stone looks like at eye level and what each is never to look like. Placement behaviour that the building system shares with other survival builders implies none of their look: a snapping grid and a tiered ladder of pieces are mechanics, and the surfaces on them are drawn from these briefs, not from any other game's kit.
 
-Colour is spent with discipline. The base of any scene is earth, stone, bark, cloth, and leaf in muted, physically plausible values, and saturated colour is reserved for what carries meaning: living flowers, the plumage of birds, a banner that names an allegiance, the warm lamp in a window, blood, and mana. A player's eye should land on something because it matters, and the rest of the frame should be rich in detail and quiet in colour.
+Colour is spent with discipline. The base of any scene is earth, stone, bark, cloth, and leaf in muted, physically plausible values, and saturated colour is reserved for what carries meaning: living flowers, the plumage of birds, a banner that names an allegiance, the warm lamp in a window, the coloured light a temple window lays across its floor, blood, and mana. A player's eye should land on something because it matters, and the rest of the frame should be rich in detail and quiet in colour.
 
 ## Mana in the Frame
 
