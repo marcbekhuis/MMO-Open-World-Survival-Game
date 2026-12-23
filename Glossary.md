@@ -222,6 +222,8 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Minor spell** — a small, quick spell that needs one free hand and can be cast beside a drawn sword or another one-handed item. There is one to each element, and all other spells take both hands. See [Magic](Magic.md#minor-spells).
 
+**Quick step and roll** — the two ways a fighter gets clear of a blow with one key. The roll carries further and asks for soft clothing, a light load, and at most a one-handed weapon; the step is what everyone else has. See [Melee Combat](Melee-combat.md#getting-out-of-the-way).
+
 **Overdrawing** — finishing a spell with mana the pool no longer holds, dragged out of the land through the caster's body, which pays for it in health and burned arms. It takes at least half the spell's mana to begin. See [Magic](Magic.md#drawing-past-the-pool).
 
 **Joined spell** — a charged spell that several casters feed while one of them, the shaper, aims and looses it. It fills faster and costs each of them less, and is no stronger than one mage could make it. See [Magic](Magic.md#joining-hands).
