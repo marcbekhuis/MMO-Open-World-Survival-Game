@@ -94,7 +94,7 @@ Every craft has a place where it is done. The stations below are what a settleme
 | **Smokehouse** | Built | 4 logs, 10 planks | Smoked and dried food |
 | **Quern** | 35 | 2 stone chunks, 1 billet | Flour, linseed oil, ground pigment |
 | **Alchemy bench** | 35 | 6 planks, 5 glass, 3 copper bars | Draughts, venoms, firepots, reagents |
-| **Enchanting table** | 75 | 4 dressed blocks, 5 silver ingots, 2 mana crystals | [Enchantments](../Crafting.md#magic-items-and-enchanting), magic pouches and packs |
+| **Enchanting table** | 75 | 4 dressed blocks, 5 silver ingots, 2 mana crystals | [Enchantments](../Crafting.md#magic-items-and-enchanting), [ascended staves](Weapons.md#ascending-a-staff), magic pouches and packs |
 | **Cartographer's desk** | 30 | 6 planks, 1 glass | [Maps](Valuables-and-documents.md#maps), ink |
 
 An **evaporation pan** of clay on a beach makes salt, and a **drying rack** of four billets dries meat, fish, hay, and herbs. Both need the weather on their side.

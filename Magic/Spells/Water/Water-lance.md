@@ -4,7 +4,7 @@ Water Lance compresses water into a narrow, forceful projectile. It is the found
 
 ## Gameplay Role
 
-Water Lance is a charged, one-handed spell under the [casting rules](../../../Magic.md#casting): the caster gathers it while holding the button and looses it by letting go. They may walk while gathering, and plain damage does not break it.
+Water Lance is a charged spell under the [casting rules](../../../Magic.md#casting): the caster gathers it while holding the button and looses it by letting go. They may walk while gathering, and plain damage does not break it.
 
 The lance deals moderate damage and pushes light targets on a clean hit. It can stagger a climbing enemy, spoil an archer's aim, douse a burning ally, extinguish a small fire, or soak a target so later frost and lightning spells gain a stronger opening. Heavy creatures, braced shields, and anchored players resist the push, ensuring the spell creates opportunities rather than becoming a universal knockback.
 

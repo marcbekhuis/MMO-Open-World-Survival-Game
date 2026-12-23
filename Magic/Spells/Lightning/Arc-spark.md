@@ -4,7 +4,7 @@ Arc Spark snaps a fast electrical discharge toward a nearby target. It is the fo
 
 ## Gameplay Role
 
-Arc Spark is a quick, one-handed spell under the [casting rules](../../../Magic.md#casting): it snaps off the moment it is full and begins gathering again while the button is held. The caster may walk while gathering, and plain damage does not break it.
+Arc Spark is a quick spell under the [casting rules](../../../Magic.md#casting): it snaps off the moment it is full and begins gathering again while the button is held. The caster may walk while gathering, and plain damage does not break it.
 
 The spark deals light damage and briefly disrupts a target's current action when it lands cleanly. It reaches farther through water, wet targets, and connected metal, allowing a prepared caster to arc the discharge to a second nearby enemy. Dry air, insulating materials, distance, and broken line of conduction sharply reduce its reliability.
 
@@ -20,7 +20,7 @@ The spell's short range exposes the caster to retaliation, and conductive enviro
 
 ## Continue Reading
 
-See also: [Magic](../../../Magic.md), [Static Field](Static-field.md), [Thunder](Thunder.md), and [Water Lance](../Water/Water-lance.md).
+See also: [Magic](../../../Magic.md), [Jolt](Jolt.md), [Static Field](Static-field.md), [Thunder](Thunder.md), and [Water Lance](../Water/Water-lance.md).
 
 ## Draft
 

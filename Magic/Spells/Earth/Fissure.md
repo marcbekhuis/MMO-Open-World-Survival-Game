@@ -4,7 +4,7 @@ Fissure is the earth school's siege spell: an advanced spell that sends a crack 
 
 ## Gameplay Role
 
-Fissure is a charged, two-handed spell under the [casting rules](../../../Magic.md#casting): both hands go into the soil, the caster cannot move at all while gathering, and plain damage breaks the gathering as readily as a stagger. It is an advanced spell, unlocked by the earth school's foundation spells, [Seismic Pulse](Seismic-pulse.md) and [Stoneguard](Stoneguard.md), and it asks for a minimum Spell Power on top of the ranks in both.
+Fissure is a charged spell under the [casting rules](../../../Magic.md#casting): both hands go into the soil, the caster cannot move at all while gathering, and plain damage breaks the gathering as readily as a stagger. It is an advanced spell, unlocked by the earth school's foundation spells, [Seismic Pulse](Seismic-pulse.md) and [Stoneguard](Stoneguard.md), and it asks for a minimum Spell Power on top of the ranks in both.
 
 The cast is a long, low, unmistakable labour. The caster kneels, drives both hands flat into the soil, and holds them there while a deep grinding builds under their palms. The ground hums for hundreds of metres, loose stones walk across it, and pale dust lifts from the grass in a thin seam. Nothing about it can be done quietly, and nothing about it can be done on the move: the caster is rooted for the whole channel, and a stagger, a knockdown, or a blow heavy enough to break concentration ends it with a dull crack and the mana gone. A mage needs a screen of friends, a trench, or a quiet night to bring it off, and a base that hears that grinding at its walls knows exactly what is coming.
 

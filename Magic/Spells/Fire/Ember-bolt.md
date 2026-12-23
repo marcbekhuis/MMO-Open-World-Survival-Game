@@ -4,7 +4,7 @@ Ember Bolt is the foundation fire spell: a compact flame launched in a straight 
 
 ## Gameplay Role
 
-Ember Bolt is a quick, one-handed spell under the [casting rules](../../../Magic.md#casting): it flies the moment it is full and begins gathering again while the button is held. The caster may walk while gathering, and plain damage does not break it.
+Ember Bolt is a quick spell under the [casting rules](../../../Magic.md#casting): it flies the moment it is full and begins gathering again while the button is held. The caster may walk while gathering, and plain damage does not break it.
 
 The bolt deals modest immediate damage and briefly ignites targets or materials that can burn, under the ordinary rules of [Fire](../../../Fire.md). Repeated hits can keep a foe under pressure, deny the easy use of cloth, oil, dry brush, or wooden cover, and force an opponent to decide whether to fight through the flames or disengage to extinguish them. Armour, shields, water, and a well-timed dodge all provide readable counterplay, while rain and saturated ground shorten the spell's lingering effect.
 
@@ -20,7 +20,7 @@ Ember Bolt is reliable but conspicuous. It reveals the caster's position through
 
 ## Continue Reading
 
-See also: [Magic](../../../Magic.md), [Flame Wall](Flame-wall.md), and [Water Lance](../Water/Water-lance.md).
+See also: [Magic](../../../Magic.md), [Scorch](Scorch.md), [Flame Wall](Flame-wall.md), and [Water Lance](../Water/Water-lance.md).
 
 ## Draft
 

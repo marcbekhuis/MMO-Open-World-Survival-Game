@@ -4,7 +4,7 @@ Mending Light channels restorative magic into one nearby target. It is the found
 
 ## Gameplay Role
 
-Mending Light is a quick, one-handed spell under the [casting rules](../../../Magic.md#casting). The caster must stand still while it gathers, and plain damage breaks the gathering.
+Mending Light is a quick spell under the [casting rules](../../../Magic.md#casting). The caster must stand still while it gathers, and plain damage breaks the gathering.
 
 The caster maintains a visible link for a short time, restoring health gradually and slowing the worsening of ordinary wounds. Movement, distance, line of sight, or any blow can break the channel, so using it in combat requires cover and protection. It cannot replace treatment for severe injuries, disease, poison, exposure, hunger, or fatigue; those remain problems for survival knowledge, crafted supplies, and proper rest.
 

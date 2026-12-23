@@ -4,7 +4,7 @@ The Item Box is a powerful late-game spell that gives a mage a private store of 
 
 ## Gameplay Role
 
-The Item Box is a quick, one-handed spell under the [casting rules](../../../Magic.md#casting): each deposit is a short gathering during which the caster must stand still, and plain damage breaks it. It is an advanced spell, unlocked by the light school's foundation spells, [Mending Light](../Light/Mending-light.md) and [Revealing Light](../Light/Revealing-light.md), and it asks for a minimum Spell Power on top of the ranks in both.
+The Item Box is a quick spell under the [casting rules](../../../Magic.md#casting): each deposit is a short gathering during which the caster must stand still, and plain damage breaks it. It is an advanced spell, unlocked by the light school's foundation spells, [Mending Light](../Light/Mending-light.md) and [Revealing Light](../Light/Revealing-light.md), and it asks for a minimum Spell Power on top of the ranks in both.
 
 The Item Box's value rests on three properties. Its contents are accessible to the caster alone, so what is stored in it is genuinely private and secure. What it holds sits outside the carry weight of [Inventory](../../../Inventory.md), letting a mage keep essentials on hand without being encumbered by them. Above all, its contents are not lost on death: as set out in [Death and Loss](../../../Death-and-loss.md), the Item Box never appears on the corpse, which makes it the one reliable way to carry something into danger without wagering it, and a large part of why the spell is so prized.
 
@@ -18,7 +18,7 @@ The spell grows through invested upgrade points, and its upgrades are build choi
 
 The Item Box is kept in check by mana, and the price has three parts. Opening it to reach the contents costs a significant amount of mana up front, and while items remain stored the spell drains mana continuously, with the drain scaling by the number and type of items held, so the more valuable the hoard, the heavier the bill, and a mage cannot simply pour their wealth into it and forget the cost. The slots are finite and expandable only through upgrades, which caps how much any caster can keep there however rich they become. And depositing an item takes a short cast, with the item protected only once that cast completes, so a mage cut down mid-cast drops what they were trying to save.
 
-The drain pauses while the caster is logged out. If their mana runs dry while they are in the world, the box seals: its contents stay safe, but it cannot be opened, and it holds the caster's mana recovery down until they are able to reopen it and store less. The whole spell is gated behind the mana economy of [Magic](../../../Magic.md). These limits are deliberate: they keep physical storage and the carrying decisions of [Inventory](../../../Inventory.md) relevant rather than letting one spell make them obsolete.
+The drain pauses while the caster is logged out. If their mana runs dry while they are in the world, the box seals: its contents stay safe, but it cannot be opened, not even by [drawing past the pool](../../../Magic.md#drawing-past-the-pool), and it holds the caster's mana recovery down until they are able to reopen it and store less. The whole spell is gated behind the mana economy of [Magic](../../../Magic.md). These limits are deliberate: they keep physical storage and the carrying decisions of [Inventory](../../../Inventory.md) relevant rather than letting one spell make them obsolete.
 
 ## Continue Reading
 

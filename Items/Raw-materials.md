@@ -64,12 +64,13 @@ Silver and gold are measured differently. A lump of either yields a tenth of a k
 
 | Item | Weight | Carried | Source | Use |
 |---|---|---|---|---|
-| **Mana crystal** | 0,2 | Pack (10) | Veins in the [Mountain Range](../Biomes/Mountain-range.md) and [Deep Caverns](../Biomes/Deep-caverns.md), small growths on the [Floating Islands](../Biomes/Floating-islands.md), and what a [Stone Giant](../Creatures/Stone-giant.md) leaves when it is starved into collapse | Used up in one casting of the great siege spells, [Fireball](../Magic/Spells/Fire/Fireball.md) and [Fissure](../Magic/Spells/Earth/Fissure.md); laid into [warded stone](../Art-direction/Building-materials/Warded-stone.md) and the enchanting table; fed to stone giants |
+| **Mana crystal** | 0,2 | Pack (10) | Veins in the [Mountain Range](../Biomes/Mountain-range.md) and [Deep Caverns](../Biomes/Deep-caverns.md), small growths on the [Floating Islands](../Biomes/Floating-islands.md), and what a [Stone Giant](../Creatures/Stone-giant.md) leaves when it is starved into collapse | Used up in one casting of the great siege spells, [Fireball](../Magic/Spells/Fire/Fireball.md) and [Fissure](../Magic/Spells/Earth/Fissure.md); laid into [warded stone](../Art-direction/Building-materials/Warded-stone.md) and set into the finer [casting staves](Weapons.md#casting-staves); used at the enchanting table; fed to stone giants |
 | **Leyline crystal** | 1 | Pack (1) | Rare large growths on the leylines of the [Deep Caverns](../Biomes/Deep-caverns.md); about ten in the fallen body of a [Flying Leviathan](../Creatures/Flying-leviathan.md) | The heart of every [enchantment](../Crafting.md#magic-items-and-enchanting), and nothing else |
 | **Gemstone** | 0,05 | Pack (20) | Deep seams, river gravel, hoards | Jewellery, where the stone sets the colour of any enchantment it carries; coloured glass of the first rank; trade |
+| **Flawless gemstone** | 0,1 | Pack (5) | Ruby, topaz, or sapphire, one in a great many of the stones above: the deepest seams of the [Deep Caverns](../Biomes/Deep-caverns.md), old tombs, and the hoards of [Golden Goblins](../Creatures/Golden-goblin.md) | [Ascending a casting staff](Weapons.md#ascending-a-staff), once and for good; trade |
 | **Pearl** | 0,01 | Pack (50) | Reef oysters of the [Coast](../Biomes/Coast.md), the lair of a [Mermaid](../Creatures/Mermaid.md) | Jewellery and trade |
 
-A mana crystal is full when it leaves the rock and is spent for good when a caster uses it. Which spells ask for one is set out in [Magic](../Magic.md#unlocks-and-combination). Both kinds of crystal glow, and creatures that feed on crystal can smell them in a pack.
+A mana crystal is full when it leaves the rock and is spent for good when a caster uses it in a spell; one set into a staff or a wall stays. Which spells ask for one is set out in [Magic](../Magic.md#unlocks-and-combination). Both kinds of crystal glow, and creatures that feed on crystal can smell them in a pack.
 
 ## Plants
 

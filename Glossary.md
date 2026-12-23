@@ -220,6 +220,12 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Advanced spell** — a spell that unlocks when a player reaches thresholds in one or more prerequisite spells, within one element or across several, and that builds on the foundation vocabulary with greater power or a narrower purpose. See [Magic](Magic.md).
 
+**Minor spell** — a small, quick spell that needs one free hand and can be cast beside a drawn sword or another one-handed item. There is one to each element, and all other spells take both hands. See [Magic](Magic.md#minor-spells).
+
+**Overdrawing** — finishing a spell with mana the pool no longer holds, dragged out of the land through the caster's body, which pays for it in health and burned arms. It takes at least half the spell's mana to begin. See [Magic](Magic.md#drawing-past-the-pool).
+
+**Joined spell** — a charged spell that several casters feed while one of them, the shaper, aims and looses it. It fills faster and costs each of them less, and is no stronger than one mage could make it. See [Magic](Magic.md#joining-hands).
+
 **Upgrade point** — the reward a spell earns as casting levels it, spent on upgrades to attributes such as size, speed, damage, duration, mana efficiency, cooldown, stability, or secondary effects. See [Magic](Magic.md).
 
 **Upgrade direction** — a build choice an upgrade point is spent on, such as more slots, lower mana drain, or preservation for the Item Box. Each direction trades depth in one spell against everything else the points could buy. See [Magic](Magic.md) and [Item Box](Magic/Spells/Misc/Item-box.md).

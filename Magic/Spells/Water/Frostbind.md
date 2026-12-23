@@ -4,7 +4,7 @@ Frostbind draws heat from a small patch of ground and locks moisture into graspi
 
 ## Gameplay Role
 
-Frostbind is a charged, one-handed spell under the [casting rules](../../../Magic.md#casting): the longer the caster gathers, the stronger the bind when they let go. They may walk while gathering, and plain damage does not break it.
+Frostbind is a charged spell under the [casting rules](../../../Magic.md#casting): the longer the caster gathers, the stronger the bind when they let go. They may walk while gathering, and plain damage does not break it.
 
 The spell first chills a visible area, then slows anyone who remains within it as ice gathers around boots, paws, or lower limbs. Targets that stand still too long become briefly rooted, but movement, jumping, heat, and deliberate strikes against the ice break the bind. Wet targets and waterlogged ground freeze faster, while dry sand and hot stone resist the effect.
 
@@ -20,7 +20,7 @@ Frostbind has low direct damage and loses value when enemies refuse to remain in
 
 ## Continue Reading
 
-See also: [Magic](../../../Magic.md), [Water Lance](Water-lance.md), and [Flame Wall](../Fire/Flame-wall.md).
+See also: [Magic](../../../Magic.md), [Slick](Slick.md), [Water Lance](Water-lance.md), and [Flame Wall](../Fire/Flame-wall.md).
 
 ## Draft
 

@@ -30,7 +30,7 @@ A little over a dozen species ship with behaviour of their own, written to the s
 
 ## Systems at Launch
 
-[Magic](Magic.md) ships as a closed list: the authored foundation and advanced spells, each with its upgrade directions, and nothing that combines elements into effects nobody wrote. New spells arrive as content, each written and balanced like the ones before it.
+[Magic](Magic.md) ships as a closed list: the authored foundation, minor, and advanced spells, each with its upgrade directions, and nothing that combines elements into effects nobody wrote. New spells arrive as content, each written and balanced like the ones before it.
 
 [Taming and Control](Taming-and-control.md) ships with all three bonds, slave, trust, and parental bonding of found young, together with shelter and the upkeep of a bond. Breeding waits for the years after launch. [Creature Riding](Creature-riding.md) and [Saddles and Carriages](Saddles-and-carriages.md) ship with every saddle, from the riding saddle to steel plate, and with storage and passenger carriages; the weaponised carriage comes later. [Flight](Flight.md) ships with the wing-rig and the Royal Dragon, while the [Flying Leviathan](Creatures/Flying-leviathan.md) and the mobile base on its back wait for vehicle groups that cross servers.
 

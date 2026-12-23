@@ -65,7 +65,7 @@ At the enchanting table a finished item, a leyline crystal, and one part are joi
 | **Fire gland** | Heat | The edge sears, and wounds it opens burn | Keeps the wearer warm in any cold, and makes the desert worse |
 | **Heart core** | Weight | Blows arrive with more force than the swing should carry, at a higher cost in stamina | The wearer is hard to stagger or throw, and slower to turn |
 | **Dungeon fragment** | Binding | A struck body drags for a moment, as if held | Blood closes sooner, and healing comes slower |
-| **Ancient Deer antler** | Flow | A staff that wastes less mana | The wearer's mana returns faster, and glows faintly while it does |
+| **Ancient Deer antler** | Flow | A [staff](Weapons.md#casting-staves) that saves a tenth of the mana | The wearer's mana returns faster, and glows faintly while it does |
 | **Trench crystal** | Pressure | Drives a point deeper into plate | Crushing force is spread wide; heavy to breathe in |
 | **Worm core** | Burrowing | Picks and hammers crack stone faster, and are heard twice as far | Footing holds on sand and scree |
 | **Heartwood** | Life | A haft that mends its own wear slowly while it rests | None; heartwood is only ever a haft or a staff |

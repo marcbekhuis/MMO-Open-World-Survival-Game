@@ -4,7 +4,7 @@ Gust releases a short, directional blast of air from the caster. It is the found
 
 ## Gameplay Role
 
-Gust is a quick, one-handed spell under the [casting rules](../../../Magic.md#casting). The caster may walk while gathering, and plain damage does not break it.
+Gust is a quick spell under the [casting rules](../../../Magic.md#casting). The caster may walk while gathering, and plain damage does not break it.
 
 At close range the blast pushes light enemies, deflects smoke and gas, scatters loose debris, and disrupts unbraced aim. Cast downward at the right moment, it can soften a short fall or give a jump extra reach. Heavy targets, firm footing, walls, and shields reduce its force, and it cannot fling an opponent from full stability without substantial investment and a favourable position.
 
@@ -20,7 +20,7 @@ Gust has little value against armoured or anchored opponents on open ground. Inc
 
 ## Continue Reading
 
-See also: [Magic](../../../Magic.md), [Windstep](Windstep.md), and [Flame Wall](../Fire/Flame-wall.md).
+See also: [Magic](../../../Magic.md), [Shove](Shove.md), [Windstep](Windstep.md), and [Flame Wall](../Fire/Flame-wall.md).
 
 ## Draft
 

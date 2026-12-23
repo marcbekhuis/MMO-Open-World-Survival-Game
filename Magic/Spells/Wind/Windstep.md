@@ -4,7 +4,7 @@ Windstep gathers air beneath and behind the caster for one brief surge of moveme
 
 ## Gameplay Role
 
-Windstep is a quick, one-handed spell under the [casting rules](../../../Magic.md#casting). The caster may walk while gathering, and plain damage does not break it.
+Windstep is a quick spell under the [casting rules](../../../Magic.md#casting). The caster may walk while gathering, and plain damage does not break it.
 
 The caster chooses a direction and is carried a short distance along it, preserving momentum while gaining enough lift to cross a gap, evade a heavy attack, reach low cover, or change elevation on broken ground. Windstep cannot pass through solid obstacles, cancel a long fall by itself, or be chained faster than the mana and the gather time allow. An opponent can anticipate its destination from the caster's movement and the visible pull of dust and air.
 

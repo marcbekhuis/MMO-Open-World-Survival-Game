@@ -1,6 +1,6 @@
 # Weapons
 
-A weapon is chosen for what it does to the body holding it as much as for what it does to the body in front of it. A dagger can be stopped at any moment and hurts little; a great war hammer cannot be stopped at all. The forms below are the whole armoury of the world, some twenty-five shapes that every people makes in its own fashion, and their weights feed directly into the way each one swings, lands, and tires its owner under [Melee Combat](../Melee-combat.md#weight-in-motion) and [Ranged Combat](../Ranged-combat.md).
+A weapon is chosen for what it does to the body holding it as much as for what it does to the body in front of it. A dagger can be stopped at any moment and hurts little; a great war hammer cannot be stopped at all. The forms below are the whole armoury of the world, close to thirty shapes that every people makes in its own fashion, and their weights feed directly into the way each one swings, lands, and tires its owner under [Melee Combat](../Melee-combat.md#weight-in-motion) and [Ranged Combat](../Ranged-combat.md).
 
 ## One Form, Many Makers
 
@@ -33,10 +33,51 @@ Four more are made without metal.
 |---|---|---|---|---|
 | **Club** | 1,2 | A billet | Pack (1) | One; anybody's first weapon |
 | **Stone maul** | 5 | A billet, 2 stones, and cord | Sling | Two; asks for no training, only for shoulders |
-| **Staff** | 1,5 | A shaft; heartwood for a caster's | Sling | Two; parries well, bruises, leaves a caster's hands free to work |
+| **Staff** | 1,5 | A shaft | Sling | Two; parries well, bruises, and a caster [works every spell through it](../Magic.md#casting) as with empty hands. The staves made for magic have [a section of their own](#casting-staves) |
 | **Stone spear** | 2 | A billet, a pebble, and cord | Sling | One or two; the point chips and has to be knapped again |
 
 The **militia spear** that a newcomer is issued weighs 2 kilograms, has a head of soft old iron, and is worth nothing to anyone.
+
+## Casting Staves
+
+A plain staff lets a caster work with something in their hands. A casting staff also helps. There are three forms, each built for one purpose and each recognisable from across a field, so an opponent who knows staves knows what kind of mage they are facing.
+
+| Staff | Weight | Made from | Carried | Gift | Price |
+|---|---|---|---|---|---|
+| **Slender staff** | 1 | Half a shaft's wood, drawn long and thin | Sling | Mana gathers into a spell faster | It rings: the sound of gathering carries half as far again |
+| **Crowned staff** | Bronze 2,85, iron 3,15, steel 3, adamant 3,38 | A shaft and 2 bars of metal | Sling | Spells arrive with more force | It is top-heavy: slow to bring round for a parry, and tiring to carry and swing |
+| **Deep staff** | 2,5 | 4 billets, glued and bound along the grain | Sling | Spells cost less mana | It is slow to wake: mana gathers a tenth slower |
+
+The slender and the deep staff are the carpenter's work and take their rank from the wood. The crowned staff carries a heavy ring or claw of metal at its head, forged by a smith, and takes its rank from the metal like any other weapon. In the two upper ranks [mana crystals](Raw-materials.md#crystals-and-gems) are set into the head, which is work for a master of either trade.
+
+| Rank | Slender and deep | Crowned | Gift | Spell Power it asks for |
+|---|---|---|---|---|
+| **First** | Softwood | Bronze | 5 percent | None |
+| **Second** | Hardwood | Iron | 10 percent | 10 |
+| **Third** | Hardwood set with 3 crystals | Steel set with 3 crystals | 20 percent | 25 |
+| **Fourth** | [Heartwood](Raw-materials.md#kinds-of-wood) set with 5 crystals | Adamant set with 5 crystals | 30 percent | 40 |
+
+The gift works for every spell cast through the staff, minor ones included, and only while it is held. A crowned staff adds its share to whatever force the spell has, be it a blast against a wall or a mending, but it is not Spell Power, so it never helps its owner meet what a spell asks for. A deep staff lowers the whole cost of a spell, and with it the half that has to be in the pool before the caster can begin. In a [joined spell](../Magic.md#joining-hands) only the shaper's staff counts.
+
+### Ascending a Staff
+
+A casting staff of the third or fourth rank can be raised once more, by a single [flawless gemstone](Raw-materials.md#crystals-and-gems) set at its heart. It is done at the enchanting table, it cannot be undone, and no staff ever takes a second stone. The stone brings a gift of its own, always 10 percent, whatever the form of the staff around it.
+
+| Stone | Gift |
+|---|---|
+| **Topaz** | Mana gathers into a spell faster |
+| **Ruby** | Spells arrive with more force |
+| **Sapphire** | Spells cost less mana |
+
+A mage with such a stone in hand has a choice to live with. Set into a staff that already has the same gift, it deepens it: a ruby in a crowned staff of the fourth rank brings its force to 40 percent. Set into any other, it gives a second gift beside the first, so a slender staff with a sapphire gathers fast and spends less. The staff keeps the price of its form and takes on no other. An ascended staff shows what it is, because the stone lends its colour to the light of the crystals around it, yellow, red, or blue, and an opponent who sees it knows both of its gifts.
+
+The stone belongs to the staff from that day on. It is repaired with it, stolen with it, and gone when the staff wears out for good.
+
+### Enchanting a Staff
+
+A casting staff takes an [enchantment](../Crafting.md#magic-items-and-enchanting) like any other item. Ascending does not use up the place for one. The Flow of an [Ancient Deer](../Creatures/Ancient-deer.md)'s antler saves a tenth of the mana of every spell, and it does not add to what the staff saves by itself: of the antler on one side and the form and its stone on the other, only the greater saving counts. The antler therefore belongs on a slender or a crowned staff without a sapphire. The set crystals are a part of the staff and are not used up by casting. They hold a dim light of their own, no brighter than an ember, and creatures that feed on crystal can smell them.
+
+A crowned staff in adamant and heartwood in the hands of a master are among the most expensive things a character can carry into the open world, and like everything else they lie beside the body of whoever dies with them.
 
 ## Bows and Crossbows
 
