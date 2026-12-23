@@ -36,7 +36,7 @@ This cycle lets the creature change the biome without permanently stripping it. 
 
 ## Drops
 
-Dead spiders leave chitin plates that work as light armour stock and, from the adults, pale reagents prized in alchemy. A cleared nest yields egg clusters, which alchemists buy for their potent, unstable contents.
+Dead spiders leave chitin plates that work as light armour stock and, from the adults, pale reagents prized in alchemy. A cleared nest yields egg clusters, which alchemists buy for their potent, unstable contents, and the web sheets and spinning glands from which [silk](../Items/Worked-materials.md#leather-and-cloth) is made.
 
 ## Voice and Sound
 
@@ -50,7 +50,7 @@ Silence tells the swamp's story from outside. A marsh emptied of frogs, insects 
 
 Trappers report that an entire stretch of swamp has gone silent. Their bait remains untouched, no birds call from the reeds, and the last supply boat returned with pale hatchlings clinging beneath its hull. At the nearest cave, the ground appears white until the mass turns toward the players at once. They can descend to destroy the egg chambers before the colony spills out, or retreat and face the swarm when it reaches the raised settlements downstream.
 
-See also: [Creatures index](../Creatures.md), the [Swamp](../Biomes/Swamp.md) where its colonies grow, and [Survival](../Survival.md) for the expedition pressure of fighting deep in the wetlands.
+See also: [Creatures index](../Creatures.md), the [Swamp](../Biomes/Swamp.md) where its colonies grow, [Survival](../Survival.md) for the expedition pressure of fighting deep in the wetlands, and [Creature Parts](../Items/Creature-parts.md) for chitin, reagents, and eggs.
 
 ## Concept Drawing
 

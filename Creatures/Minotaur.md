@@ -32,7 +32,7 @@ The tell for the charge is audible as well as visible: the scrape and thud of a 
 
 Hunters in a forest settlement find their marked trail trees split open and their snares crushed flat, all leading toward a ruin that was supposed to be empty. Beneath it, a dungeon floor has opened into a root-filled maze, and a Minotaur has claimed both sides of the threshold as one territory. Players can hunt it in the trees, descend after it into the dungeon, or use the passage between the two spaces to turn its charge against itself.
 
-See also: [Creatures index](../Creatures.md), the [Forest](../Biomes/Forest.md) and [Deep Caverns](../Biomes/Deep-caverns.md) it stalks, [Dungeons](../Structures/Dungeons.md) that can hold it, and [Crafting](../Crafting.md) for the heavy materials its body provides.
+See also: [Creatures index](../Creatures.md), the [Forest](../Biomes/Forest.md) and [Deep Caverns](../Biomes/Deep-caverns.md) it stalks, [Dungeons](../Structures/Dungeons.md) that can hold it, [Crafting](../Crafting.md) for the heavy materials its body provides, and [Creature Parts](../Items/Creature-parts.md) for its horns and hide.
 
 ## Concept Drawing
 

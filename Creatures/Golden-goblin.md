@@ -38,7 +38,7 @@ The goblins' body sounds are the jingle of their own treasure. Every one is hung
 
 A mining camp at the edge of the mountains has been losing its dead. Bodies laid out in the cold store for burial are gone by morning, leaving only small bare footprints in the dust and smears of glittering paint on the door frame, and the miners are certain a rival crew is robbing them. The truth lies at the bottom of the newest shaft, where the camp's foreman broke into a natural cavern chasing a rich seam, saw what lived beyond it, and said nothing so the digging would continue. A player who finds the breach has to decide whether to seal it and close the seam with it, descend and break the colony to reach the hoard below, or leave the dead where the goblins can take them and let the mine keep working.
 
-See also: [Creatures index](../Creatures.md), the [Deep Caverns](../Biomes/Deep-caverns.md) it lives in, the [Mountain Range](../Biomes/Mountain-range.md) whose mines it infests, the [Red Goblin](Red-goblin.md) war-hosts it trails, and [Death and Loss](../Death-and-loss.md).
+See also: [Creatures index](../Creatures.md), the [Deep Caverns](../Biomes/Deep-caverns.md) it lives in, the [Mountain Range](../Biomes/Mountain-range.md) whose mines it infests, the [Red Goblin](Red-goblin.md) war-hosts it trails, [Death and Loss](../Death-and-loss.md), and [Valuables and Documents](../Items/Valuables-and-documents.md#treasure) for what its hoards hold.
 
 ## Concept Drawing
 

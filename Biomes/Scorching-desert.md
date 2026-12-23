@@ -10,7 +10,7 @@ The desert sounds like emptiness, and the emptiness has a texture. By day the be
 
 ## Resources
 
-What the desert offers is scarce and therefore valuable. The armour plates, grinding plates, and dense matter of a slain sandworm are rare materials prized for high-tier and heat-resistant gear, sun-hardy desert flora supports specialist alchemy, and the wind that erases landmarks also strips sand from buried ruins and exposes mineral veins that lie hidden elsewhere. Water itself is the most precious resource of all, so that control of a spring or an oasis is worth more here than a vein of ore would be in gentler country.
+What the desert offers is scarce and therefore valuable. The armour plates, grinding plates, and dense matter of a slain sandworm are rare materials prized for high-tier and heat-resistant gear, sun-hardy desert flora, above all the bloom that opens after rain, supports specialist alchemy, and the wind that erases landmarks also strips sand from buried ruins and exposes mineral veins that lie hidden elsewhere. Water itself is the most precious resource of all, so that control of a spring or an oasis is worth more here than a vein of ore would be in gentler country.
 
 ## Creatures
 
@@ -26,7 +26,7 @@ Permanent settlement inside the deep desert is rare to the point of legend; the 
 
 ## Continue Reading
 
-Continue with the [Sandworm](../Creatures/Sandworm.md) that rules the dunes, the bordering [Mesa](Mesa.md), and [Survival](../Survival.md) for the heat and thirst the biome turns against a traveller.
+Continue with the [Sandworm](../Creatures/Sandworm.md) that rules the dunes, the bordering [Mesa](Mesa.md), [Survival](../Survival.md) for the heat and thirst the biome turns against a traveller, and [Raw Materials](../Items/Raw-materials.md) for sand, salt, and the desert bloom.
 
 ## Draft
 

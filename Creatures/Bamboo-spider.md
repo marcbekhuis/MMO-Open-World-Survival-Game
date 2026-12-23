@@ -22,7 +22,7 @@ Its camouflage is good enough that even experienced adventurers struggle to pick
 
 Once it is seen, the spider gives up the ambush and withdraws deeper into the grove unless prey is already within reach of a leg. A player who stands and fights attacks the joints of the long legs, which are the softest and most exposed part of the animal and can be severed to bring its body lower, and puts ranged weapons into the body high above. Fire works well on dry bamboo and forces the spider to move, but it burns the grove's resources and the player's own cover along with it.
 
-A dead Bamboo Spider yields its venom glands for alchemy and poisons, light and unusually strong leg segments that make good bows and spear shafts for the [Crafting](../Crafting.md) trades, and coils of tendril fibre. It hunts alone, which separates it cleanly from the [Swamp Spider](Swamp-spider.md): the swamp's spiders are a swarm that overwhelms by numbers, while the Bamboo Spider is a single ambusher that wins or loses in one moment of inattention.
+A dead Bamboo Spider yields its venom glands for alchemy and poisons, light and unusually strong leg segments that make good bows and spear shafts for the [Crafting](../Crafting.md) trades, and coils of tendril fibre, from which the strongest rope and bowstring are made. It hunts alone, which separates it cleanly from the [Swamp Spider](Swamp-spider.md): the swamp's spiders are a swarm that overwhelms by numbers, while the Bamboo Spider is a single ambusher that wins or loses in one moment of inattention.
 
 ## Voice and Sound
 
@@ -36,7 +36,7 @@ What matters most is the silence. A grove full of insects, frogs and birds keeps
 
 A bamboo-cutter's camp keeps losing workers to the deep groves, always the ones who went in alone and always without a sound. The survivors have started tying strips of red cloth to stalks that do not sway with their neighbours, and the trail of markers leads to bundles of wrapped bodies hung above head height, though the camp's overseer still sends crews in for the straight, heavy culms that only the oldest groves grow. A player who follows the markers finds the spider's hunting ground mapped more carefully than anything the overseer has ever written down. The players can burn the grove to force the spider out at the cost of the camp's livelihood, go in after it with long blades and bows, or cut the camp off from the deep stalks and let the overseer answer for the lives already spent.
 
-See also: [Creatures index](../Creatures.md) and the [Bamboo Jungle](../Biomes/Bamboo-jungle.md) it hunts.
+See also: [Creatures index](../Creatures.md), the [Bamboo Jungle](../Biomes/Bamboo-jungle.md) it hunts, and [Creature Parts](../Items/Creature-parts.md) for its venom, legs, and tendrils.
 
 ## Concept Drawing
 

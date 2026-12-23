@@ -10,7 +10,7 @@ The tundra is the quietest biome, and its silence is a sound in its own right. S
 
 ## Resources
 
-The cold breeds its own wealth. Thick-furred game yields pelts and hides suited to cold-weather gear, hardy herbs push up at the margins of the snow, and clean ice has its own uses, but the prize is the mana-charged body of the Ancient Deer, whose cracked antlers and shimmering coat feed the enchanting and crafting trades. Because the signature creature is so hard to take, tundra materials trade at a premium that rewards the hunters willing to brave both the cold and the herd's storms.
+The cold breeds its own wealth. Thick-furred game yields pelts and hides suited to cold-weather gear, hardy herbs that brew into a warming tea push up at the margins of the snow, and clean ice keeps food fresh in chests and wagons far to the south, but the prize is the mana-charged body of the Ancient Deer, whose cracked antlers and shimmering coat feed the enchanting and crafting trades. Because the signature creature is so hard to take, tundra materials trade at a premium that rewards the hunters willing to brave both the cold and the herd's storms.
 
 ## Creatures
 
@@ -26,7 +26,7 @@ The tundra supports little permanent settlement. What endures is small, hardy, a
 
 ## Continue Reading
 
-Continue with the [Ancient Deer](../Creatures/Ancient-deer.md) that haunts the snow, the temperate [Forest](Forest.md) that borders the cold, and [Survival](../Survival.md) for the exposure the tundra turns against a traveller.
+Continue with the [Ancient Deer](../Creatures/Ancient-deer.md) that haunts the snow, the temperate [Forest](Forest.md) that borders the cold, [Survival](../Survival.md) for the exposure the tundra turns against a traveller, and [Raw Materials](../Items/Raw-materials.md) for its herbs, pelts, and ice.
 
 ## Draft
 

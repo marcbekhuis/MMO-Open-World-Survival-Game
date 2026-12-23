@@ -30,7 +30,7 @@ Body sounds tell the roles apart in the dark. A Tinkerer clatters at every step,
 
 A forest outpost wakes to find its storehouse open, its tools gone, and a line of deliberately obvious tracks leading into the trees. The trail is bait, laid by a goblin band that wants the strongest defenders drawn away while the rest of the tribe circles back for the animals and food. A player who reads the raid as a theft rather than a battle can turn the trap around, recover the goods, and decide whether the tribe is desperate enough to bargain with or dangerous enough to break.
 
-See also: [Creatures index](../Creatures.md), the [Forest](../Biomes/Forest.md) whose edges they raid, the [Red Goblin](Red-goblin.md) that presses them into service, the [Golden Goblin](Golden-goblin.md) of the deep caverns, [Raids](../Raids.md), and [Reputation System](../Reputation-system.md).
+See also: [Creatures index](../Creatures.md), the [Forest](../Biomes/Forest.md) whose edges they raid, the [Red Goblin](Red-goblin.md) that presses them into service, the [Golden Goblin](Golden-goblin.md) of the deep caverns, [Raids](../Raids.md), [Reputation System](../Reputation-system.md), and [Creature Parts](../Items/Creature-parts.md) for what its kind leaves.
 
 ## Concept Drawing
 

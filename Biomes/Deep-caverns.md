@@ -14,7 +14,7 @@ Underground, sound is the sense that works at distances the light cannot. The be
 
 ## Resources
 
-The caverns are rich for those who can work them. Leyline crystal, the most valuable thing the deep holds, feeds enchantment and the mana work of [Magic](../Magic.md). Metal ores and gemstones lie closer to hand than anywhere on the surface, which is why mines are dug toward the deep and sometimes break into it. Cave fungus offers food, lamp oil and alchemical reagents for [Crafting](../Crafting.md), and the rivers carry pale, blind fish that are a staple for anyone camping underground. Beyond what grows and lies in the rock, the caverns hold what has been lost in them: the gear of the dead, and the hoards of the goblins who collect it.
+The caverns are rich for those who can work them. Leyline crystal, the most valuable thing the deep holds, is the heart of every enchantment made by [Crafting](../Crafting.md#magic-items-and-enchanting). Metal ores and gemstones lie closer to hand than anywhere on the surface, which is why mines are dug toward the deep and sometimes break into it, and at the very bottom lies adamant ore, the darkest and hardest of them, which is found nowhere else. Cave fungus offers food, lamp oil and alchemical reagents for [Crafting](../Crafting.md), and the rivers carry pale, blind fish that are a staple for anyone camping underground. Beyond what grows and lies in the rock, the caverns hold what has been lost in them: the gear of the dead, and the hoards of the goblins who collect it.
 
 ## Creatures
 
@@ -32,7 +32,7 @@ No one settles the caverns in the ordinary sense. The [Dwarven Settlements](../S
 
 ## Continue Reading
 
-Continue with the [Golden Goblin](../Creatures/Golden-goblin.md) colonies that hoard in its depths, the [Mountain Range](Mountain-range.md) above it, [Dwarven Settlements](../Structures/Dwarven-settlements.md) whose mines break into it, and [Dungeons](../Structures/Dungeons.md) for the other dark places a party descends into.
+Continue with the [Golden Goblin](../Creatures/Golden-goblin.md) colonies that hoard in its depths, the [Mountain Range](Mountain-range.md) above it, [Dwarven Settlements](../Structures/Dwarven-settlements.md) whose mines break into it, [Dungeons](../Structures/Dungeons.md) for the other dark places a party descends into, and [Raw Materials](../Items/Raw-materials.md) for its ores, crystals, and fungus.
 
 ## Draft
 

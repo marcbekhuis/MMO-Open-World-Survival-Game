@@ -24,7 +24,7 @@ Fire deserves its own warning. Bark burns, and flame drives a treant back furthe
 
 ## Habitat and Ecology
 
-Treants are found chiefly in the [Ancient Forest](../Biomes/Ancient-forest.md), the oldest and most magic-steeped of the woodlands. The trees there climb hundreds of metres, and the larger tiers use that scale to hide: a Guardian or an Elder stands still among lower trees and thick bushes, roots sunk and face closed, and reads as one more trunk in a forest made of them. Elven canopy settlements stand above the same ground, and a careful settlement and a grove can live side by side for centuries, but the treants answer to no people; they respond only to what happens to the wood. Treants yield heartwood, sap resin and bark plates, in proportions set by their tier.
+Treants are found chiefly in the [Ancient Forest](../Biomes/Ancient-forest.md), the oldest and most magic-steeped of the woodlands. The trees there climb hundreds of metres, and the larger tiers use that scale to hide: a Guardian or an Elder stands still among lower trees and thick bushes, roots sunk and face closed, and reads as one more trunk in a forest made of them. Elven canopy settlements stand above the same ground, and a careful settlement and a grove can live side by side for centuries, but the treants answer to no people; they respond only to what happens to the wood. Every tier yields sap resin, a Sapling with it only thin strips of bark, the larger tiers bark plates, and an Elder alone heartwood. Heartwood becomes staves, the finest bows, and enchanted hafts, resin becomes glue, varnish, and slow-burning torches, and bark plates make armour and shields that are slow to catch fire.
 
 ## Voice and Sound
 
@@ -38,7 +38,7 @@ Silence is the warning here, and so is its reverse. A forest that falls quiet of
 
 A timber crew has set up at the edge of a grove in the old forest, and the nearest settlement has begun to notice what follows them: timber that creaks without wind, branches closed across the path behind the crew's wagons, and a shape among the trunks that was not there the day before. The crew's leader has been paid for a full season of hardwood and does not mean to leave early. Treants judge what is done to the forest and not who does it, so the ladder of warnings climbs for anyone who keeps felling, and the settlement's elders know that the cost falls on whoever is standing nearest when it reaches the top. The players can stop the felling before the Saplings come down out of the branches, walk the crew out through the closing paths before the Guardians arrive, or leave the crew to its choice and warn the settlement to keep clear.
 
-See also: [Creatures index](../Creatures.md), the [Ancient Forest](../Biomes/Ancient-forest.md), and the three tiers: [Treant Sapling](Treant-sapling.md), [Treant Guardian](Treant-guardian.md) and [Treant Elder](Treant-elder.md).
+See also: [Creatures index](../Creatures.md), the [Ancient Forest](../Biomes/Ancient-forest.md), the three tiers, [Treant Sapling](Treant-sapling.md), [Treant Guardian](Treant-guardian.md), and [Treant Elder](Treant-elder.md), and [Creature Parts](../Items/Creature-parts.md) for heartwood, resin, and bark.
 
 ## Concept Drawing
 

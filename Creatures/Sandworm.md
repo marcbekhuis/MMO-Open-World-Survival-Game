@@ -30,7 +30,7 @@ The sound that matters most is the silence inside the rumble. When the worm pass
 
 A prospector's outpost on the desert margin posts a standing bounty, not for a worm's death but for the cargo of a caravan it took, swallowed whole with a season's water and trade goods aboard. The survivors tell of a caravan that marched in step across open dune on the trader's orders, against the advice of the outpost's own guides, and the bounty is the trader's way of recovering the loss without admitting it. The goods are still inside the worm, and the only way to reach them is to learn its hunting circuit, bait it onto open sand and hurt it until it breaches. The players can take the contract and fight, sell what they learn of the circuit to the outpost and keep clear of the sand, or warn the next caravans to cross only on the bare rock and leave the cargo where it lies.
 
-See also: [Creatures index](../Creatures.md) and the [Scorching Desert](../Biomes/Scorching-desert.md) it rules.
+See also: [Creatures index](../Creatures.md), the [Scorching Desert](../Biomes/Scorching-desert.md) it rules, and [Creature Parts](../Items/Creature-parts.md) for its plates and core.
 
 ## Concept Drawing
 

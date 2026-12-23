@@ -30,7 +30,7 @@ The Coast supports three recurring kinds of settlement, each shaped by what the 
 
 ## Continue Reading
 
-Continue with the open water past the last reef in [Deep Ocean](Deep-ocean.md), the [Mermaid](../Creatures/Mermaid.md) that haunts the wreck fields, the [Birds](../Creatures/Birds.md) that read the shore, the [Titan Turtle](../Creatures/Titan-turtle.md) that sometimes wades in, [Travel and Mounts](../Travel-and-mounts.md) for the ships that leave it, and [Weather, Time, and Seasons](../Weather-time-and-seasons.md) for the fog and storms that shape it.
+Continue with the open water past the last reef in [Deep Ocean](Deep-ocean.md), the [Mermaid](../Creatures/Mermaid.md) that haunts the wreck fields, the [Birds](../Creatures/Birds.md) that read the shore, the [Titan Turtle](../Creatures/Titan-turtle.md) that sometimes wades in, [Travel and Mounts](../Travel-and-mounts.md) for the ships that leave it, and [Weather, Time, Seasons](../Weather-time-and-seasons.md) for the fog and storms that shape it, and [Raw Materials](../Items/Raw-materials.md) for salt, sand, and pearls.
 
 ## Draft
 

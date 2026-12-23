@@ -26,7 +26,7 @@ The mesa is settled by those with nowhere gentler to go: outcasts, prospectors, 
 
 ## Continue Reading
 
-Continue with the [Royal Dragon](../Creatures/Royal-dragon.md) that nests in its cliffs, the [Red Goblin](../Creatures/Red-goblin.md) war-camps in its canyons, the bordering [Scorching Desert](Scorching-desert.md), and the [Building System](../Building-system.md) for the defensible settlements the rock invites.
+Continue with the [Royal Dragon](../Creatures/Royal-dragon.md) that nests in its cliffs, the [Red Goblin](../Creatures/Red-goblin.md) war-camps in its canyons, the bordering [Scorching Desert](Scorching-desert.md), the [Building System](../Building-system.md) for the defensible settlements the rock invites, and [Raw Materials](../Items/Raw-materials.md) for its ores and clays.
 
 ## Draft
 

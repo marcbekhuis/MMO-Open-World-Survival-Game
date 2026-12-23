@@ -26,7 +26,7 @@ At the jungle's heart stands a major overgrown temple or stepped ruin, a structu
 
 ## Continue Reading
 
-Continue with the [Birds](../Creatures/Birds.md) that show danger from afar, the [Four-Armed Monkey](../Creatures/Four-armed-monkey.md) that warns when it is close, the [Paralyzing Dragon](../Creatures/paralyzing-dragon.md) that stalks its undergrowth, the [Pixie](../Creatures/Pixie.md) swarms of its canopy, the neighbouring [Bamboo Jungle](Bamboo-jungle.md), and the [Dungeons](../Structures/Dungeons.md) its great ruin conceals.
+Continue with the [Birds](../Creatures/Birds.md) that show danger from afar, the [Four-Armed Monkey](../Creatures/Four-armed-monkey.md) that warns when it is close, the [Paralyzing Dragon](../Creatures/paralyzing-dragon.md) that stalks its undergrowth, the [Pixie](../Creatures/Pixie.md) swarms of its canopy, the neighbouring [Bamboo Jungle](Bamboo-jungle.md), the [Dungeons](../Structures/Dungeons.md) its great ruin conceals, and [Raw Materials](../Items/Raw-materials.md) for hardwood, herbs, and pigments.
 
 ## Draft
 

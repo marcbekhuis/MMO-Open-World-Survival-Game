@@ -36,7 +36,7 @@ Creatures that shoot or throw obey the same physics. A [Skeleton Archer](Creatur
 
 ## Continue Reading
 
-Continue with [Melee Combat](Melee-combat.md) for the impact rules every projectile lands by, [Actions](Actions.md) for drawing and loosing, [Magic](Magic.md#casting) for spells aimed and cast the same way, and [Gathering](Gathering.md) for the hunting that bows are first made for.
+Continue with [Weapons](Items/Weapons.md#bows-and-crossbows) for every bow, bolt, and arrow, [Melee Combat](Melee-combat.md) for the impact rules every projectile lands by, [Actions](Actions.md) for drawing and loosing, [Magic](Magic.md#casting) for spells aimed and cast the same way, and [Gathering](Gathering.md) for the hunting that bows are first made for.
 
 ## Draft
 

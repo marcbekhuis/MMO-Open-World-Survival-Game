@@ -24,11 +24,11 @@ A dungeon does not tolerate those who linger at its doors. Its mana stirs the cr
 
 ## Progression
 
-The deeper players venture into a dungeon, the more valuable the rewards become. Early rooms suit solo scouting, lore discovery, and light combat. Lower levels demand preparation, party roles, keys, environmental tools, or knowledge earned elsewhere in the world.
+The deeper players venture into a dungeon, the more valuable the rewards become. Early rooms suit solo scouting, lore discovery, and light combat. Lower levels demand preparation, party roles, keys, environmental tools, or knowledge earned elsewhere in the world. A key opens one door in the dungeon it was found in and crumbles when it is carried out, as [Valuables and Documents](../Items/Valuables-and-documents.md#dungeon-keys) sets out.
 
 ## Rewards
 
-Dungeons reward players with rare materials, spell clues, faction relics, crafting patterns, lore, and high-value treasure. The best rewards pull players back into the wider world: a dungeon map points to a mountain shrine, a relic changes standing with an NPC faction (see the [Reputation System](../Reputation-system.md)), or a crafting recipe requires materials from multiple biomes.
+Dungeons reward players with rare materials, finely made gear, faction relics, lore, and high-value [treasure](../Items/Valuables-and-documents.md#treasure). The best rewards pull players back into the wider world: an inscription points to a mountain shrine, a relic changes standing with an NPC faction (see the [Reputation System](../Reputation-system.md)), or a fragment of the dungeon's own magic waits for an enchanter with a leyline crystal from the deep. Neither spells nor recipes are ever among the finds.
 
 ## Continue Reading
 

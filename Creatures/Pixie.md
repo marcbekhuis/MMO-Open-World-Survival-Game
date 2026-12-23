@@ -57,7 +57,7 @@ A feeding pixie makes no sound at all, which is why its landing goes unnoticed. 
 
 A farming hamlet at the edge of the woods has always left bowls of milk on the sills for the little lights in the hayfield, and the little lights have always left the hamlet alone. This summer the hay-cutters who sleep out in the field wake grey and shaking, two of them did not wake at all, and the chiming at night has gone shrill and never stops. In a locked shed behind the house of a travelling lantern-seller who boards in the hamlet sit a dozen sealed jars, each with a pixie inside it, glowing faintly against the glass, bound for the city markets. The colony knows where its missing are, and the players must choose whether to free the jars and face the seller, hand the seller over to the colony at the field's edge, or burn out the nursery roost and end the matter the hamlet's way.
 
-See also: [Creatures index](../Creatures.md), and the [Forest](../Biomes/Forest.md), [Ancient Forest](../Biomes/Ancient-forest.md), and [Jungle](../Biomes/Jungle.md) where its colonies range.
+See also: [Creatures index](../Creatures.md), the [Forest](../Biomes/Forest.md), [Ancient Forest](../Biomes/Ancient-forest.md), and [Jungle](../Biomes/Jungle.md) where its colonies range, and [Creature Parts](../Items/Creature-parts.md) for its wings and glow gland.
 
 ## Concept Drawing
 

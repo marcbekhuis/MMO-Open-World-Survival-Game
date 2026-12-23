@@ -25,7 +25,7 @@ Each material meets cut, pierce, and crush in its own way, and each has a limit 
 - **Mail** stops cuts almost entirely, and is the reason a sword is not enough against a well-armed soldier. A hard thrust or a heavy arrow can split its rings, and a crushing blow passes through it into the body as bruising and broken bone. Of every blow that mail stops, four tenths still arrive as bruising, so a hauberk blunts a wolf's lunge without sparing the arm beneath it the ache.
 - **Plate** stops cuts, turns most thrusts and arrows, and spreads a crushing blow over a wide area. It does not make its wearer immune to a war hammer: the hammer dents the plate, and the force that passes through is still enough to bruise, break, and, on a helmet, concuss.
 
-A blow weaker than what a layer can stop glances or is stopped there, and only its blunt force reaches the body. A blow stronger than that drives through with whatever energy it has left. Better materials raise the limit, from boiled leather and iron mail to steel plate and the rare metals of the deep places, and the best armour of the late game stops blows that would go through anything a new character can make. Armour carries no stat or skill requirements. Its weight is its limit: a character who wants to wear plate needs the Carry Weight and Stamina to bear it, and a character who cannot bear it simply cannot move well in it.
+A blow weaker than what a layer can stop glances or is stopped there, and only its blunt force reaches the body. A blow stronger than that drives through with whatever energy it has left. Better materials raise the limit, from boiled leather and iron mail to steel plate and the adamant of the deep places, and the best armour of the late game stops blows that would go through anything a new character can make. Armour carries no stat or skill requirements. Its weight is its limit: a character who wants to wear plate needs the Carry Weight and Stamina to bear it, and a character who cannot bear it simply cannot move well in it.
 
 ## Weight, Breath, and Sound
 
@@ -53,7 +53,7 @@ Creatures wear their armour as part of their bodies, with the same coverage, mat
 
 ## Continue Reading
 
-Continue with [Health and Wounds](Health-and-wounds.md) for what happens once a blow gets through, [Melee Combat](Melee-combat.md) for the blows armour has to stop, [Crafting](Crafting.md) for the stations that make and mend it, and [Inventory](Inventory.md) for the weight it adds.
+Continue with [Armour and Clothing](Items/Armour-and-clothing.md) for every piece and its weight, [Health and Wounds](Health-and-wounds.md) for what happens once a blow gets through, [Melee Combat](Melee-combat.md) for the blows armour has to stop, [Crafting](Crafting.md) for the stations that make and mend it, and [Inventory](Inventory.md) for the weight it adds.
 
 ## Draft
 

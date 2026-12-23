@@ -26,7 +26,7 @@ Permanent settlement in the swamp is sparse and purpose-built, raised on stilts 
 
 ## Continue Reading
 
-Continue with [Survival](../Survival.md) for the illness the swamp breeds, [Crafting](../Crafting.md) for the reagents it offers, the [Swamp Spider](../Creatures/Swamp-spider.md) that erupts from its caves, and the [Titan Turtle](../Creatures/Titan-turtle.md) that wades its shallows.
+Continue with [Survival](../Survival.md) for the illness the swamp breeds, [Crafting](../Crafting.md) for the reagents it offers, the [Swamp Spider](../Creatures/Swamp-spider.md) that erupts from its caves, the [Titan Turtle](../Creatures/Titan-turtle.md) that wades its shallows, and [Raw Materials](../Items/Raw-materials.md) for its reeds, roots, and fungus.
 
 ## Draft
 

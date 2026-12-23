@@ -4,7 +4,7 @@ The world runs on a working economy from the very first hour, and players make i
 
 ## The NPC Economy
 
-Every settlement of any size has merchants who will buy from and sell to players and craftsmen who make goods of their own, from the tools a new character needs to the everyday gear of a working town. This baseline economy is real rather than a token gesture: a player can outfit themselves, sell what they recover, and stay supplied dealing with NPCs alone. Crucially, NPC prices are not fixed. They respond to supply and demand and to what players actually do, so a vendor flooded with iron pays less for the next bar, a town stripped of healing draughts charges more for what little remains, and a region's prices drift with its fortunes. The NPC economy is a living market in its own right, and it is the steady ground the player economy is built on.
+Every settlement of any size has merchants who will buy from and sell to players and craftsmen who make goods of their own, from the tools a new character needs to the everyday gear of a working town. This baseline economy is real rather than a token gesture: a player can outfit themselves, sell what they recover, and stay supplied dealing with NPCs alone. Crucially, NPC prices are not fixed. They respond to supply and demand and to what players actually do, so a vendor flooded with iron pays less for the next bar, a town stripped of healing draughts charges more for what little remains, and a region's prices drift with its fortunes. Prices are counted in copper, silver, and gold coins, a hundred of each to one of the next. The NPC economy is a living market in its own right, and it is the steady ground the player economy is built on.
 
 ### How NPC Prices Move
 
@@ -20,7 +20,7 @@ Each settlement's market is a ledger of its stock, its prices, and its recent tr
 
 ## The Player Layer
 
-On top of that ground, players reshape the economy without replacing it. The gatherers, crafters, and artisans of the [Skills](Skills.md) and [Crafting](Crafting.md) systems can produce goods in quantities and qualities NPCs do not, undercut a vendor's price, flood a market to drive a good down, or corner a scarce material to drive it up. Player shops and stalls raised through the [Building System](Building-system.md), the markets that gather around great cities and trade hubs, and deals struck directly on the road or in a guild hall all sit alongside the NPC vendors as places to trade, usually offering the keener price precisely because players compete for it. The result is that NPCs anchor the baseline while players set the value of almost everything at the margin: it is the player layer that decides what a thing is really worth.
+On top of that ground, players reshape the economy without replacing it. The gatherers, crafters, and artisans of the [Skills](Skills.md) and [Crafting](Crafting.md) systems can produce goods in quantities and qualities NPCs do not, undercut a vendor's price, flood a market to drive a good down, or corner a scarce material to drive it up. Player shops and stalls raised through the [Building System](Building-system.md), the markets that gather around great cities and trade hubs, and deals struck directly on the road or in a guild hall all sit alongside the NPC vendors as places to trade, usually offering the keener price precisely because players compete for it. A stall sells only while someone is behind it, its owner or a [hired shopkeeper](NPCs.md#hired-shopkeepers), so a merchant with one shop and time to spare can stand in it, and a merchant with three pays wages. The result is that NPCs anchor the baseline while players set the value of almost everything at the margin: it is the player layer that decides what a thing is really worth.
 
 ## Many Ways to Make a Living
 
@@ -30,7 +30,7 @@ A merchant who never leaves the city walls still profits from the road, because 
 
 ## Trade Routes and the Weight of Goods
 
-Because every item carries real weight under the rules in [Inventory](Inventory.md), moving goods is itself an act with cost and risk, and regions specialise: ore from the mountains, reagents from the swamps, and food from the plains each command different prices in different places, and the gap between them is a merchant's living. The bulk goods show it most plainly: a whole [log](Gathering.md#timber-stone-and-ore) or a great chunk of ore goes nowhere without an animal to haul it or hands to break it down. Carrying that value across open country makes traders and their caravans natural prey, which ties the economy directly to [Conflict and PvP](Conflict-and-pvp.md) and to the raiding of supply lines in [Raids and Conquest](Raids.md).
+Because every item carries real weight under the rules in [Inventory](Inventory.md), moving goods is itself an act with cost and risk, and regions specialise: ore from the mountains, reagents from the swamps, and food from the plains each command different prices in different places, and the gap between them is a merchant's living. The bulk goods show it most plainly: a whole [trunk](Gathering.md#timber-stone-and-ore) goes nowhere without an animal to haul it or hands to break it down, and a chunk of ore fills both arms of whoever carries it. Carrying that value across open country makes traders and their caravans natural prey, which ties the economy directly to [Conflict and PvP](Conflict-and-pvp.md) and to the raiding of supply lines in [Raids and Conquest](Raids.md).
 
 ## Currency and the Fight Against Inflation
 
@@ -42,7 +42,7 @@ None of this wealth is ever for sale from outside the game: in keeping with the 
 
 ## Continue Reading
 
-Continue with [Inventory](Inventory.md) for the weight and storage that shape trade, the [Building System](Building-system.md) for player shops and settlement taxes, and [Death and Loss](Death-and-loss.md) for how risk feeds the market.
+Continue with [Valuables and Documents](Items/Valuables-and-documents.md) for coin, treasure, and maps, [Inventory](Inventory.md) for the weight and storage that shape trade, the [Building System](Building-system.md) for player shops and settlement taxes, and [Death and Loss](Death-and-loss.md) for how risk feeds the market.
 
 ## Draft
 

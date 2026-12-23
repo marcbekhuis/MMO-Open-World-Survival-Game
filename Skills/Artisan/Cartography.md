@@ -12,7 +12,7 @@ The skill advances above all through discovery. A player earns experience each t
 
 ## Map Items and the Player Economy
 
-A crafted map item captures the detail of a specific area, its landmarks, dungeon entrances, and resource nodes, in a form that can be handed to another player. This makes maps a commodity, and a valuable one, especially to players who live or die by knowing where to find resources, where danger lies, and how to reach hidden places. Cartographers sell and trade their work into the markets of [Economy and Trade](../../Economy.md), and players who never invest a point in the skill themselves can still buy their way to good maps, which knits cartography into the wider web of cooperation and exchange between players.
+A crafted map item captures the detail of a specific area, its landmarks, dungeon entrances, and resource nodes, in a form that can be handed to another player. Reading it adds the section to the reader's own map and uses up the sheet, and what it shows is the ground as its maker knew it on the day, as [Valuables and Documents](../../Items/Valuables-and-documents.md#maps) sets out. This makes maps a commodity, and a valuable one, especially to players who live or die by knowing where to find resources, where danger lies, and how to reach hidden places. Cartographers sell and trade their work into the markets of [Economy and Trade](../../Economy.md), and players who never invest a point in the skill themselves can still buy their way to good maps, which knits cartography into the wider web of cooperation and exchange between players.
 
 ## The Cartographer's Role
 
@@ -20,7 +20,7 @@ Cartography offers a rare blend of utility and prestige. A skilled mapmaker is n
 
 ## Continue Reading
 
-See also: [Skills overview](../../Skills.md), [World Design](../../World.md), [Economy and Trade](../../Economy.md), and [Quests](../../Quests.md).
+See also: [Maps](../../Items/Valuables-and-documents.md#maps), [Skills overview](../../Skills.md), [World Design](../../World.md), [Economy and Trade](../../Economy.md), and [Quests](../../Quests.md).
 
 ## Draft
 

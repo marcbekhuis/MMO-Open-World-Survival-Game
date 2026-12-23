@@ -14,7 +14,7 @@ A skeleton knight fights as a disciplined melee bulwark, the anchor a dungeon's 
 
 Its attacks are sword combinations, a shield bash that staggers whoever it lands on, and a guard stance in which it plants the shield and blocks everything that comes from the front. It lowers the shield just before a swing, and that lowering is the tell: the moment to step aside or strike before the blade arrives. Blunt weapons crack bone and armour together, so hammers and maces do what edged weapons struggle to, and heavy blows break the guard. Flanking works because the knight turns slowly, and a player who circles behind the shield meets far less resistance than one who stands in front of it.
 
-It also has a weakness no other enemy shares: a knight forced across the dungeon's threshold collapses, which turns a doorway into a weapon ([Dungeons](../Structures/Dungeons.md) sets out the rule). A dead knight leaves rusted arms, armour scraps, bone and fragments of dungeon-magic.
+It also has a weakness no other enemy shares: a knight forced across the dungeon's threshold collapses, which turns a doorway into a weapon ([Dungeons](../Structures/Dungeons.md) sets out the rule). A dead knight leaves rusted arms, armour scraps, bone and fragments of dungeon-magic, which enchanters use to bind.
 
 ## Voice and Sound
 
@@ -26,7 +26,7 @@ The tell has a sound as well: just before a swing the shield rim scrapes down ag
 
 At the mouth of a cave dungeon, the old hands of a nearby settlement tell newcomers never to fight the knights in the gallery. The knights do not chase and do not stop. They advance one measured step at a time, shield forward, and push whoever stands in front of them back along the passage. Parties that try to hold the line in the gallery are ground down, since the wall never tires and never breaks formation. The ones that survive learn the trick instead: give ground all the way back to the cave mouth and let the edge of the dungeon finish the fight.
 
-See also: [Creatures index](../Creatures.md), the [Skeleton Archer](Skeleton-Archer.md) that fights beside it, and the [Dungeons](../Structures/Dungeons.md) that bind them.
+See also: [Creatures index](../Creatures.md), the [Skeleton Archer](Skeleton-Archer.md) that fights beside it, the [Dungeons](../Structures/Dungeons.md) that bind them, and [Creature Parts](../Items/Creature-parts.md) for the dungeon fragments it leaves.
 
 ## Concept Drawing
 

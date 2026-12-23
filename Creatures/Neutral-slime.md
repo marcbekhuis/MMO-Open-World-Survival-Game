@@ -22,7 +22,7 @@ The neutral slime is a heavier, lower sound. Its bubbling is slow and fat, each 
 
 Two hunters tracking a wounded deer into a forest hollow find the carcass already inside a neutral slime, half dissolved, with their own arrowhead drifting in the gel beside it. The hollow is the only way through to the herd they were following, and arrows are wasted on the thing. Somebody has to decide whether to lure the slime off the trail, burn it out, or leave it feeding and trust it to stay put.
 
-See also: [Creatures index](../Creatures.md), [Slime](Slime.md), [Passive Slime](Passive-slime.md), [Aggressive Slime](Aggressive-slime.md), and the [Forest](../Biomes/Forest.md) and [Deep Caverns](../Biomes/Deep-caverns.md) where it feeds.
+See also: [Creatures index](../Creatures.md), [Slime](Slime.md), [Passive Slime](Passive-slime.md), [Aggressive Slime](Aggressive-slime.md), the [Forest](../Biomes/Forest.md) and [Deep Caverns](../Biomes/Deep-caverns.md) where it feeds, and [Creature Parts](../Items/Creature-parts.md) for its gel and acid.
 
 ## Concept Drawing
 

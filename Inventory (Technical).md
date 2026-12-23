@@ -48,6 +48,8 @@ struct FItemStack
 };
 ```
 
+The row that `ItemDef` names holds what is the same for every item of the kind: its weight, its stack size, the containers it may sit in, the hands it takes, and whether it is a large item carried in the arms. The catalogue that begins at [Items](Items.md) is the source of those values. An arming sword in bronze and one in steel are two rows, each with its own weight and hardness, that at first share one mesh and differ in its surface.
+
 The number is what the rest of the system names. A client never asks to "use the third slot of the pouch"; it asks to use stack 4117. The slot is where the stack happens to be, and it may change between the moment a player presses a key and the moment the server reads the press.
 
 ## 2. Containers Belong to Items
@@ -186,7 +188,9 @@ Every number is an overridable default, in line with [Server Settings](Server-se
 | Setting | Default | Notes |
 |---|---|---|
 | Base carrying capacity | 40 kg | Before any Carry Weight; the starting outfit weighs 9,9 kg |
-| Belt pouch slots | 4 | Plain belt; better belts more |
+| Belt pouch slots | 4, 6, 8 | Plain, traveller's, and master's belt |
+| Pack slots | 10, 20, 30 | Small, travelling, and great pack |
+| Quiver | 20 arrows or bolts, or 4 javelins | One kind to a quiver |
 | Sling slots | 1 | Its own place, separate from the pack |
 | Hotbar slots | 8 | Fixed; gear never changes it |
 | Ready time, belt pouch | 0,4 s | Plus 0,15 s per kilogram |
@@ -198,6 +202,8 @@ Every number is an overridable default, in line with [Server Settings](Server-se
 | Share of a condition loss taken off the maximum | 0,1 | |
 | Spear wear | 0,02 condition per joule delivered | About 65 thrusts to break |
 | Pick up an item, put down a log | 0,3 s | Within 2 m, clear line from the eyes |
+| Loose trunk, log, or chunk | Gone 30 minutes after it was last touched | Never on a rack, in a stone pen, on a vehicle, or inside a kept base's ring |
+| Whetstone | Restores to 0,5 of the current maximum | Edged items only |
 | Search a bundle | 1,5 s | Within 2 m |
 | Search a chest | 2,0 s | Within 2 m |
 | Refusal line | 1,5 s | Shown above the hotbar |

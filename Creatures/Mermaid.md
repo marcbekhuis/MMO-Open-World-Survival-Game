@@ -39,7 +39,7 @@ The other voices are borrowed. A Mermaid that mimics a distress call or repeats 
 
 A line of coastal beacons remains lit, yet ships keep vanishing within sight of shore, and the harbour keeps its night passage open because the cargoes on it are too valuable to refuse. The only survivor from the latest wreck is found walking inland at dawn, soaked, smiling, and humming a melody he cannot stop repeating. The wreckage leads to a tide cave where the cargo lies arranged like offerings, and from the dark beyond it a voice calls the missing sailors by name. The players can stop their ears and go into the cave to end the singer, take the survivor back to a crew that will keep watch over him and then over the passage, or leave the cargo where it lies and press the harbour to close the water at night.
 
-See also: [Creatures index](../Creatures.md), the [Coast](../Biomes/Coast.md) it haunts, [Travel and Mounts](../Travel-and-mounts.md) for the sea routes it threatens, [Magic](../Magic.md) for charm counters, and [Content and Tone](../Content-and-tone.md) for the mature-content boundary around its darker lore.
+See also: [Creatures index](../Creatures.md), the [Coast](../Biomes/Coast.md) it haunts, [Travel and Mounts](../Travel-and-mounts.md) for the sea routes it threatens, [Magic](../Magic.md) for charm counters, [Content and Tone](../Content-and-tone.md) for the mature-content boundary around its darker lore, and [Creature Parts](../Items/Creature-parts.md) for the uses of its scales.
 
 ## Concept Drawing
 

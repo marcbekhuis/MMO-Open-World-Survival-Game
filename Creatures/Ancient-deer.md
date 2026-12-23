@@ -38,7 +38,7 @@ A herd that falls silent in a clear sky is not necessarily gone. A deer that has
 
 A renowned artificer puts out word that a commission, an heirloom weapon for a frontier lord, requires the mana-rich antler of an Ancient Deer, and the bounty is enough to fund a season's expedition into the deep tundra. The hunt that follows is the easy part to describe and the hard part to live: the herd cannot be approached without rousing its storms, and a player who tracks it long enough is forced to decide whether a living legend is worth killing for a price, or whether a shed antler, harder to come by but bloodless, is the prize they would rather carry home.
 
-See also: [Creatures index](../Creatures.md) and the [Tundra](../Biomes/Tundra.md) it haunts.
+See also: [Creatures index](../Creatures.md), the [Tundra](../Biomes/Tundra.md) it haunts, and [Creature Parts](../Items/Creature-parts.md) for what its antlers and fur become.
 
 ## Concept Drawing
 

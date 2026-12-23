@@ -26,7 +26,7 @@ Nothing is settled on the deep ocean in the ordinary sense, because nothing can 
 
 ## Continue Reading
 
-Continue with the shoreline that lies behind every voyage in [Coast](Coast.md), the [Kraken](../Creatures/Kraken.md) that rules the trenches, [Travel and Mounts](../Travel-and-mounts.md) for sailing and the ships themselves, [Weather, Time, and Seasons](../Weather-time-and-seasons.md) for the storms that define the ocean, and [Raids](../Raids.md) for the scale of a world-event hunt.
+Continue with the shoreline that lies behind every voyage in [Coast](Coast.md), the [Kraken](../Creatures/Kraken.md) that rules the trenches, [Travel and Mounts](../Travel-and-mounts.md) for sailing and the ships themselves, [Weather, Time, and Seasons](../Weather-time-and-seasons.md) for the storms that define the ocean, [Raids](../Raids.md) for the scale of a world-event hunt, and [Creature Parts](../Items/Creature-parts.md) for what the Kraken brings up from the trenches.
 
 ## Draft
 

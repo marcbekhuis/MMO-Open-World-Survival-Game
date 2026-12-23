@@ -22,7 +22,7 @@ The guardian is the family's voice at working weight: a deep, rolling creak of h
 
 A settlement wants a road cut through the edge of the Ancient Forest to reach a new timber stand, and sends the players to survey the route. The surveyors have already felled a line of trees to clear their sightlines, and saplings have trailed them for two days. Now a guardian stands across the line of survey stakes and will not be moved, and it has not touched the stakes themselves. Foresters who know the wood say it will let the survey pass if the road is moved, and that a second guardian will stand behind it if the crew fells another tree.
 
-See also: [Creatures index](../Creatures.md), the [Treant](Treant.md) hub, the [Treant Sapling](Treant-sapling.md), the [Treant Elder](Treant-elder.md), and the [Ancient Forest](../Biomes/Ancient-forest.md).
+See also: [Creatures index](../Creatures.md), the [Treant](Treant.md) hub, the [Treant Sapling](Treant-sapling.md), the [Treant Elder](Treant-elder.md), the [Ancient Forest](../Biomes/Ancient-forest.md), and [Creature Parts](../Items/Creature-parts.md) for its bark plates.
 
 ## Concept Drawing
 

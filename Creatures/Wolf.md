@@ -47,7 +47,7 @@ The silence is the warning. A pack that has been padding around a camp and then 
 
 On the edge of a northern encampment, an old hunter kept a carved wolf-bone talisman that the villagers believed kept the pack at bay. When he vanished, the talisman was found cracked beside a line of pawprints leading into the pines. The prints end at a den, where the pack's pups lie in the roots beside the hunter's pack and a few scraps of his gear. A player who follows the trail has to decide what to do with a litter the pack will soon come back to: clear the den before the adults return, carry the pups away to raise them, or leave quietly and let the village keep its legend.
 
-See also: [Creatures index](../Creatures.md) and the [Forest](../Biomes/Forest.md) it hunts in.
+See also: [Creatures index](../Creatures.md), the [Forest](../Biomes/Forest.md) it hunts in, and [Creature Parts](../Items/Creature-parts.md) for its fangs.
 
 ## Concept Drawing
 

@@ -62,7 +62,7 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Finish** — the surface of a placed piece, such as rough, smoothed, carved, tooled, or limewashed, changed in place without touching its strength. A finish never adds a part. See [Building system](Building-system.md#decoration-and-detail).
 
-**Pattern** — a saved group of placed pieces, such as a shuttered window or a half-timbered bay, placed again as one preview from crafted pieces and shared as a written plan. NPC building styles are libraries of patterns. See [Building system](Building-system.md#patterns).
+**Pattern** — a saved group of placed pieces, such as a shuttered window or a half-timbered bay, placed again as one preview from crafted pieces and shared within a guild. NPC building styles are libraries of patterns. See [Building system](Building-system.md#patterns).
 
 **Wall foundation** — a ground-supported foundation only as thick as a wall, placed along the edge of an ordinary foundation so the wall stands beside the floor rather than on it and the room keeps its full floor space. On open ground it carries fences and palisades. See [Building system](Building-system.md#placing-pieces).
 
@@ -138,7 +138,7 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Hand slots** — the two unrestricted slots in which a character can carry or manipulate items even without a proper container. See [Inventory](Inventory.md).
 
-**Pouch** — a small storage container for lightweight essentials such as food, coins, arrows, reagents, or tools, usually supplied by a belt, pants, bandolier, or similar gear. A pouch adds convenience rather than bulk capacity. See [Inventory](Inventory.md).
+**Pouch** — a small storage container for lightweight essentials such as food, coins, arrows, reagents, or tools, supplied by the belt. A pouch adds convenience rather than bulk capacity. See [Inventory](Inventory.md).
 
 **Action** — anything a character or creature does with its hands or attention: a strike, a guard, a spell, eating, or readying an item. A body performs one action at a time and can begin another only once the current one has completed or been cancelled. See [Actions](Actions.md).
 
@@ -155,6 +155,12 @@ This glossary defines the recurring archetype terms the design relies on, so the
 **Support class** — how a body's skeleton meets the ground: upright on two legs, a beam between shoulders and hips on four, a platform slung between six or eight, or a chain lying along the surface with none. The class decides what stays level on a slope and what follows it. See [Procedural animation](Procedural-animation.md#how-a-body-meets-a-slope).
 
 **Clinging / climbing creature** — the two ways a creature takes to a wall. A climbing creature needs holds and pays stamina for as long as it hangs, as a person does. A clinging creature, a spider or an insect, walks any surface rough enough for its claws at no extra cost, and falls when it is staggered, knocked down, or winded. See [Movement](Movement.md#climbing).
+
+**Trunk, log, billet** — the three sizes of timber: the whole felled stem, dragged by an animal; the 25-kilogram length carried in both arms; and the 2-kilogram piece that goes in a pack. See [Raw Materials](Items/Raw-materials.md#timber).
+
+**Chunk** — a 25-kilogram block of stone or ore as it breaks from the rock, carried in both arms or struck into twelve stones or lumps. See [Raw Materials](Items/Raw-materials.md#stone-and-earths).
+
+**Signature part** — a part that only one kind of creature yields, wanted for work nothing else does as well, and the ingredient that decides an enchantment. See [Creature Parts](Items/Creature-parts.md).
 
 **Bundle** — a single object on the ground that gathers small items of different kinds lying together, opened like a container. Stacks of the same item merge instead, and large items and items with their own condition always lie separately. See [Inventory](Inventory.md#items-in-the-world).
 
@@ -206,11 +212,11 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Mana** — the magical force that casters spend and that quickens the world's elder creatures. It wells from the living world itself rather than from the gods, and it is the resource that gates spellcasting and spells such as the Item Box. See [Setting and lore](Setting-and-lore.md) and [Magic](Magic.md).
 
-**Mana crystal** — a mineral that holds concentrated mana. The indestructible foundation crystals keep the floating islands aloft and cannot be mined, while smaller, less stable crystals can be harvested for enchanting and high-tier crafting. Stone Giants draw their lifeblood from crystals in the mountains. See [Floating islands](Biomes/Floating-islands.md) and [Stone Giant](Creatures/Stone-giant.md).
+**Mana crystal** — a mineral that holds concentrated mana. The indestructible foundation crystals keep the floating islands aloft and cannot be mined, while smaller, less stable crystals can be harvested, are used up by the great siege spells, and are laid into warded stone and enchanting tables. The rare large leyline crystal of the deep is a separate item, used only for enchanting. Stone Giants draw their lifeblood from crystals in the mountains. See [Floating islands](Biomes/Floating-islands.md) and [Stone Giant](Creatures/Stone-giant.md).
 
 **Leyline** — one of the currents of the world's own force from which magic wells. Magic runs strongest in leyline-rich places, which elves are drawn to and where much of the frontier's wealth lies. See [Setting and lore](Setting-and-lore.md) and [Elf](Races/Elf.md).
 
-**Foundation spell** — one of the common spells that trainers, field manuals, and early discoveries make broadly accessible, of which a new caster learns only a small selection. Foundation spells stay useful through upgrades that change delivery, area, reliability, or interaction with the world. See [Magic](Magic.md).
+**Foundation spell** — one of the common spells at the roots of the spell tree, of which a new caster learns only a small selection. Foundation spells stay useful through upgrades that change delivery, area, reliability, or interaction with the world. See [Magic](Magic.md).
 
 **Advanced spell** — a spell that unlocks when a player reaches thresholds in one or more prerequisite spells, within one element or across several, and that builds on the foundation vocabulary with greater power or a narrower purpose. See [Magic](Magic.md).
 

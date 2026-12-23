@@ -48,7 +48,7 @@ Its silence is deliberate. A judged character who stands still through the displ
 
 A mesa settlement survives by leaving tribute at the edge of a dragon's hunting ground, not because the dragon demands worship, but because generations of restraint have taught both sides where the boundary lies. When a young raiding guild steals from the offering cairn and wounds the dragon's mate during its escape, the whole region waits to see whether the players can return what was taken, punish the insult, or face the judgement of a creature that remembers exactly who crossed into its domain.
 
-See also: [Creatures index](../Creatures.md), the [Mesa](../Biomes/Mesa.md) where it nests, and [Flight](../Flight.md) for its place among flying mounts.
+See also: [Creatures index](../Creatures.md), the [Mesa](../Biomes/Mesa.md) where it nests, [Flight](../Flight.md) for its place among flying mounts, and [Creature Parts](../Items/Creature-parts.md) for its scales and crest ivory.
 
 ## Concept Drawing
 

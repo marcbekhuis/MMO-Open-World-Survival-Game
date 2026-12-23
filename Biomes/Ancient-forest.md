@@ -18,7 +18,7 @@ For those who tread carefully, the forest is rich with opportunity. Its sprawlin
 
 ## Continue Reading
 
-Continue with the [Treant](../Creatures/Treant.md) that guards the wood and its three tiers, the [Sapling](../Creatures/Treant-sapling.md), [Guardian](../Creatures/Treant-guardian.md) and [Elder](../Creatures/Treant-elder.md), the [Elves](../Races/Elf.md) who build in its canopy, the [Pixies](../Creatures/Pixie.md) of its glades, and [Magic](../Magic.md) for the forces that run close to the surface here.
+Continue with the [Treant](../Creatures/Treant.md) that guards the wood and its three tiers, the [Sapling](../Creatures/Treant-sapling.md), [Guardian](../Creatures/Treant-guardian.md) and [Elder](../Creatures/Treant-elder.md), the [Elves](../Races/Elf.md) who build in its canopy, the [Pixies](../Creatures/Pixie.md) of its glades, [Magic](../Magic.md) for the forces that run close to the surface here, and [Raw Materials](../Items/Raw-materials.md) for its hardwood and what else grows there.
 
 ## Draft
 

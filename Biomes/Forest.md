@@ -27,7 +27,7 @@ The forest supports a scattering of modest habitation: travelling merchant route
 
 ## Continue Reading
 
-Continue with the [Wolf](../Creatures/Wolf.md) that hunts it, the [Red Deer](../Creatures/Red-deer.md) it feeds on, the [Minotaur](../Creatures/Minotaur.md) that haunts its deepest ruins, the [Pixie](../Creatures/Pixie.md) colonies of its glades, [World Design](../World.md) for the wider world it opens onto, the [Ancient Forest](Ancient-forest.md) and [Tundra](Tundra.md) that lie beyond it, and the [Quest System](../Quests.md) for the work its settlements offer.
+Continue with the [Wolf](../Creatures/Wolf.md) that hunts it, the [Red Deer](../Creatures/Red-deer.md) it feeds on, the [Minotaur](../Creatures/Minotaur.md) that haunts its deepest ruins, the [Pixie](../Creatures/Pixie.md) colonies of its glades, [World Design](../World.md) for the wider world it opens onto, the [Ancient Forest](Ancient-forest.md) and [Tundra](Tundra.md) that lie beyond it, the [Quest System](../Quests.md) for the work its settlements offer, and [Raw Materials](../Items/Raw-materials.md) for timber, herbs, and hides.
 
 ## Draft
 

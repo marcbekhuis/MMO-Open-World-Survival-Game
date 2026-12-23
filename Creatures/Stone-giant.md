@@ -20,7 +20,7 @@ A giant that has been fed enough crystals is pacified for a while, and a pacifie
 
 ## Killing a Giant
 
-A stone giant cannot be fought like a living thing, and a sword accomplishes little against it. There are three ways to bring one down, and each leaves a different reward. The first is the miner's: climb the body, chip through the shell with a sturdy pickaxe to expose the crystalline heart, and strike it, which yields the heart core, the rarest piece of the giant. The second is starvation: mine out the crystal veins within the giant's range and leave it nothing to feed on, and it weakens and crumbles over time, leaving its crystals in the hands of whoever emptied the mountain. The third is siege: cannons and catapults can wear a giant down from a distance, but the reward is only ore rubble, since the giant falls apart without a clean kill of the heart. Climbing is hard because the giant does everything in its power to throw climbers off, crushing makeshift platforms and swatting away players on the body; how hard depends on the tier.
+A stone giant cannot be fought like a living thing, and a sword accomplishes little against it. There are three ways to bring one down, and each leaves a different reward. The first is the miner's: climb the body, chip through the shell with a sturdy pickaxe to expose the crystalline heart, and strike it, which yields the heart core, the rarest piece of the giant and the one enchanters pay for. The second is starvation: mine out the crystal veins within the giant's range and leave it nothing to feed on, and it weakens and crumbles over time, leaving its crystals in the hands of whoever emptied the mountain. The third is siege: ballistae, catapults, and trebuchets can wear a giant down from a distance, but the reward is only ore rubble, since the giant falls apart without a clean kill of the heart. Climbing is hard because the giant does everything in its power to throw climbers off, crushing makeshift platforms and swatting away players on the body; how hard depends on the tier.
 
 ## Voice and Sound
 
@@ -34,7 +34,7 @@ Mountains carry all of it. The grinding of a walking giant travels through the r
 
 A mining settlement in the high passes has prospered for years by quietly feeding crystals to an old stone giant that wanders nearby, keeping it docile and far from their tunnels. Now a larger giant has entered the region, the two have begun to fight over the crystal seams the settlement depends on, and the miners face a choice: pick a side in a war between mountains, find a way to drive both giants off, or abandon a hold that may not survive the next clash.
 
-See also: [Creatures index](../Creatures.md), the [Mountain Range](../Biomes/Mountain-range.md) it roams, the [Building System](../Building-system.md) for the platforms raised to scale it, and the three tiers: [Young Stone Giant](Young-stone-giant.md), [Adult Stone Giant](Adult-stone-giant.md) and [Elder Stone Giant](Elder-stone-giant.md).
+See also: [Creatures index](../Creatures.md), the [Mountain Range](../Biomes/Mountain-range.md) it roams, the [Building System](../Building-system.md) for the platforms raised to scale it, the three tiers: [Young Stone Giant](Young-stone-giant.md), [Adult Stone Giant](Adult-stone-giant.md) and [Elder Stone Giant](Elder-stone-giant.md), and [Creature Parts](../Items/Creature-parts.md) for the heart core.
 
 ## Concept Drawing
 

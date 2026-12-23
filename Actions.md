@@ -48,7 +48,7 @@ An interaction needs both reach and sight. The target must lie within 2 metres, 
 
 Searching is how a container is opened. A short held search crouches the character over a corpse or kneels them at a chest or a bundle on the ground, and once it completes the contents open in a window and move as freely as anything in the character's own inventory. The search is the exposed moment; while the window stays open the hands are busy and nothing else can begin, and stepping out of reach or closing it ends the action. A bundle that has been emptied disappears, which ends the search. Stripping a body after a fight therefore costs the few seconds of the search and the attention it takes, in country where someone else may have heard the fight too.
 
-Large things are picked up into both hands, and a character carrying a section of log or a stone block in their arms has no hand free for anything else until they put it down, which is itself a quick interaction. What becomes of items left lying in the world is set out in [Inventory](Inventory.md#items-in-the-world).
+Large things are picked up into both hands, and a character carrying a log or a stone block in their arms has no hand free for anything else until they put it down, which is itself a quick interaction. What becomes of items left lying in the world is set out in [Inventory](Inventory.md#items-in-the-world).
 
 ## Creatures
 

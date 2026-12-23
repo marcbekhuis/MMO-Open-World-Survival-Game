@@ -44,7 +44,7 @@ The flight is the loudest thing the herd does. A bolting herd is a drumming of h
 
 A hamlet on the forest edge has watched its hunters come back empty for a month, and the herds that fed it each winter have gone from the near meadows. Tracks at the creek show the deer running in the open, panicked, and the rump patches left in the mud show how many were lost on the last night. Wolves are the obvious cause, but the pack's prints keep turning back at the same fence line, where someone has hung bells and sharpened stakes across a narrow pass to drive the herd one way. A player who tracks it has to choose between breaking the trap and freeing the herd, joining the hamlet's hunt for the stores it needs, or leading the starving pack to an easier meal.
 
-See also: [Creatures index](../Creatures.md), the [Wolf](Wolf.md) that hunts it, the [Ancient Deer](Ancient-deer.md) of the tundra, and the [Forest](../Biomes/Forest.md) and [Plains](../Biomes/Plains.md) it grazes in.
+See also: [Creatures index](../Creatures.md), the [Wolf](Wolf.md) that hunts it, the [Ancient Deer](Ancient-deer.md) of the tundra, the [Forest](../Biomes/Forest.md) and [Plains](../Biomes/Plains.md) it grazes in, and [Raw Materials](../Items/Raw-materials.md) for its hide, sinew, and antler.
 
 ## Concept Drawing
 

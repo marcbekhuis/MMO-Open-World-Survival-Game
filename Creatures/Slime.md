@@ -36,7 +36,7 @@ A slime never falls silent in any way that means something, since it is never lo
 
 A frontier outpost once kept a passive slime in a pit to dispose of refuse and the occasional corpse, a tidy arrangement until someone discovered how much faster it grew on the dead and began feeding it in secret. By the time the colour turned, it was too large for the pit and too aggressive to approach, and the outpost found it had bred its own siege engine. Who fed it, whether it can still be steered, and toward whose gate are the questions the outpost now has to answer.
 
-See also: [Creatures index](../Creatures.md), [Passive Slime](Passive-slime.md), [Neutral Slime](Neutral-slime.md), [Aggressive Slime](Aggressive-slime.md), the [Forest](../Biomes/Forest.md), [Plains](../Biomes/Plains.md) and [Deep Caverns](../Biomes/Deep-caverns.md) it drifts through, [Magic](../Magic.md), and [Inventory](../Inventory.md).
+See also: [Creatures index](../Creatures.md), [Passive Slime](Passive-slime.md), [Neutral Slime](Neutral-slime.md), [Aggressive Slime](Aggressive-slime.md), the [Forest](../Biomes/Forest.md), [Plains](../Biomes/Plains.md) and [Deep Caverns](../Biomes/Deep-caverns.md) it drifts through, [Magic](../Magic.md), [Inventory](../Inventory.md), and [Creature Parts](../Items/Creature-parts.md) for gel and acid sacs.
 
 ## Concept Drawing
 

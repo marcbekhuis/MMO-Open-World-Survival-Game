@@ -38,7 +38,7 @@ The stampede is the loudest sound the plains can make. It begins as the elder bu
 
 A riverside settlement has always lived beside the same buffalo herd, using its trails, drinking from the fords it keeps open, and treating its elder bull as a sign that the season will be gentle. When poachers wound him for the horn trade, the herd refuses to leave the settlement's waterline and grows more agitated by the day. The players can hunt the poachers, calm and treat the wounded animal, drive the herd away by force, or exploit the chaos before the first real stampede tears through the river farms.
 
-See also: [Creatures index](../Creatures.md), the [Plains](../Biomes/Plains.md) it roams, the [Highland Dragon](Highland-dragon.md) that hunts it, [Crafting](../Crafting.md) for the materials its body can provide, and [Taming and Control](../Taming-and-control.md) for bonding with powerful beasts.
+See also: [Creatures index](../Creatures.md), the [Plains](../Biomes/Plains.md) it roams, the [Highland Dragon](Highland-dragon.md) that hunts it, [Crafting](../Crafting.md) for the materials its body can provide, [Taming and Control](../Taming-and-control.md) for bonding with powerful beasts, and [Raw Materials](../Items/Raw-materials.md) for its hide, horn, and bone.
 
 ## Concept Drawing
 

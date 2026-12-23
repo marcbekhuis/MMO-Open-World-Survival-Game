@@ -10,7 +10,7 @@ Among the high islands, above the clouds, the air is thin and sound behaves stra
 
 ## Resources
 
-The harvestable crystals are the islands' great prize. They feed the enchanting and spell traditions of [Magic](../Magic.md) and the high tiers of [Crafting](../Crafting.md), and because they can be gathered without destabilising the islands, they offer a rare, renewable source of concentrated magical power to any player able to reach them. That accessibility is the whole problem, since the resource is rich but the road to it is the hardest in the world.
+The harvestable crystals are the islands' great prize. They feed the great siege spells of [Magic](../Magic.md) and the warded walls and enchanting tables of [Crafting](../Crafting.md), and because they can be gathered without destabilising the islands, they offer a rare, renewable source of concentrated magical power to any player able to reach them. That accessibility is the whole problem, since the resource is rich but the road to it is the hardest in the world.
 
 ## Creatures
 
@@ -22,7 +22,7 @@ Reaching the floating islands is a challenge in its own right and a test of ever
 
 ## Continue Reading
 
-Continue with the [Flying Leviathan](../Creatures/Flying-leviathan.md) raised on the islands, [Flight](../Flight.md) and [Travel and Mounts](../Travel-and-mounts.md) for the flight and climbing that reach them, and [Magic](../Magic.md) for what their crystals power.
+Continue with the [Flying Leviathan](../Creatures/Flying-leviathan.md) raised on the islands, [Flight](../Flight.md) and [Travel and Mounts](../Travel-and-mounts.md) for the flight and climbing that reach them, [Magic](../Magic.md) for what their crystals power, and [Raw Materials](../Items/Raw-materials.md) for the crystals themselves.
 
 ## Draft
 

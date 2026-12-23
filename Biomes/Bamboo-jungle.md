@@ -26,7 +26,7 @@ What settlement exists here is small, hidden, and built upward, with villages ra
 
 ## Continue Reading
 
-Continue with the [Bamboo Spider](../Creatures/Bamboo-spider.md) that hunts the groves, the neighbouring [Jungle](Jungle.md), and [Crafting](../Crafting.md) for what the bamboo provides.
+Continue with the [Bamboo Spider](../Creatures/Bamboo-spider.md) that hunts the groves, the neighbouring [Jungle](Jungle.md), [Crafting](../Crafting.md) for what the bamboo provides, and [Raw Materials](../Items/Raw-materials.md) for bamboo, fibre, and reed sap.
 
 ## Draft
 

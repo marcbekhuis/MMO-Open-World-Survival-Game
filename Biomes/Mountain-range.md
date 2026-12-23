@@ -10,7 +10,7 @@ The mountains sound big and sparse. The bed is wind, from the whistle through a 
 
 ## Resources
 
-The mountains are rich underground. Mineral-rich veins and caves hold rare ores and crystals, the raw wealth that feeds the forges of [Crafting](../Crafting.md) and that draws the dwarves to drive their tunnels ever deeper. The same mana crystals that the stone giants consume to survive are part of that bounty, which makes the range a place where miners and monsters compete for the same seams.
+The mountains are rich underground. Mineral-rich veins and caves hold copper, tin, iron, lead, silver, gold, and crystals, the raw wealth that feeds the forges of [Crafting](../Crafting.md) and that draws the dwarves to drive their tunnels ever deeper. The same mana crystals that the stone giants consume to survive are part of that bounty, which makes the range a place where miners and monsters compete for the same seams.
 
 ## Creatures
 
@@ -30,7 +30,7 @@ The range is dwarven country above all. The stone-hewn holds and forge-centres o
 
 ## Continue Reading
 
-Continue with the [Stone Giant](../Creatures/Stone-giant.md) that roams the heights and its tiers, the [Young](../Creatures/Young-stone-giant.md), [Adult](../Creatures/Adult-stone-giant.md) and [Elder](../Creatures/Elder-stone-giant.md) giants, the [Highland Dragon](../Creatures/Highland-dragon.md) that roosts on its highest ledges, [Dwarven Settlements](../Structures/Dwarven-settlements.md) carved into the stone, the [Deep Caverns](Deep-caverns.md) beneath it, the [Red Goblin](../Creatures/Red-goblin.md) war-camps of its foothills, the [Golden Goblin](../Creatures/Golden-goblin.md) colonies that infest its mines, and [Survival](../Survival.md) for the cold and altitude the range turns against a traveller.
+Continue with the [Stone Giant](../Creatures/Stone-giant.md) that roams the heights and its tiers, the [Young](../Creatures/Young-stone-giant.md), [Adult](../Creatures/Adult-stone-giant.md) and [Elder](../Creatures/Elder-stone-giant.md) giants, the [Highland Dragon](../Creatures/Highland-dragon.md) that roosts on its highest ledges, [Dwarven Settlements](../Structures/Dwarven-settlements.md) carved into the stone, the [Deep Caverns](Deep-caverns.md) beneath it, the [Red Goblin](../Creatures/Red-goblin.md) war-camps of its foothills, the [Golden Goblin](../Creatures/Golden-goblin.md) colonies that infest its mines, [Survival](../Survival.md) for the cold and altitude the range turns against a traveller, and [Raw Materials](../Items/Raw-materials.md) for its ores and crystals.
 
 ## Draft
 

@@ -28,7 +28,7 @@ At this scale the slime's wet sounds become a heavy, low thing felt as much as h
 
 A rival guild has been baiting a slime along the river road for a week, leaving dead livestock every few hundred metres, and the trail now points at the palisade of a small mining outpost. The miners cannot outrun it, cannot shoot it, and cannot afford to burn the road, so the foreman posts a reward for anyone who can reach the dark core, or find whoever is laying the bait and make them stop.
 
-See also: [Creatures index](../Creatures.md), [Slime](Slime.md), [Passive Slime](Passive-slime.md), [Neutral Slime](Neutral-slime.md), and the [Forest](../Biomes/Forest.md) and [Plains](../Biomes/Plains.md) where slimes live.
+See also: [Creatures index](../Creatures.md), [Slime](Slime.md), [Passive Slime](Passive-slime.md), [Neutral Slime](Neutral-slime.md), the [Forest](../Biomes/Forest.md) and [Plains](../Biomes/Plains.md) where slimes live, and [Creature Parts](../Items/Creature-parts.md) for its gel and acid.
 
 ## Concept Drawing
 

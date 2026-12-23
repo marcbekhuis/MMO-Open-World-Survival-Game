@@ -54,7 +54,7 @@ The body is the horse's real announcement. A walk is a slow four-beat plod, a tr
 
 A drovers' camp on the plains has lost eleven horses over three nights, each time with the picket ropes cut clean and the camp dogs silent. The tracks leave in a bunch and keep to the hard ground, shod hooves among the unshod, so the herd was ridden away and not stampeded. In a dry gully a day downwind the foals stand alone around a dead mare, their manes freshly cropped, and the trail runs on toward a camp that no realm's stables answer for. A player who follows it has to decide between bringing the foals back to the drovers, keeping one to raise as a mount of their own, or riding on after the thieves before the herd is sold.
 
-See also: [Creatures index](../Creatures.md) and the [Plains](../Biomes/Plains.md) it runs on.
+See also: [Creatures index](../Creatures.md), the [Plains](../Biomes/Plains.md) it runs on, and [Raw Materials](../Items/Raw-materials.md) for its hide and hair.
 
 ## Concept Drawing
 

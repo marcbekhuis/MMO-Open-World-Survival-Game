@@ -20,7 +20,7 @@ The smallest slime is also the quietest: a faint, damp tick of gel parting from 
 
 A seed-trader camped on the plains keeps losing the scraps he leaves at the edge of his stall and finally follows the trail to a passive slime the width of a serving bowl, sitting contentedly in a hollow and shining with his missing seed. He could crush it in one blow. A caravan guard passing through offers a better idea: a corpse-fed slime makes a fine deterrent against thieves, and the trader has to decide how far he is willing to let a harmless thing change.
 
-See also: [Creatures index](../Creatures.md), [Slime](Slime.md), [Neutral Slime](Neutral-slime.md), [Aggressive Slime](Aggressive-slime.md), and the [Plains](../Biomes/Plains.md) where it creeps.
+See also: [Creatures index](../Creatures.md), [Slime](Slime.md), [Neutral Slime](Neutral-slime.md), [Aggressive Slime](Aggressive-slime.md), and the [Plains](../Biomes/Plains.md) where it creeps, with [Creature Parts](../Items/Creature-parts.md) for the uses of its gel.
 
 ## Concept Drawing
 

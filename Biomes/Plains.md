@@ -27,7 +27,7 @@ The plains suit settlement well, and human towns in particular take root here, a
 
 ## Continue Reading
 
-Continue with the [Large Buffalo](../Creatures/Large-buffalo.md) that grazes the riverbanks, the [Red Deer](../Creatures/Red-deer.md) herds beside it, the [Titan Turtle](../Creatures/Titan-turtle.md) that crosses the grasslands, the [Highland Dragon](../Creatures/Highland-dragon.md) that comes down from the mountains to hunt them, the [Red Goblin](../Creatures/Red-goblin.md) war-hosts that raid its edges, and [Human Settlements](../Structures/Human-settlements.md) that take root along the rivers.
+Continue with the [Large Buffalo](../Creatures/Large-buffalo.md) that grazes the riverbanks, the [Red Deer](../Creatures/Red-deer.md) herds beside it, the [Titan Turtle](../Creatures/Titan-turtle.md) that crosses the grasslands, the [Highland Dragon](../Creatures/Highland-dragon.md) that comes down from the mountains to hunt them, the [Red Goblin](../Creatures/Red-goblin.md) war-hosts that raid its edges, [Human Settlements](../Structures/Human-settlements.md) that take root along the rivers, and [Raw Materials](../Items/Raw-materials.md) for flax, grain, and limestone.
 
 ## Draft
 
