@@ -66,7 +66,7 @@ The base sample sums five layers:
 4. **Thermals and sink.** By day, thermals rise over surfaces with a heat factor from their biome, strongest over the [Mesa](Biomes/Mesa.md) and the [Scorching Desert](Biomes/Scorching-desert.md), scaled by sun elevation. Cold water gives gentle sink, and night removes thermals entirely.
 5. **Cloud turbulence.** Inside convective and storm cloud, read from the cloud field of [section 6.1](#61-the-cloud-layout), `Turbulence` rises with the cloud's density class, so flying through a building storm tower is rough before the weather severity of [Flight (Technical)](<Flight (Technical).md#72-weather>) forces a landing.
 
-Thermals are discrete columns with a position, radius, strength, and lifetime. The server rolls them for each region and time window and replicates the short list, rather than having clients reproduce them from a seed, for the same reason the [Settlement Generation guide](<Settlement-generation (Technical).md>) gives: Epic makes no promise that a seeded random stream matches across platforms.
+Thermals are discrete columns with a position, radius, strength, and lifetime. A column drifts with the wind at its mid-height and leans with the height profile, so the birds and flyers that circle in it are carried along with it; a column that stood still in a wind could not be held by a bird that circles at 11 metres a second. The server rolls them for each region and time window and replicates the short list, rather than having clients reproduce them from a seed, for the same reason the [Settlement Generation guide](<Settlement-generation (Technical).md>) gives: Epic makes no promise that a seeded random stream matches across platforms.
 
 ### 2.2 Who Samples What
 
@@ -127,12 +127,11 @@ The flight sub-mode of [Flight (Technical)](<Flight (Technical).md#31-sub-modes-
 
 | Sub-mode | Downwash strength | Pulses | Notes |
 |---|---|---|---|
-| `StandingLaunch`, hover | `v_h × 1,5` | deep | the hardest work; also emits a `Burst` at lift-off |
+| `StandingLaunch`, `Hover` | `v_h × 1,5` | deep | the hardest work; also emits a `Burst` at lift-off |
 | `Powered`, climbing | `v_i × 1,3` | deep | |
 | `Powered`, level | `v_i` | shallow | |
 | `Settle` | `v_h × 1,2` | deep | emits a `Burst` at touchdown |
-| `Glide` | `v_i` | none | a steady wake only |
-| `Dive` | 0 | none | wings folded |
+| `Glide` | `v_i × (1 − max(0, WingFold))` | none | a steady wake only; nothing once the wings are folded |
 | `ManaDrift`, `ManaSurge` | 0 | none | mana-borne lift moves no air |
 
 When the flyer's height above ground `h` is less than its span, the cone meets the ground and an `Outwash` source spreads radially from the point beneath it, at the downwash strength scaled by `(1 − h / b)` and decaying with distance beyond one span. Real rotor outwash studies, such as [NASA's measurements of rotorcraft outwash](https://ntrs.nasa.gov/api/citations/20160006428/downloads/20160006428.pdf), place its peak within about one rotor diameter of the ground, which is the shape this term follows.
@@ -143,7 +142,7 @@ Real flapping wings shed a pulse of air with each downstroke rather than a stead
 
 ### 3.4 Wakes
 
-A flyer leaves a pair of counter-rotating vortices along its track. Their circulation follows from the weight it carries and its speed, `Γ = W / (ρ V b₀)` with the vortex spacing `b₀ = π b / 4`, and the pair sinks at `w = Γ / (2π b₀)` while drifting with the base field. The source subsystem drops a `Vortex` segment pair every few metres of track while the flyer is in `Powered`, `Glide`, or `Settle` below a height of three spans, with a lifetime of 8 seconds as a reference value, so a low pass leaves a line of stirred treetops that keeps moving after the flyer has gone. Segments are swept along the path between ticks, so a fast flyer leaves a continuous wake rather than a dotted one.
+A flyer leaves a pair of counter-rotating vortices along its track. Their circulation follows from the weight it carries and its speed, `Γ = W / (ρ V b₀)` with the vortex spacing `b₀ = π b / 4`, and the pair sinks at `w = Γ / (2π b₀)` while drifting with the base field. The source subsystem drops a `Vortex` segment pair every few metres of track while the flyer is in `Powered`, `Settle`, or a `Glide` with its wings less than half folded, below a height of three spans, with a lifetime of 8 seconds as a reference value, so a low pass leaves a line of stirred treetops that keeps moving after the flyer has gone. Segments are swept along the path between ticks, so a fast flyer leaves a continuous wake rather than a dotted one.
 
 ### 3.5 Caps
 
@@ -184,6 +183,8 @@ An Epic staff post on the Unreal forums in September 2026 said Dynamic Wind was 
 
 The mapping is direct. The prevailing wind of each region drives a Directional force from the base field. A flyer's `Downwash` is a Cone force attached to the creature with the wingbeat pulses as its amplitude curve, its `Burst` events are burst forces at the point beneath it, and its `Vortex` segments are Swirl forces left behind along its track. A Push Capsule on each large creature's body handles physical contact, so a dragon landing among saplings pushes them aside, and the wind volume of section 5.1 is bound as an external velocity volume for everything the forces do not express. Max Active Instances per tree mesh is the main cost lever: a dragon's low pass over dense forest promotes the canopy along its trough, and the cap decides how wide that trough can be drawn.
 
+A swaying plant has no body of its own that can stop anything, so collision is a separate, rigid shape beside it. Each tree carries an undrawn cylinder as wide as its trunk and half as tall as the tree, at most 8 metres, which stops bodies, arrows, and sight tests and does not sway. The trees that [Movement](Movement.md#climbing) lets a person climb by their low branches carry rigid limbs for those branches as well. Every other branch bears nothing, and small birds sit on authored perch points that carry no collision. Shrubs and saplings have no collision and can be walked and shot through.
+
 ### 5.3 Grass and Ground Cover
 
 Grass, standing crops, and low ground cover sway rather than bend at joints, and there are far more of them than of trees. Their materials displace vertices by world position offset from the wind volume texture, which keeps them off the skeletal Dynamic Wind path and keeps the Nanite bounds cost of world position offset to short meshes, where it is smallest; Epic's Nanite Foliage documentation explains that world position offset forces worst-case displacement bounds, the reason it moved tall foliage to skinning.
@@ -223,7 +224,7 @@ struct FCloudSample
 };
 ```
 
-Each region's weather state carries a `FCloudLayerState` for each of the two layers, blended across region edges like the prevailing wind. The low layer holds every class. Its base follows the region's ground, with valley mist as a low base in a `Layer` class and mountain caps as `Fair` coverage pinned to the peaks, and in clear and settled weather its top stays at least a reference 800 metres below the high layer's base, which is the gap flyers cross and the [Floating Islands](Biomes/Floating-islands.md) ride in. The high layer is a thin band of ice cloud whose base is set at a reference 300 metres below the world's thin-air altitude from [Flight (Technical)](<Flight (Technical).md#73-altitude-and-cold>), with a reference thickness of 600 metres, so its height moves with that one server setting rather than drifting apart from it. Its density is capped at a reference 0,3, so it veils the sun rather than blacking it out. A `Towering` low layer raises tower tops through the gap into the high band. A `Storm` low layer sets its top above the high layer's top and fills the gap across its coverage, which is how the gap closes. The fine shape inside each envelope comes from tiling noise textures cooked with the game, sampled at positions advected by the wind at that layer's mid-height, so the high layer drifts faster than the low one, as the height profile of [section 2.1](#21-composition) gives, and the same clouds drift past the same ridge for everyone. The noise is a cooked texture rather than a seeded random stream, for the cross-platform reason given in [section 2.1](#21-composition).
+Each region's weather state carries a `FCloudLayerState` for each of the two layers, blended across region edges like the prevailing wind. The low layer holds every class. Its base follows the region's ground, with valley mist as a low base in a `Layer` class and mountain caps as `Fair` coverage pinned to the peaks, and in clear and settled weather its top stays at least a reference 800 metres below the high layer's base, which is the gap flyers cross. The [Floating Islands](Biomes/Floating-islands.md) hang from about 500 metres to 3 kilometres up, so the lowest lie beneath the low layer or inside it and the highest ride in the gap, just under the ice cloud. The high layer is a thin band of ice cloud whose base is set at a reference 300 metres below the world's thin-air altitude from [Flight (Technical)](<Flight (Technical).md#73-altitude-and-cold>), with a reference thickness of 600 metres, about 3 200 metres by default, so its height moves with that one server setting rather than drifting apart from it. Its density is capped at a reference 0,3, so it veils the sun rather than blacking it out. A `Towering` low layer raises tower tops through the gap into the high band. A `Storm` low layer sets its top above the high layer's top and fills the gap across its coverage, which is how the gap closes. The fine shape inside each envelope comes from tiling noise textures cooked with the game, sampled at positions advected by the wind at that layer's mid-height, so the high layer drifts faster than the low one, as the height profile of [section 2.1](#21-composition) gives, and the same clouds drift past the same ridge for everyone. The noise is a cooked texture rather than a seeded random stream, for the cross-platform reason given in [section 2.1](#21-composition).
 
 ### 6.2 Rendering
 

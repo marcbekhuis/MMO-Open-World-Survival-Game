@@ -32,6 +32,8 @@ The cost of cancelling follows from what the action is. A strike is stopped by t
 
 What a character holds is part of what they can do. Changing it is an action of its own, and how long it takes follows from where the item is and how heavy it is. Drawing a sword from a belt is quick; unslinging a war hammer from the back takes longer; fetching anything from inside a backpack means opening the pack and searching it, which is slow and leaves both hands busy. A ration, a bandage, or a potion carried in a belt pouch can be brought to hand in a moment, while the same item readied straight from the pack costs a long, exposed action. Rearranging what is carried between containers takes no time in intent, as [Inventory](Inventory.md#reach-and-the-hotbar) sets out, but it never fills the hands: an item that has a container to belong in reaches the hands only by readying, so the cost of reach falls on bringing an item to hand and cannot be skipped by dragging it there. A held item that is broken cannot be readied or used until it is repaired.
 
+Putting an item away is an action too. Stowing returns the held item to the place it is carried and takes that container's ready time again, so a spear goes back to the sling as slowly as it came off it.
+
 A character who is knocked down can guard and can do nothing else. Nothing is drawn from the belt, the sling, or the pack, so a player struck down in the act of reaching for a torch or a knife does not have it until they are on their feet again.
 
 Readying takes the base time of the container the item sits in plus 0,15 seconds for every kilogram it weighs. [Inventory](Inventory.md#reach-and-the-hotbar) names the three containers and their base times, from the belt pouch to the inside of a pack, so a bandage from the pouch is in hand in well under half a second while a spear from the pack costs several.
@@ -46,7 +48,7 @@ An interaction needs both reach and sight. The target must lie within 2 metres, 
 
 Searching is how a container is opened. A short held search crouches the character over a corpse or kneels them at a chest or a bundle on the ground, and once it completes the contents open in a window and move as freely as anything in the character's own inventory. The search is the exposed moment; while the window stays open the hands are busy and nothing else can begin, and stepping out of reach or closing it ends the action. A bundle that has been emptied disappears, which ends the search. Stripping a body after a fight therefore costs the few seconds of the search and the attention it takes, in country where someone else may have heard the fight too.
 
-Large things are picked up into both hands, and a character carrying a log or a stone block in their arms has no hand free for anything else until they put it down, which is itself a quick interaction. What becomes of items left lying in the world is set out in [Inventory](Inventory.md#items-in-the-world).
+Large things are picked up into both hands, and a character carrying a section of log or a stone block in their arms has no hand free for anything else until they put it down, which is itself a quick interaction. What becomes of items left lying in the world is set out in [Inventory](Inventory.md#items-in-the-world).
 
 ## Creatures
 

@@ -98,9 +98,14 @@ By default, dedicated servers load the **entire world** into memory. For a large
 ; DefaultEngine.ini on your dedicated server build
 [ConsoleVariables]
 wp.Runtime.EnableServerStreaming=1
+wp.Runtime.EnableServerStreamingOut=1
 ```
 
 This tells the server to stream world cells based on player positions — only zones where players are active are loaded. This is essential for keeping RAM use manageable across a large world, and it is why a single Cluster Unit Server can own every region of a quiet world.
+
+A player who hosts a [private world](Server-settings.md#private-worlds) needs server streaming as much as a dedicated server does. Measured in a packaged game on a fast PC, with 4 by 4 kilometres of forest and a host playing alone, the whole map loaded held 7,5 gigabytes of memory, loaded in 11 seconds and took about 14 milliseconds a frame, because the host's own game draws everything the server has loaded; with streaming it held 3,2 gigabytes, loaded in 3 seconds and took about 7 milliseconds.
+
+Letting go of land again is a second switch, `wp.Runtime.EnableServerStreamingOut`, off by default. The cluster turns it on, since its records restore whatever unloads. A private world leaves it off, so chests, bases and sleeping creatures keep their ground and their state once someone has been near, and memory therefore grows with the land visited. Four guests, three of them 3 to 6 kilometres away among wolves and deer, moved the host's frame time only from 6,3 to 6,6 milliseconds and raised memory from 3,2 to 4,6 gigabytes; after another player had visited eight further places the server held 5,7 gigabytes, about 0,3 gigabytes for every two places. The host's memory is what limits the eight players a private world allows by default. Whatever the server simulates far from every player, such as a dragon looking for a roost, finds no ground there unless it is a streaming source itself.
 
 **Server-side streaming sources must be explicitly registered.** The `PlayerController` registers itself automatically as a streaming source, but if you want AI, vehicles, or other entities to force cell loading, you must add `UWorldPartitionStreamingSourceComponent` to them:
 
@@ -122,6 +127,12 @@ Project Settings → World Partition → Use External Actors → ON
 ```
 
 Each actor is stored as its own asset, making source control tractable on large worlds with multiple developers.
+
+### 2.4 Navigation on a Streamed Server
+
+Navigation cannot be built in fixed areas when the server starts, because there is no ground yet, and building it everywhere later is wasted work: one square kilometre takes 10 000 tiles whether anything lives there or not. It follows the creatures instead, through [navigation invokers](https://dev.epicgames.com/documentation/unreal-engine/using-navigation-invokers-in-unreal-engine): tiles are built within 80 metres of each creature that is awake, and at the place a [spawn zone](Populations-and-spawning.md#spawn-zones) is about to fill. With two players 5,7 kilometres apart, each near deer and a wolf pack, that came to about 1 100 tiles, and sleeping animals need none.
+
+This has limits the creature code must respect. A creature cannot plan a route further than its tiles reach, so it walks to a distant goal in stretches and meets a cliff or a river only on arriving. A group takes about ten seconds longer to appear in its spawn zone. An animal whose ground is not loaded sleeps whatever its senses say, or it falls out of the world. Spawn zones, groups and roosts are therefore always loaded, while the creatures in them wait for their ground.
 
 ---
 
@@ -436,6 +447,12 @@ ReplicationDriverClassName="/Script/YourGame.YourReplicationGraph"
 
 The custom graph adds an always-relevant actor list and a `UReplicationGraphNode_GridSpatialization2D` (still present in the 5.9.0 headers) with its `CellSize` set to the replication grid and its `SpatialBias` set to the world's minimum corner, routing every non-always-relevant actor to the grid in `RouteAddNetworkActorToNodes`. The adaptive cull of section 5.4 then writes `Info.Settings.SetCullDistanceSquared` on the actor's `FGlobalActorReplicationInfo` and re-buckets the actor in the grid node; the stock `UBasicReplicationGraph` does not support changing cull distance per actor at runtime and is an example only. Without either Iris or a Replication Graph, a relevancy change takes effect only when the actor's channel closes and reopens, which makes per-tick updates impractical. For very large worlds, set world bounds explicitly so the grid does not log `GetCellInfoForActor: Actor is outside world bounds. Clamping grid location.`
 
+### 5.8 Ambient Flocks and Distant Flyers
+
+A bird built as a full creature, with movement, flight model, brain and senses, is affordable a few at a time and no more. Measured with crows circling one watching client, on a dedicated server at 30 Hz (development build, 16-core desktop), each bird cost about 65 to 72 microseconds of game thread a frame, of which flight was only 10 to 18, and sent about 5,5 kilobits a second, because a turning body's attitude changes every frame. A hundred birds took a third of the frame and half a megabit a second for every player who could see them, and the network runs out first.
+
+An ambient flock is therefore one replicated object holding its centre, its mode and a seed, from which each client animates the birds. Full bodies exist only for the few a player is close enough to shoot, stalk or flush. For any flying body far from every player, attitude is sent only once it has turned by a degree or two, or at a lower update rate.
+
 ---
 
 ## 6. Cross-Region Entity Synchronization
@@ -517,7 +534,7 @@ void URegionManagerComponent::TickVisibilityBroadcast(float DeltaTime)
 
 `RegionHasPerceivers` is answered from a perceiver index the owning servers publish once a second: per region, whether it holds players and which AI senses are active there, so an AI-only region still receives the ghost of a wolf pack it could smell. Only awake creatures count as perceivers: a dormant group publishes no senses, so a sleeping herd or pack never keeps another group awake or draws a ghost snapshot toward itself.
 
-Waking is resolved in two passes on the same once-a-second cadence. The first wakes every group within its wake distance of a player (its senses plus a margin, 30 metres by default). The second wakes every group within its wake distance of a hostile group the first pass woke, and stops there, so waking is one step deep and cannot spread from group to group across a dense region. In networked tests at 150 milliseconds of latency, a player jogging at 3,5 metres a second woke two herds at about 88 and 90 metres and their pack one step later, and the region slept again once the player was 300 metres away.
+Waking is resolved in two passes on the same once-a-second cadence. The first wakes every group within its wake distance of a player (its senses plus a margin, 30 metres by default). The second wakes every group within its wake distance of a hostile group the first pass woke, and stops there, so waking is one step deep and cannot spread from group to group across a dense region. Work noise wakes outside these passes. A noise event from gathering carries its own range, about 150 metres for an axe blow and 480 for a falling tree, wakes every dormant group within it, and hands the group the position of the noise as a place to investigate, never the player as a target. In networked tests at 150 milliseconds of latency, a player jogging at 3,5 metres a second woke two herds at about 88 and 90 metres and their pack one step later, and the region slept again once the player was 300 metres away. A flyer is the exception to measuring from the group. A patrol of several kilometres carries a dragon far beyond any player's distance to its group, so the group's wake test is made against the area the patrol covers, and the groups it passes over wake when they come within its senses. On the cluster the flyer is a streaming source while awake, so that it finds ground where it goes (section 2.2). In a private world, which never lets go of land, it is one only while a player is near its patrol area, or one dragon would load its whole circuit into the host's memory for good.
 
 ### 6.3 Receiving Ghost Entities
 
@@ -651,7 +668,13 @@ Portals, respawns, and logins are reserved transfers. They reuse the commit of s
 
 A death commits its corpse and loot (section 9.1) before the respawn transfer begins. A respawn point that fails reservation, such as a destroyed bed, is skipped for the next point the player holds, ending at the bound city.
 
-A sleeping character is a persisted entity in its region's records like any creature, owned by the region's server, carried in region snapshots and transfers, and restored by crash recovery. Each character has one row in `session_leases` with a lease generation. A login takes the lease with a new generation, revoking any older session; the old session's messages carry the old generation and are refused. The login is routed to the owner of the sleeping body, or to the respawn point if the body died. The game cannot be started without signing in to a game account that holds an active subscription, on official and community servers alike, so the lease is only ever offered to such an account. The subscription is checked when the lease is taken and each time it renews, never during a handoff, so a region move reuses the session and never becomes a new login.
+A sleeping character is a persisted entity in its region's records like any creature, owned by the region's server, carried in region snapshots and transfers, and restored by crash recovery. Each character has one row in `session_leases` with a lease generation. A login takes the lease with a new generation, revoking any older session; the old session's messages carry the old generation and are refused. The login is routed to the owner of the sleeping body, or to the respawn point if the body died. The game cannot be started without signing in to a game account that holds an active subscription, on official servers, community servers and private worlds alike, so the lease is only ever offered to such an account. The subscription is checked when the lease is taken and each time it renews, never during a handoff, so a region move reuses the session and never becomes a new login.
+
+A character has a `character_id` of its own, to which bonds and claims refer; the account only opens it, and the lease is keyed to the character. A private world has no Master Server, so the host takes each guest's account from the sign-in the connection proves. After a dropped line the old body can still be standing when the player returns, for as long as 80 seconds in a measured hosted game, so the new connection takes the character over. The order matters: the old body is recorded and removed first, or whatever the first connection had just dropped would exist twice.
+
+The building underfoot is a condition of arriving, for a login, a respawn and a portal alike. The server sends the nearest buildings first and gives the body only once the client has the one beneath it, because a player who logs out on an upper floor otherwise receives the body seconds before the floor. In a hosted game at 150 milliseconds of latency this took 1 to 5 seconds behind the loading screen, with base sizes as [Building System (Technical)](<Building-system (Technical).md#102-replication>) records them.
+
+A character returning to a safe area or outskirts plot whose spot has been built over is placed by the rule of [Death and Loss](Death-and-loss.md#logging-out): a candidate within 10 metres is accepted only if a straight trace from the old position meets nothing but what stands on that position. Choosing merely the nearest free spot lets a player who left crouched under something low come back on the far side of a wall. A character who was not in the world until this arrival holds still and takes no damage until the client reports the world shown, capped at 30 seconds; at 150 milliseconds of latency that took about 0,4 seconds.
 
 ### 7.7 Design Validation Cases
 
@@ -692,6 +715,8 @@ What to save:
 - **Player**: position, survival needs, stats, affiliation, quest flags
 - **AI**: alive/dead, patrol state, any persistent behavioural changes, last-updated time
 - **World actors**: doors, resource nodes, environmental changes; player-built structures follow section 8.5
+
+A private world needs no partial saves. It gathers everything in a single frame, so no item can be saved in two places. With 20 bases of 1 000 pieces each, 2 000 items on the ground, 50 chests and 300 animals, this took about 2 milliseconds of one frame and wrote 110 kilobytes, which loaded in about a second.
 
 ### 8.2 Full Snapshots on Region Transfer
 

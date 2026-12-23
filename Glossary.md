@@ -144,7 +144,7 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Wound** — an injury to one region of a body, a cut, pierce, crush, fracture, or burn, with a severity. Wounds hamper the region they are in, deep cuts and pierces bleed until treated, and serious wounds do not heal without treatment. See [Health and Wounds](Health-and-wounds.md).
 
-**Fatigue** — the measure of a play session rather than of the body's effort. It runs down over hours of play and refills while the player is logged out, faster in a bed; when it is empty, progress slows, and long play past empty tires the body. A mount's long-day weariness is a separate, physical thing. See [Survival](Survival.md#fatigue-and-rest).
+**Fatigue** — the measure of a play session rather than of the body's effort. It runs down over hours of play and refills while the player is logged out, faster in a bed, or, in a private world, while the character rests in play; when it is empty, progress slows, and long play past empty tires the body. A mount's long-day weariness is a separate, physical thing. See [Survival](Survival.md#fatigue-and-rest).
 
 **Gait** — a pace a body can move at, belonging to one of three roles: a recovering gait such as a walk, a travelling gait such as a jog or a trot, and a burst gait such as a sprint or a gallop. Players, creatures, and mounts share the same gait rules with numbers of their own. See [Movement](Movement.md).
 
@@ -233,6 +233,8 @@ This glossary defines the recurring archetype terms the design relies on, so the
 **Visibility-driven synchronization** — the rule that an entity is replicated to a client only when it is relevant to that client's view, keeping bandwidth and load manageable at world scale.
 
 **Simulation owner** — the single server authorised to advance an entity's gameplay state. A movable entity keeps its current owner while it remains between the overlap's directional transfer thresholds. See [Server architecture](Server-architecture.md).
+
+**Private world** — a world that a player starts alone or hosts for a few others from inside the running game. It exists only while its host is in it, and its clock stands still while it is closed. See [Server Settings](Server-settings.md#private-worlds).
 
 **Overlap band** — the bounded area around a region boundary in which neighbouring servers maintain the loaded world state needed to support continued simulation and prepare a handoff. Presence in the overlap does not give an entity multiple simulation owners. See [Server architecture](Server-architecture.md).
 

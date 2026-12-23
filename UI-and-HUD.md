@@ -16,7 +16,7 @@ Every prompt names its key: the line for a chest reads `[F] Search Chest`, never
 
 ## The Inventory Screen
 
-The inventory opens on demand without stopping the world. It is a screen of square slots in three columns. The grids of the worn containers stand on the left, the character in the middle with its equipment places around it, and burden, armour per region and vitals on the right; while a search is open the right column shows the searched container's grid instead. The character shown is the player's own body, live and in its idle pose, lit by a neutral studio light that always shows the gear clearly, whatever the light where the character stands. The screen therefore never contradicts the darkness of a cave or a night outside, because it is a workbench and not a window.
+The inventory opens on demand without stopping the world. It is a screen of square slots in three columns, which become pages when a large [interface scale](Player-settings.md#accessibility-options) leaves no room for them side by side. The grids of the worn containers stand on the left, the character in the middle with its equipment places around it, and burden, armour per region and vitals on the right; while a search is open the right column shows the searched container's grid instead. The character shown is the player's own body, live and in its idle pose, lit by a neutral studio light that always shows the gear clearly, whatever the light where the character stands. The screen therefore never contradicts the darkness of a cave or a night outside, because it is a workbench and not a window.
 
 A stack dragged onto an empty slot moves there when the place accepts it. A stack dragged onto a different item swaps the two when each fits the other's place, and a stack dragged off the screen is dropped on the ground. The hotbar is filled by dragging an item onto a slot, rearranged by dragging one slot onto another, and emptied by dragging a slot off the screen. A hover shows the item's description, mass, condition and uses, and a right click offers what applies to it, readying a pack item among them. A loaded pack is never dropped, swapped or put into a chest from the screen.
 
@@ -25,6 +25,10 @@ A slot that cannot take the item being dragged is marked red while the item is o
 ## Diegetic Where It Fits
 
 The interface leans on in-world presentation wherever that deepens immersion without adding friction. A physical map and compass are the default tools of orientation rather than an omniscient minimap, and the quality and coverage of that map are tied to progression through [Cartography](Skills/Artisan/Cartography.md), so a well-travelled cartographer literally sees more of the world than a newcomer. A player gauges their condition by looking at their character and surroundings as much as by reading a number, and settlements communicate through readable signage and the behaviour of their inhabitants. The design stops short of pure diegetic purism, though: where an in-world solution would add friction without adding meaning, a clear conventional element wins.
+
+## Names
+
+A player's name is not a label over every head. It shows when you look at somebody within about 10 metres and in plain sight, and fades when you look away. It never shows through foliage or on someone crouched in cover, and a covered face hides it, so a hood or a closed helm keeps a stranger a stranger. The names of party and guild members show from further off.
 
 ## A Baseline for Everyone
 

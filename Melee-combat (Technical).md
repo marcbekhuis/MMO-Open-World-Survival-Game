@@ -81,6 +81,8 @@ public:
     UPROPERTY(EditAnywhere) float SwingDeg = 160.f;             // arc from release to the end of follow-through
     UPROPERTY(EditAnywhere) bool  bThrust = false;              // a linear arc: angle reads as extension
     UPROPERTY(EditAnywhere) float MaxDragDegS = 90.f;           // plane deflection at low momentum
+    UPROPERTY(EditAnywhere) float MinPitchDeg = -60.f;          // how far the arms can tilt this arc down and up; untuned
+    UPROPERTY(EditAnywhere) float MaxPitchDeg = 60.f;
 };
 
 UCLASS()
@@ -106,7 +108,7 @@ The moment of inertia about the hands follows from the definition: the limb's ow
 
 ## 3. The Strike Simulation
 
-The strike's state is a position along the arc, a speed, and a phase; the drag of the arc's plane is two small angles.
+The strike's state is a position along the arc, a speed, and a phase; the arc's plane carries the pitch of the view and two small drag angles.
 
 ```cpp
 UENUM()
@@ -121,8 +123,9 @@ struct FStrikeState
     uint8 ArcId = 0;
     float AngleDeg = 0.f;        // along the arc, 0 at the start of the wind-up
     float SpeedDegS = 0.f;       // angular speed (linear speed for a thrust)
-    float DragYawDeg = 0.f;      // plane deflection from the mouse
-    float DragPitchDeg = 0.f;
+    float AimPitchDeg = 0.f;     // the arc's tilt, following the view within the arms' reach
+    float DragYawDeg = 0.f;      // plane deflection from the mouse or a parry
+    float DragPitchDeg = 0.f;    // plane deflection from a parry
 };
 
 USTRUCT()
@@ -132,7 +135,7 @@ struct FStrikeInput
 
     uint8 StartArc = 0;          // non-zero on the move a strike is begun; chosen from the mouse gesture
     int8  DragYaw = 0;           // quantised mouse drag this move
-    int8  DragPitch = 0;
+    int8  AimPitch = 0;          // view pitch in degrees, -90..90, sent with every move
     bool  bStop = false;         // the primary button was let go: check the strike (feint)
 };
 ```
@@ -167,8 +170,12 @@ void SimulateStrike(FStrikeState& S, const FStrikeInput& In, const UStrikeDefini
 
     // The plane bends only as fast as the momentum allows: the turning rule of the movement guide, applied to the weapon.
     const float DragCap = Arc.MaxDragDegS / (1.f + AngularMomentum(Inertia, S.SpeedDegS) / Drive.DragMomentumScale);
-    S.DragYawDeg   += FMath::Clamp(In.DragYaw * DragUnit, -DragCap * Dt, DragCap * Dt);
-    S.DragPitchDeg += FMath::Clamp(In.DragPitch * DragUnit, -DragCap * Dt, DragCap * Dt);
+    S.DragYawDeg += FMath::Clamp(In.DragYaw * DragUnit, -DragCap * Dt, DragCap * Dt);
+
+    // Every strike follows the view up and down: taken as it stands when the strike begins, then only as fast as the weight allows.
+    const float WantedPitch = FMath::Clamp(float(In.AimPitch), Arc.MinPitchDeg, Arc.MaxPitchDeg);
+    if (In.StartArc != 0) { S.AimPitchDeg = WantedPitch; }
+    else { S.AimPitchDeg += FMath::Clamp(WantedPitch - S.AimPitchDeg, -DragCap * Dt, DragCap * Dt); }
 
     S.AngleDeg += S.SpeedDegS * Dt;
     AdvancePhase(S, Arc);   // WindUp -> Swing at the release point, Swing -> FollowThrough at the arc's target zone, then Recover
@@ -281,15 +288,19 @@ The slot replicates its kind, definition, and progress band to other clients alo
 
 ## 5. Animation and Replication
 
-Each arc's animation is authored from the start of the wind-up to the end of the follow-through, evenly paced, and the animation graph samples it through a sequence evaluator at the time that corresponds to the simulated angle. The pose is therefore exactly where the physics says the weapon is, slow where it is slow and fast where it is fast, without authoring a separate heavy and light version of each swing. The plane drag is applied on top as an additive rotation of the shoulders and arms, with two-bone IK keeping both hands on a two-handed grip. The player sees their own full body and weapon from the head camera, the same pose other players see, as the movement guide sets out.
+Each arc's animation is authored from the start of the wind-up to the end of the follow-through, evenly paced, and the animation graph samples it through a sequence evaluator at the time that corresponds to the simulated angle. The pose is therefore exactly where the physics says the weapon is, slow where it is slow and fast where it is fast, without authoring a separate heavy and light version of each swing. The strike's pitch and plane drag are applied on top as an additive rotation of the shoulders and arms, so a thrust points along the view and a cut or an overhead blow tilts with it, with two-bone IK keeping both hands on a two-handed grip. The player sees their own full body and weapon from the head camera, the same pose other players see, as the movement guide sets out.
 
-Other clients receive a compact view of the strike, the arc, a quantised angle, a speed band, and the drag, replicated with the actor and interpolated between updates. Because the angle comes from the simulation, a remote heavy swing shows its slow wind-up and its fast sweep at the moments they really happen, and a player reading an opponent's wind-up is reading the same state the server will resolve hits from.
+Other clients receive a compact view of the strike, the arc, a quantised angle, a speed band, the pitch, and the drag, replicated with the actor and interpolated between updates. Because the angle comes from the simulation, a remote heavy swing shows its slow wind-up and its fast sweep at the moments they really happen, and a player reading an opponent's wind-up is reading the same state the server will resolve hits from.
 
 ## 6. Hit Detection
 
-Hits are detected on the server. Each strike region is a chain of spheres along the weapon or limb, and every server move sweeps each sphere from its position at the previous move's angle to its position at this move's angle with `UWorld::SweepMultiByChannel`, sub-stepping fast arcs so that no sweep covers more than a few degrees and a dagger flick never passes through a target between samples. The first blocking hit along a region is resolved (section 7), and resolution decides whether the strike continues and the sweep goes on to find further targets.
+Hits are detected on the server. Each strike region is a chain of spheres along the weapon or limb, and every server move sweeps each sphere from its position at the previous move's angle to its position at this move's angle with `UWorld::SweepMultiByChannel`, sub-stepping fast arcs so that no sweep covers more than a few degrees and a dagger flick never passes through a target between samples. The first blocking hit along a region is resolved (section 7), and resolution decides whether the strike continues and the sweep goes on to find further targets. The server turns the spheres about the pivot by the strike's pitch and drag from the same numbers the pose uses, so it needs no skeleton to strike high or low.
 
-Targets are rewound. The attacker swung at what their client showed them, which on a 150 millisecond connection is where other bodies were a moment ago, so the server keeps a short history of every character's hit volumes and, for a player's strike, tests against the volumes as they stood at the attacker's view time, bounded to 250 milliseconds so a poor connection cannot reach far into the past. Static geometry needs no rewind and agrees on both machines, so the attacker's client predicts world contacts itself, the glance off a stone wall or the bite into a door, and plays them at once; hits on characters and creatures appear when the server confirms them.
+Targets are rewound. The attacker swung at what their client showed them, which on a 150 millisecond connection is where other bodies were a moment ago, so the server keeps a short history of every character's hit volumes and, for a player's strike, tests against the volumes as they stood at the attacker's view time, bounded to 250 milliseconds: 150 milliseconds of round trip plus the 100 milliseconds by which an onlooker's view is interpolated. A connection of 150 milliseconds is therefore the edge of fair melee, and beyond it blows that were fair on the attacker's screen begin to miss. The bound is not widened, because a wider one would let a body be struck after it had reached cover.
+
+One player is not rewound. Where a player hosts the world, as [Server Settings](Server-settings.md#private-worlds) allows, the player at the server's own machine sees everybody where they stand, so their blows are judged by the present and everyone else's by the past. What stays unequal is the time to answer: working from the measured swings, to step out of a war hammer's way the host has about 0,4 seconds against a joined player's 0,5, and to answer it by raising a guard about 0,65 against 0,5. This small imbalance is accepted. In duels of knife cuts at a strafing target at 150 milliseconds, host and joined player landed within a few hits in a hundred of two players on a separate server.
+
+Static geometry needs no rewind and agrees on both machines, so the attacker's client predicts world contacts itself, the glance off a stone wall or the bite into a door, and plays them at once; hits on characters and creatures appear when the server confirms them. The attacker therefore sees their own swing run on through a body until the halt arrives as a movement correction, and snaps back. This is an accepted cost, budgeted at up to 3 corrections for each body hit, as for a blow on a raised shield; in tests at 150 milliseconds it averaged 1,7, and the next strike began up to 0,07 seconds out of step with the server's.
 
 The rewind decides one question only: whether the strike connects. Whether the blow was guarded is judged by when the defender raised the guard on their own screen, stamped by the defender's client and checked by the server, with a short grace equal to the tolerated latency. A guard raised in time on the defender's side therefore counts even if the attacker's view had not yet shown it, and a parry's window is judged the same way (section 8). The consequence is accepted: a blow sometimes turns out blocked or parried a moment after it seemed to land on the attacker's screen, because the confirmation arrives with the defender's timing already applied.
 
@@ -328,7 +339,7 @@ FImpactResult ResolveImpact(const FStrikeState& S, const UStrikeDefinition& Def,
     {
         R.Outcome = M.bCanBite ? EImpactOutcome::Bite : EImpactOutcome::Stop;   // stuck in wood, or stopped dead
         R.DeliveredJ = EnergyJ * M.Absorption;
-        R.RecoilMomentum = MomentumKgMs * M.Rigidity;       // what comes back up the haft
+        R.RecoilMomentum = MomentumKgMs * M.Rigidity * ToolRecoilScale(Def, Target);   // what comes back up the haft, section 10
     }
     else
     {
@@ -468,7 +479,9 @@ A weapon's requirements are enforced when it is readied, as a ready action of se
 
 A creature's attacks are strike definitions on its own body parts, with the creature's mass and muscle in place of a weapon's: a wolf's jaws are a short, light region with a fast cap, a Minotaur's forelimb a heavy one with a long wind-up, and a charge is a body region whose speed comes entirely from the movement guide's gaits. The creature's brain chooses an arc and a target and begins the strike; it has no attack timings of its own, so a creature's tell is the wind-up of its own simulated strike, replicated like any other, and needs no separate cue. Creature strikes resolve against the same impact table, so a great creature that strikes stone is stopped and recoils unless its energy exceeds the stone's, and then the wall takes the blow through the building guide's damage path.
 
-Tools are strike definitions on items. A felling axe, a pick, and a builder's hammer sweep and resolve exactly as weapons do, against trees, rock nodes, and building pieces whose physical materials name their impact rows, and the gathering system reads the delivered energy of each impact to decide how much a blow takes from a trunk or a seam.
+Tools are strike definitions on items. A felling axe, a pick, and a builder's hammer sweep and resolve exactly as weapons do, against trees, rock nodes, and building pieces whose physical materials name their impact rows, and the gathering system reads the delivered energy of each impact to decide how far a blow cuts into a trunk or works a chunk loose from an outcrop, as [Gathering](Gathering.md) sets out.
+
+Tools have one exception to the impact table. Stone throws back nine tenths of a blow, enough that every good swing of a pick would stagger the miner. `ToolRecoilScale` therefore returns about a third, a starting value, for the right tool at its own work that is also hard enough for what it strikes, and 1 for every other weapon and pairing.
 
 ## 11. Open Implementation Questions
 
@@ -488,9 +501,13 @@ The first question for the prototype is how much drag a light weapon can allow b
 | A spear thrust, then a knife cut, land on an unguarded person. | The thrust pushes at 33 cm/s and staggers for half a second, breaking the run; the knife cut pushes less than 30 and does not. |
 | Delivered energy is swept from 0 to 600 J in one-joule steps for every material and region kind at three angles. | It never falls as the blow grows, including across the glance break. |
 | A spear thrust is aimed at the armpit of a mail wearer standing with the arms down. | The path reaches the gap volume within 2 cm of its first contact with the mail, so the blow resolves against the gambeson and flesh beneath; the same thrust at the outer chest stays on the mail. |
+| A pick works an outcrop, and a war hammer strikes a stone block with 142 joules. | The pick takes about a third of the recoil and the miner keeps working; the hammer's bearer is pushed back at about 46 cm/s and staggers. |
+| A player thrusts a spear looking level, down, and up, then swings an overhead blow looking down, and turns the view upward in the middle of a war hammer swing. | The point goes where the view points and the overhead blow tilts with it, stopping at the arc's pitch limits; server sweep, own view, and onlookers show the same tilt; the hammer follows the change only as fast as its drag cap. |
 | A war hammer misses and strikes a stone wall. | It stops dead; the attacker recoils and staggers, and the client shows the impact at once. |
 | A felling axe bites into a door. | It sticks and must be worked free with a further input and a stamina cost. |
 | A player on 150 ms latency lands a sword cut on a sidestepping opponent who was in the blade's path on the attacker's screen. | The server, rewinding the target to the attacker's view time, confirms the hit. |
+| A target reaches cover, and a blow from a player on a 300 ms connection arrives that was fair only on the attacker's screen. | The rewind stops at 250 ms and the blow misses. |
+| A player hosting the world and a joined player exchange blows. | The host's blows are judged against bodies as they stand, the joined player's against the rewound ones. |
 | A player holds the primary button with a sword. | Strikes follow one another as each completes, each taking its direction from the mouse or flowing from the last, until stamina no longer covers a strike. |
 | A player lets go of the primary button halfway through a greatsword swing. | The strike enters its stopping phase, pays the physical cost, and nothing new begins. |
 | A player taps the primary button with a war hammer. | The wind-up begins and stops almost at once; the stamina spent getting the head moving is lost. |

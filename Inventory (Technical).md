@@ -6,7 +6,7 @@ A technical design and implementation research guide based on the [Inventory spe
 
 This guide follows the same Unreal Engine 5.9 baseline as [Movement (Technical)](<Movement (Technical).md>) and [Health and Wounds (Technical)](<Health-and-wounds (Technical).md>), and it keeps their migration boundary: items, stacks, containers and the rules that move them are plain data and pure functions, specified independently of Unreal actors. Unreal supplies the replication of that data, the line trace behind an interaction, and the screen that shows it. Epic publishes no inventory system; the Gameplay Ability System and the replication tools document the parts used here, and the model below is this project's own. The values come from the companion prototype, which ran every operation on a dedicated server at 150 milliseconds of added latency. The code is an implementation sketch: it shows the shape of the data and the order of the logic, and every call needs validating against the engine version in use before it becomes production code.
 
-Two rules decide the whole design. Everything that changes what a body carries is judged by the server against its own stacks, and only readying and using an item are predicted on the client. Everything the client holds that points at an item points at it by a number the server allocated, never by the place it happens to sit.
+Two rules decide the whole design. Everything that changes what a body carries is judged by the server against its own stacks, and only readying, stowing and using an item are predicted on the client. Everything the client holds that points at an item points at it by a number the server allocated, never by the place it happens to sit.
 
 ---
 
@@ -68,7 +68,7 @@ struct FContainerInstance
 
 Because the contents belong to the container and the container to the item, the rules the specification states follow without extra code. A pack dropped on the ground keeps its contents, because the contents never belonged to the body. Taking a pack off removes its grid from the body's reach and leaves the stacks where they are. A pack with anything in it is never dropped, swapped for another or put into a chest from the screen, so a loaded pack cannot be emptied into the world by a dragging mistake.
 
-The sling is its own equipment place with one slot, separate from the pack, so a character carries a spear on the sling without a pack and takes the pack off without losing the spear. The belt provides a single pouch whose slot count is set by the belt's quality, and that pouch stands for everything at the hip, sheaths included. The belt row of the item table carries the count (four for a plain belt, more for better ones), and a character who changes belt keeps the stacks that still fit and finds the rest set on the ground beside them, in a bundle, never destroyed.
+The sling is its own equipment place with one slot, separate from the pack, so a character carries a spear on the sling without a pack and takes the pack off without losing the spear. The wing-rig likewise has an equipment place of its own beside the pack's and provides no container; its weight counts towards the burden, and the server refuses to open it while the burden is over half the carrying capacity. The belt provides a single pouch whose slot count is set by the belt's quality, and that pouch stands for everything at the hip, sheaths included. The belt row of the item table carries the count (four for a plain belt, more for better ones), and a character who changes belt keeps the stacks that still fit and finds the rest set on the ground beside them, in a bundle, never destroyed.
 
 ## 3. The Hand and the Hotbar Are References
 
@@ -120,7 +120,7 @@ The refusal comes back with its reason, so the screen can say why on release (se
 
 ## 5. Readying and Using Are Predicted
 
-Readying and using an item are the two operations the client begins before the server has answered, because they are what the player does in the middle of a fight and a delay of 150 milliseconds on a drawn weapon would be felt. The predicted ready reads only a snapshot taken at the moment it begins: the stack's number, the container it sits in and the time it will take, which is the base time of the container's reach class plus 0,15 seconds for every kilogram of the stack, as [Inventory](Inventory.md#reach-and-the-hotbar) sets out. The prediction never reads the live inventory again, so a rearrangement that lands while the ready is under way cannot change which item the player ends up holding.
+Readying, stowing and using an item are the operations the client begins before the server has answered, because they are what the player does in the middle of a fight and a delay of 150 milliseconds on a drawn weapon would be felt. The predicted ready reads only a snapshot taken at the moment it begins: the stack's number, the container it sits in and the time it will take, which is the base time of the container's reach class plus 0,15 seconds for every kilogram of the stack, as [Inventory](Inventory.md#reach-and-the-hotbar) sets out. The prediction never reads the live inventory again, so a rearrangement that lands while the ready is under way cannot change which item the player ends up holding.
 
 ```cpp
 struct FReadySnapshot
@@ -132,7 +132,11 @@ struct FReadySnapshot
 };
 ```
 
-The server runs the same ready from its own stacks. If the stack is no longer where the snapshot said, or is broken, or the hands cannot take it, the server refuses with a reason and the client's ready is cancelled and the hands return to guard. A ready is also refused while the character is knocked down, because a downed character can guard and nothing else, as [Actions](Actions.md#hands-items-and-readiness) states. Using an item, eating a bite, thrusting, binding a wound, is predicted the same way and corrected by the server's account of what the use cost. A broken item, one at zero condition, cannot be readied or used at all.
+The server runs the same ready from its own stacks. If the stack is no longer where the snapshot said, or is broken, or the hands cannot take it, the server refuses with a reason and the client's ready is cancelled and the hands return to guard. A ready is also refused while the character is knocked down, because a downed character can guard and nothing else, as [Actions](Actions.md#hands-items-and-readiness) states.
+
+Stowing is the same operation run back. It takes the time a ready from the stack's container would take now, moves no stack, and on completion clears the hand's reference; cancelled partway, the item stays in hand. A large item carried in the arms has no container to go back to and is put down instead.
+
+Using an item, eating a bite, thrusting, binding a wound, is predicted the same way and corrected by the server's account of what the use cost. A broken item, one at zero condition, cannot be readied or used at all.
 
 ## 6. Interaction: Reach, Sight and Time
 
@@ -188,6 +192,9 @@ Every number is an overridable default, in line with [Server Settings](Server-se
 | Ready time, belt pouch | 0,4 s | Plus 0,15 s per kilogram |
 | Ready time, sling | 1,0 s | A 2 kg spear: 1,30 s |
 | Ready time, pack | 3,0 s | A pack ration: 3,045 s |
+| Stow time | The item's ready time | Same container base and weight term |
+| Wing-rig mass | 6 kg | Its own equipment place |
+| Wing-rig load limit | 0,5 of carrying capacity | Above it the rig does not open |
 | Share of a condition loss taken off the maximum | 0,1 | |
 | Spear wear | 0,02 condition per joule delivered | About 65 thrusts to break |
 | Pick up an item, put down a log | 0,3 s | Within 2 m, clear line from the eyes |
@@ -210,6 +217,8 @@ A bandage from the belt pouch is readied in 0,415 seconds, which is the pouch ba
 | A search key is released at 1,0 s of a 2,0 s chest search. | Nothing opens; no window, no contents moved. |
 | A spear at 100 condition thrusts for 75 joules. | Condition falls by 1,5 and the maximum by 0,15. |
 | A broken spear is readied. | Refused with the broken reason. |
+| A 2 kg spear from the sling is stowed. | The hands are empty after 1,30 s; the spear is on the sling and its hotbar slot is unchanged. |
+| A character with a 40 kg capacity opens a wing-rig while carrying 21 kg, the rig included. | The rig does not open; at 20 kg or less it does. |
 | A 25 kg log is lifted by a character in the starting outfit (9,9 kg) wearing a breastplate (9 kg more). | The burden is 43,9 kg against 40, over the limit (1,10 of capacity): the sprint is lost and a jog remains. A character without the breastplate carries 34,9 kg and keeps the sprint. |
 
 ## 11. Further Reading

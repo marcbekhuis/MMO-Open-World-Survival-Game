@@ -40,17 +40,17 @@ Riding splits into what the rider asks for and what the creature does about it. 
 Rider's client                        Server (authoritative)                        Everyone
 --------------                        ----------------------                        --------
 Enhanced Input ─► FRiderIntent ──┬──► UMountComponent
- (Riding context)  (heading, gait, │      bond band ◄── UBondComponent
+ (Riding context)  (heading, reins,│      bond band ◄── UBondComponent
                     actions)       │      fear      ◄── awareness component (Taming 7.3)
                                    │      refusal check ── unwilling ─► tell, then refuse or bolt
                                    │           │
-                                   │      mount rule state (gait cap, drift, override) ── replicated
+                                   │      mount rule state (gait cap, drift, override) ── announced ahead
                                    ▼           ▼
-          Predicted move: steering solve + UMountMovementComponent (walking) ─► simulated proxies,
+          Predicted move: steering solve + ULocomotionMovementComponent (walking) ─► simulated proxies,
           (the same function runs on client and server)                          ghosts in neighbour regions
 ```
 
-One division of authority carries the design. What the creature decides from its own judgement — fear, refusal, bolting, the want it drifts toward — is decided only on the server and reaches the rider's client as replicated state. What follows deterministically from the intent and the ground — heading, gait speed, footing around a rock — runs inside the predicted move on both machines, so the reins answer at once, and the tells of section 6 give the server's decisions the lead time they need.
+One division of authority carries the design. What the creature decides from its own judgement — fear, refusal, bolting, the want it drifts toward — is decided only on the server and reaches the rider's client as replicated state, announced for a moment that still lies ahead (section 12.1). What follows deterministically from the intent and the ground — heading, gait speed, footing around a rock — runs inside the predicted move on both machines, so the reins answer at once.
 
 ## 2. Movement Baseline: Character Movement Now, Mover Later
 
@@ -66,7 +66,7 @@ Epic's [comparison of Mover and the Character Movement Component](https://dev.ep
 
 Mover suits this game in the long run. Its movement modes are modular and can be added from plugins at runtime, its layered moves persist across mode changes, and its plugin already ships walking, falling, swimming, and several flying modes, with navigation-driven movement through `UNavMoverComponent` ([Mover features and concepts](https://dev.epicgames.com/documentation/unreal-engine/mover-features-and-concepts-in-unreal-engine), [Mover API](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/Mover)). Mover is therefore the documented migration path, and the code is arranged so that switching touches only the integration layer.
 
-The boundary is the intent layer. Game rules never call the CMC. They read and write the rider's `FRiderIntent`, the mount's rule state held by `UMountComponent`, and a steering solve that turns the two into a desired velocity and facing for the step. A thin adapter, `UMountMovementComponent` today, consumes that result and moves the body. It derives from the shared `ULocomotionMovementComponent` of [Movement (Technical)](<Movement (Technical).md>), the CMC subclass every walking body uses, so a mount's gaits, stamina, momentum, ground, and noise are the same model a player's and a wild creature's are. The component exposes the rider's current intent through `GetCurrentRiderIntent()`, which is how the flight component reads the vertical fields. On the ground the rules produce an `FMountSteeringResult`; in the air `UFlightComponent` produces the [flight guide's](<Flight (Technical).md>) `FFlightStep`. `UMountMovementComponent` consumes both, and no game rule calls the CMC directly. Under Mover the same solve would feed a Mover input producer instead, and because Mover has no built-in input handling and no directly writable velocity, the adapter is exactly the part that changes.
+The boundary is the intent layer. Game rules never call the CMC. They read and write the rider's `FRiderIntent`, the mount's rule state held by `UMountComponent`, and a steering solve that turns the two into a desired velocity and facing for the step. The body is moved by the shared `ULocomotionMovementComponent` of [Movement (Technical)](<Movement (Technical).md>), the CMC subclass every walking body uses, so a mount's gaits, stamina, momentum, ground, and noise are the same model a player's and a wild creature's are. Riding needs no movement component of its own: a subclass would have to be chosen when the creature is made, long before anyone knows whether it will be ridden. Instead the shared component asks a driver, once in each move, what the body makes of the reins. `UMountComponent` is that driver on the ground, and `UFlightComponent` and the action slot plug in the same way. The component exposes the rider's current intent through `GetCurrentRiderIntent()`. On the ground the driver returns an `FMountSteeringResult`; in the air `UFlightComponent` produces the [flight guide's](<Flight (Technical).md>) `FFlightStep`. The shared component consumes both, and no game rule calls the CMC directly. Under Mover the same solve would feed a Mover input producer instead, and because Mover has no built-in input handling and no directly writable velocity, the component that consumes the result is exactly the part that changes.
 
 ```cpp
 // The only contract between riding rules and the movement backend.
@@ -77,6 +77,15 @@ struct FMountSteeringResult
     float   MaxAcceleration = 0.f;                   // from gait, load, and bond response
     uint8   CustomSubMode = 0;                       // 0 = ground; flight sub-modes owned by UFlightComponent
 };
+
+// Asked by the shared movement component during each move, on both machines.
+class ILocomotionDriver
+{
+public:
+    virtual FMountSteeringResult SolveMove(const FLocomotionState& Body, const FMountFloorInfo& Floor) const = 0;
+    virtual bool SolveFlight(const FRiderIntent& Intent, float DeltaTime, FFlightStep& Out) { return false; }   // UFlightComponent only
+    virtual void FinishFlightStep(const FFlightStep& Step, const FHitResult& Hit) {}
+};
 ```
 
 The switch is worth revisiting once Mover leaves Experimental and its networked rollback is proven at this game's entity counts. Flight is the likeliest trigger, because Mover's modular modes map naturally onto launch types and glide states.
@@ -85,7 +94,7 @@ The switch is worth revisiting once Mover leaves Experimental and its networked 
 
 ### 3.1 Two Pawns, One Controller
 
-A mount is a character in its own right: an `ACharacter` subclass with its own skeleton, capsule, and `UMountMovementComponent` (section 2.2), carrying a `UMountComponent` for riding rules and a `UBondComponent` for its bond. The rider is the player's ordinary character. While riding, the player's controller possesses the mount through [`AController::Possess`](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AController/Possess), which runs only on the server, so one controller drives one predicted movement component. The rider is attached to the mount's seat socket with its own movement disabled, and it keeps its health, inventory, equipment, hit detection, and animation: it is still the body that fights, aims, and dies.
+A mount is a character in its own right: an `ACharacter` subclass with its own skeleton, capsule, and the shared movement component (section 2.2), carrying a `UMountComponent` for riding rules and a `UBondComponent` for its bond. The rider is the player's ordinary character. While riding, the player's controller possesses the mount through [`AController::Possess`](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AController/Possess), which runs only on the server, so one controller drives one predicted movement component. The rider is attached to the mount's seat socket with its own movement disabled, and it keeps its health, inventory, equipment, hit detection, and animation: it is still the body that fights, aims, and dies.
 
 Possessing the mount rather than relaying input through the rider is a judgement, not a documented engine pattern. It keeps prediction on a single movement component instead of reconciling two predicted bodies locked together. Its cost is that the creature's AI controller is unpossessed for the ride, so the creature's behaviour must keep running without owning the pawn: while mounted it runs in a ridden mode that takes the rider's intent as its goal, and on dismount the server re-possesses the pawn with the creature's AI controller. How that AI is hosted so it survives the change of controller is owned by [Taming and Control (Technical)](<Taming-and-control (Technical).md>).
 
@@ -97,7 +106,7 @@ class UMountDefinition : public UPrimaryDataAsset
 public:
     UPROPERTY(EditAnywhere) bool bRideable = true;                     // false for companions
     UPROPERTY(EditAnywhere) FName SeatSocket = "Seat";
-    UPROPERTY(EditAnywhere) FGameplayTag TackFit;                       // Tack.Fit.Horse, Tack.Fit.Wolf, ...
+    UPROPERTY(EditAnywhere) FGameplayTag TackFit;                       // Tack.Fit.Horse, Tack.Fit.Buffalo, ...
     UPROPERTY(EditAnywhere) float StrengthKg = 400.f;                   // load it bears before overload; see below for flyers. A Large Buffalo is set to a horse's value times the reference road factor (7.4), the load of a one-horse cart
     UPROPERTY(EditAnywhere) float WadingDepthCm = 120.f;                // deeper water triggers the refusal check
     UPROPERTY(EditAnywhere) TObjectPtr<ULocomotionProfile> Locomotion;  // section 5; the shared body model
@@ -111,7 +120,7 @@ For flyers, `StrengthKg` governs what the mount carries on the ground, while the
 
 ### 3.2 Mounting and Dismounting
 
-Mounting is a server-validated transaction. The server checks that the creature is rideable — companions such as the [Four-Armed Monkey](Creatures/Four-armed-monkey.md) are not — that it wears a bridle, that the rider is within reach, and that the bond accepts this rider: the owner, a member of the owner's guild, or the current hirer of a hired horse. The guild test is the taming guide's `CanUseCreature` ([section 6.5](<Taming-and-control (Technical).md#65-guild-sharing-and-non-transferable-bonds>)), resolved at the moment of mounting, so a character with no guild passes only for their own bonds and a bond never changes hands outside a guild. It then attaches the rider at the seat socket using [skeletal mesh sockets](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine), disables the rider's movement, switches possession, and registers the pair as a transfer group (section 12.4).
+Mounting is a server-validated transaction. The server checks that the creature is rideable — companions such as the [Wolf](Creatures/Wolf.md) and the [Four-Armed Monkey](Creatures/Four-armed-monkey.md) are not — that there is headroom over the seat for the rider, that it wears a bridle, that the rider is within reach, and that the bond accepts this rider: the owner, a member of the owner's guild, or the current hirer of a hired horse. The guild test is the taming guide's `CanUseCreature` ([section 6.5](<Taming-and-control (Technical).md#65-guild-sharing-and-non-transferable-bonds>)), resolved at the moment of mounting, so a character with no guild passes only for their own bonds and a bond never changes hands outside a guild. It then attaches the rider at the seat socket using [skeletal mesh sockets](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine), disables the rider's movement, switches possession, and registers the pair as a transfer group (section 12.4).
 
 Dismounting reverses the order. The server finds a clear standing spot beside the mount, detaches the rider, restores its movement in walking or falling mode, re-possesses it, and hands the mount back to its AI under the last command it was given (section 11). Unhorsing (section 8.3) uses the same path without the search for a calm spot: the rider leaves with the mount's velocity plus an outward impulse and takes the fall.
 
@@ -123,7 +132,7 @@ A [Titan Turtle](Creatures/Titan-turtle.md) or a [Flying Leviathan](Creatures/Fl
 
 ### 4.1 The Intent Record
 
-`FRiderIntent` is everything a rider can ask. It is small enough to travel in every saved move, and flight reads its vertical fields rather than defining its own record.
+`FRiderIntent` is everything a rider can ask. It is small enough to travel in every saved move, and flight reads the same record rather than defining its own.
 
 ```cpp
 UENUM()
@@ -135,7 +144,10 @@ enum class ERiderAction : uint8
     None   = 0,
     Attack = 1 << 0,   // the mount attacks with its own body (section 8.2)
     Charge = 1 << 1,   // couched weapon, commit to a run at the target
-    Calm   = 1 << 2,   // settle a frightened or uneasy mount
+    Calm   = 1 << 2,   // held: settle a frightened or uneasy mount
+    Brake  = 1 << 3,   // held: rein in; from a halt, back up; in the air, come to a hover
+    Land   = 1 << 4,   // ask the flyer to come down where the rider looks
+    Manoeuvre = 1 << 5,// ask the flyer for an aerobatic manoeuvre
 };
 
 USTRUCT()
@@ -143,13 +155,19 @@ struct FRiderIntent
 {
     GENERATED_BODY()
 
-    uint16 DesiredYaw = 0;        // quantised heading, 65536 steps per turn
-    EGait  Gait = EGait::Walk;    // requested pace; the mount may cap it
-    int8   Climb = 0;             // -1 descend, 0 hold, +1 climb; read by UFlightComponent
-    bool   bDive = false;         // read by UFlightComponent
-    uint8  Actions = 0;           // ERiderAction bits, edge-triggered per move
+    uint16 DesiredYaw = 0;        // quantised heading from the view, 65536 steps per turn
+    int8   PathPitch = 0;         // slope of path the view asks for, whole degrees, -90..90; read in the air only
+    EGait  Gait = EGait::Walk;    // requested pace on the ground; the mount may cap it
+    bool   bRideOn = false;       // the reins drive; released, the mount slows or glides
+    int8   Climb = 0;             // -100..100, share of the species' strongest climb or descent
+    int8   Side = 0;              // side keys: sidestep on the ground, bank in the air
+    uint8  HelpShare = 255;       // the rider's mount-help setting, quantised; full by default
+    uint8  Actions = 0;           // ERiderAction bits; held or edge-triggered per move
+    uint8  ManoeuvreIndex = 0;    // which aerobatic manoeuvre; read with ERiderAction::Manoeuvre
 };
 ```
+
+The view steers. While the rider holds or has tapped the free-look key, `DesiredYaw` keeps the mount's last heading; on release the view eases back to it over 0,3 seconds and steers again only once it is there, so looking round never turns the mount. `bRideOn` carries the drive in both media. On the ground the mount rides on in the requested gait, and released it slows to a halt with part of its braking, while `Brake` uses all of it. In the air, ridden on it cruises, with the gallop it sprints, and let go it locks its wings and glides, so the pace there comes from the drive and not from a gait the species may not have. `PathPitch` sets the slope of the path, with a level band round the horizon that the flight component applies. A rider's climb and descent keys send only the two extremes and nought in `Climb`, and a creature flying itself sends anything between, so that it can settle on a height instead of hunting round it. There is no dive as an action. When the side keys bank a flyer the heading follows the mount, and the view goes round with it by the same angle, so the rider looks into the turn and flies straight on afterwards; with the view freed the keys steer while the rider looks about. The heading followed is the course over the ground while the flyer is ridden on and holding it, and the nose when it is let go, or a crosswind would keep it turning until it flew straight downwind.
 
 [Enhanced Input](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine) handles the change of controls. On mounting, the client adds a Riding mapping context through `UEnhancedInputLocalPlayerSubsystem::AddMappingContext` and removes the on-foot movement context; dismounting reverses it, and a flyer adds its flight context on top. Epic documents that when several contexts map the same Input Action, the context with the highest priority is used and the others are ignored; the riding and flight contexts are still authored not to overlap, and the exact rules for input consumed by more than one action are a prototyping item. Combat input stays on the rider's own context, because the rider holds the weapon.
 
@@ -168,15 +186,19 @@ FMountSteeringResult SolveSteering(const FRiderIntent& Intent, const FMountRuleS
     }
 
     // Gait, load, ground, slope, and stamina limits come from the shared body model.
-    const FLocomotionIntent Body{ static_cast<uint8>(FMath::Min(Intent.Gait, Rules.GaitCap)), false };
+    const EGait Asked = Intent.bRideOn ? FMath::Min(Intent.Gait, Rules.GaitCap) : EGait::Halt;
+    const FLocomotionIntent Body{ static_cast<uint8>(Asked), false };
     const FLocomotionStep Step = SolveLocomotion(Body, BodyState, Rules.Conditions, Floor.Ground,
                                                  *Def.Locomotion, GroundTable());
 
     float Yaw = DequantiseYaw(Intent.DesiredYaw);
     Yaw = BlendYaw(Yaw, Rules.DriftYaw, Rules.DriftWeight);  // a fraying bond drifts toward its own wants
     Yaw = AvoidSmallObstacles(Yaw, Probe);                   // stumps, sleeping dogs, rocks
+    Yaw = GoRoundFire(Yaw, Probe, Rules.Courage);            // at the distance courage sets (6.2)
+    Yaw = FollowEdge(Yaw, Probe);                            // a shallow approach runs along the drop
 
     float Speed = KeepToFirmGround(Step.MaxSpeedCmS, Probe); // checks at bog edges and soft ground
+    Speed = StopAtWalls(Speed, Probe);                       // lethal drops and beams count as walls
 
     FMountSteeringResult Out;
     Out.DesiredYaw = Yaw;
@@ -186,9 +208,29 @@ FMountSteeringResult SolveSteering(const FRiderIntent& Intent, const FMountRuleS
 }
 ```
 
-Bond strength reaches the solve through values the server sets from the bond band. `ResponseFactor` scales acceleration and turn rate, so a fraying bond answers the reins late without adding any network delay. The mount turns toward `DesiredYaw` under the shared turn model of [section 4.1 of the movement guide](<Movement (Technical).md#41-turning>), with its species' turn-in-place rate, radius, and speed factor, so a galloping horse runs wide and a rider cannot haul it round on the spot. `DriftYaw` and `DriftWeight` bend the heading toward what the creature wants at that moment — pasture, home, or away from what it fears — so a mount drifts before it ever disobeys. The probe is a short forward sweep against static geometry and nearby blocking actors. Static geometry agrees on both machines; a moving obstacle may cause a small correction, which is acceptable.
+Bond strength reaches the solve through values the server sets from the bond band. `ResponseFactor` scales acceleration and turn rate, so a fraying bond answers the reins late without adding any network delay. The mount turns toward `DesiredYaw` under the shared turn model of [section 4.1 of the movement guide](<Movement (Technical).md#41-turning>), with its species' turn-in-place rate, radius, and speed factor, so a galloping horse runs wide and a rider cannot haul it round on the spot. `DriftYaw` and `DriftWeight` bend the heading toward what the creature wants at that moment — pasture, home, or away from what it fears — so a mount drifts before it ever disobeys. The probe is a forward sweep against static geometry and nearby blocking actors. Static geometry agrees on both machines; a moving obstacle may cause a small correction, which is acceptable. It sweeps at the height of mount and rider together, so the mount stops before a beam that would strike its rider and goes round a tree whose boughs would. The collision capsule is left alone, because its size is not sent to other players and the feet, the wounds, and the blows are all measured from its centre. The wish of section 4.3 and the sidestep of `Side` enter the same solve.
 
-The steering solve never refuses. A cliff edge, water too deep, or a charge into something stronger is caught by the server's refusal check in section 6, which then sets an override that the following moves on both machines obey.
+The tell and the refusal belong to the server's check in section 6, which then sets an override that the following moves on both machines obey. The steering is the last line behind it: a drop that would kill the mount is a wall to the solve, on both machines and in the same move, so a lost packet or a slow server cannot cost the animal its life.
+
+### 4.3 The Wish
+
+Between the rider's orders and the mount's instincts lies the wish, what [A Mind Under the Saddle](Creature-riding.md#a-mind-under-the-saddle) describes: the mount's guess at what its rider is about. It is a pure function of the view, the reins, the mount's own state, and what is near, and it returns the likely wish and how sure the mount is of it.
+
+```cpp
+struct FRiderWish
+{
+    ERiderWish Kind = ERiderWish::None;   // the next step, a ford, a landing, a chase
+    FVector    Target = FVector::ZeroVector;
+    float      Sureness = 0.f;            // 0..1
+};
+
+FRiderWish ReadWish(const FRiderIntent& Intent, const FMountRuleState& Rules,
+                    const FLocomotionState& Body, const FMountSurroundings& Near);
+```
+
+A weak wish shows only in the body, in the turn of the head and the set of the ears. A stronger one shapes the path. A look the other way ends it at once, because the function reads the present view and keeps no commitment of its own. The species' cleverness, held with the rest of its [species data](<Taming-and-control (Technical).md#21-species-data>), sets which wishes a creature can recognise at all, from the next step to a whole purpose, and how many seconds ahead it looks. The bond sets how early it acts and how much it does, and the rider's `HelpShare` scales that down further. `HelpShare` is a client value carried with the intent, so both machines agree on it, and it touches neither a refusal nor the instinct to survive.
+
+The wish runs inside the predicted move, so everything it reads from the server sits in the replicated rule state. What only the server can choose, such as a [landing place](<Flight (Technical).md#43-landing>), is chosen there and announced ahead of time (section 12.1). A tired flyer seeking ground is a wish of its own, raised by its stamina rather than by its rider: it turns its head to likely ground and leans toward the best of it near their way, and the rider's request to land settles it.
 
 ## 5. Gaits, Stamina, and Ground
 
@@ -218,7 +260,7 @@ Each mount also carries a `Steadiness` value between 0 and 1, saved with its rec
 
 Fear itself is not owned here. It is a value between 0 and 1 on the creature's awareness component, which [Taming and Control (Technical) section 7.3](<Taming-and-control (Technical).md#73-perception-and-fear>) defines together with its stimuli (the scent of a large predator, fire, blood, lightning, loud or bright spells) and the custom senses that detect them. A creature is frightened by the same things whether it is ridden, grazing, or flying, so the awareness component keeps running in the saddle and riding only reads its fear value. Riding contributes two modifiers to it: the rider's `Calm` action and horsemanship, which make fear settle faster, and the mount's familiarity with a kind of spell, a small per-mount counter that rises with exposure and is saved with the mount, which reduces how much a spell's loudness frightens it, so a war mount that has stood beside battle-mages for a season barely flinches.
 
-What riding owns is what fear does to the ride. As fear rises, the server lowers `ResponseFactor` and turns `DriftYaw` away from the source, so a frightened mount grows harder to steer, and the tells of section 6.3 give the rider warning. Above the bolt threshold, a mount whose bond band is weak, or whose temperament sets `bBoltsRegardlessOfBand`, takes the bolt override.
+What riding owns is what fear does to the ride. As fear rises, the server lowers `ResponseFactor` and turns `DriftYaw` away from the source, so a frightened mount grows harder to steer, and the tells of section 6.3 give the rider warning. Above the bolt threshold, a mount whose bond band is weak, or whose temperament sets `bBoltsRegardlessOfBand`, takes the bolt override. The clock that runs down to the bolt stands still for as long as the fear is falling, so a rider who begins to calm at the first sign is not too late. `Calm` takes off half of the full fear range in a second, which outweighs a campfire or a pack of wolves but not a dragon.
 
 ### 6.2 The Refusal Check
 
@@ -229,7 +271,11 @@ EMountWillingness UMountComponent::EvaluateWillingness(const FDangerAssessment& 
 {
     const float Bond      = Bonds->GetNormalisedStrength();   // FBondRecord via UBondComponent, 0..1
     const float Fear      = Awareness->GetFear();             // owned by the awareness component, 0..1
-    const float Available = Temperament->BaseCourage * BondCourageCurve.Eval(Bond) * (1.f - Fear);
+    float Available       = Temperament->BaseCourage * BondCourageCurve.Eval(Bond) * (1.f - Fear);
+    if (bCalmHeld && !Danger.bAbsolute)                        // never into flames or over an edge
+    {
+        Available += CalmCourageShare * Temperament->BaseCourage * BondCourageCurve.Eval(1.f);
+    }
     const float Margin    = Available - Danger.RequiredCourage;
 
     if (Margin >= TellBand) { return EMountWillingness::Willing; }
@@ -238,11 +284,23 @@ EMountWillingness UMountComponent::EvaluateWillingness(const FDangerAssessment& 
 }
 ```
 
+`CalmCourageShare` is a fifth, the courage a steady hand lends a bonded mount while `Calm` is held. A horse with a bond of 0,7 then passes a campfire at 2 metres where by itself it keeps almost 4. The calming itself always shows, through the rider's hand on the neck, the ears, and the head, whether or not there is fear to lower.
+
+A fire is an obstacle to a ridden mount rather than a boundary. The courage it asks grows evenly from nothing at the rim of its light to more than any animal has beside the flames, and the steering bends the mount round it at the distance where that demand meets the courage available, keeping its gait and speed. It refuses only the way into the flames or a way with no room to pass. A ridden horse passes a campfire at 6,3 metres with a bond of 0,3, at 3,7 metres with 0,7, and at 1,7 metres with a full bond. The same scale sets the fear the fire causes in a ridden mount, in place of the two radii of [Taming and Control (Technical) section 7.3](<Taming-and-control (Technical).md#73-perception-and-fear>), or the horse would be frightened at a distance it had just accepted. Wild creatures keep their distance from the light as before.
+
 Horsemanship has no term in this calculation, because the specification is explicit that skill never overrides the animal. It acts in five other places: seat depth when a throw is tested (8.3), the rate at which `Calm` lowers fear, how early the tell begins (a practised rider widens `TellBand`, so the first ear flick comes sooner while the refusal point stays where the bond puts it), aim spread at speed (8.1), and the consistency of a charge (8.2).
 
 ### 6.3 From Tell to Refusal
 
-A refusal is a small state machine whose first state is the tell. When the check returns `Uneasy` or `Refusing`, the server replicates a tell cue — ears back, head up, a sidestep, a self-imposed slowing — and opens a tell window. Within it the rider can ease off, which withdraws the dangerous intent; calm the mount, which lowers fear and may restore willingness; or press on. If the rider presses on and the check still says `Refusing` when the window closes, the server applies a refusal override chosen by species and situation: stop dead, rear, or wheel away. The outcome is deterministic: the check carries no chance band, so the same press on the same animal always ends in the refusal, and the only variable is whether the rider reads the tell in time. A rear tests the rider's seat.
+A refusal is a small state machine whose first state is the tell. When the check returns `Uneasy` or `Refusing`, the server replicates a tell cue — ears back, head up, a sidestep, a self-imposed slowing — and opens a tell window. Within it the rider can ease off, which withdraws the dangerous intent; calm the mount, which lowers fear and may restore willingness; or press on. If the rider presses on and the check still says `Refusing` when the window closes, the server applies a refusal override chosen by species and situation. The outcome is deterministic: neither the check nor the choice carries a chance band, so the same press in the same place always gets the same answer, and the only variable is whether the rider reads the tell in time. A rear tests the rider's seat.
+
+| Situation at a drop | Answer of a horse |
+|---|---|
+| Leaning on the edge at up to 45 degrees | No refusal: it keeps its gait and runs along the edge, 2,5 metres from it |
+| Straight at the drop at a gallop | A hard stop that begins about 10 metres before the drop and ends 3 metres short |
+| Chased | It turns to the side with more room and follows the edge without losing much speed |
+
+A hard stop sheds speed faster than the reins can ask. The tell has to look far ahead. A horse at the gallop covers 13 metres a second, and the warning, the notice of the server's decision (section 12.1), and the stop add up, so the check must see an edge several tens of metres before the mount reaches it. Two rules close the gaps. A mount that has only its stopping distance left refuses at once, without a tell, and a mount standing at an edge holds its place even when the rider lets the reins go. Without them a start from a standstill near the edge, or a series of short presses, takes a horse over it.
 
 ```
 Willing ──danger rises──► Tell (window open) ──eased off or calmed──► Willing
@@ -251,13 +309,13 @@ Willing ──danger rises──► Tell (window open) ──eased off or calmed
 Fear past the bolt threshold on a weak band, or on a timid temperament ──► Bolt override ──► settles, or flees
 ```
 
-The tell window does double duty. It is the rider's moment to choose, and it is the network's lead time: the cue reaches the owning client before any override does, so the client is never surprised by a refusal it could not predict. Bolting replaces the rider's intent with the creature's flight from the source of its fear; whether the rider stays aboard is a seat test, and a mount that throws its rider runs on alone.
+The tell window is the rider's moment to choose, and it is followed by an override announced ahead (section 12.1), so the client is not surprised by a refusal it could not predict. Bolting replaces the rider's intent with the creature's flight from the source of its fear; whether the rider stays aboard is a seat test, and a mount that throws its rider runs on alone.
 
 ## 7. Tack, Load, and Care
 
 ### 7.1 Tack
 
-A mount's equipment is a fixed set of two tack slots, bridle and saddle. Each tack item carries a fit tag that must match the mount's `TackFit`, so a horse's saddle does not go on a wolf. The bridle is required to ride at all. The saddle slot holds one item of a family defined in [Saddles and Carriages](Saddles-and-carriages.md), so a mount wears one kind of saddle at a time:
+A mount's equipment is a fixed set of two tack slots, bridle and saddle. Each tack item carries a fit tag that must match the mount's `TackFit`, so a horse's saddle does not go on a buffalo. The bridle is required to ride at all. The saddle slot holds one item of a family defined in [Saddles and Carriages](Saddles-and-carriages.md), so a mount wears one kind of saddle at a time:
 
 ```cpp
 UENUM()
@@ -336,11 +394,13 @@ The attached rider attacks with their own weapon, and combat receives the seat's
 
 A charge is an explicit state. When the rider sets `Charge` with a couched weapon in a saddle whose `bAllowsCharge` is set, which means an armour saddle, the server runs the refusal check against the target, and a willing mount arms the charge. It resolves on the first contact at speed, giving combat an impact derived from the combined mass of mount and rider and their closing velocity, then disarms; it re-arms only after the mount has wheeled away and reached charging speed again. Horsemanship narrows the spread of that impact, which is what a cleaner charge means.
 
-`Attack` asks the creature to fight with its own body. Riding passes the intent and the target under the rider's aim to the creature's AI, which chooses and performs the species' attack — a wolf's lunge, a buffalo's trample, a dragon fighting as itself — as the taming guide defines it, behind the same refusal check.
+`Attack` asks the creature to fight with its own body. Riding passes the intent and the target under the rider's aim to the creature's AI, which chooses and performs the species' attack — a horse's kick, a buffalo's trample, a dragon fighting as itself — as the taming guide defines it, behind the same refusal check.
 
 ### 8.3 Unhorsing
 
-Every event that can throw a rider runs one seat test: a heavy blow to the rider, a hit to the mount, a rear, a bad stumble, a bolt. The event supplies a throw force, and the seat resists with the saddle's seat value plus horsemanship. If the throw wins, the server dismounts the rider through the unhorsing path in 3.2 and the fall is resolved by the normal falling rules. The riderless mount reverts to its AI, still carrying its fear.
+Every event that can throw a rider runs one seat test: a heavy blow to the rider, a hit to the mount, a rear, a bad stumble, a bolt. The event supplies a throw force, and the seat resists with the saddle's seat value plus horsemanship. If the throw wins, the server dismounts the rider through the unhorsing path in 3.2 and the fall is resolved by the normal falling rules. The thrown rider keeps the mount's speed, and a rearing mount finishes its rear before it runs. The riderless mount reverts to its AI, still carrying its fear.
+
+A bare back is measured as a seat of its own, and it is what makes a saddle worth having. A rear counts for a little more than a bare back holds and always throws the rider. So do a blow that would push them at more than 2,5 metres a second, a stumble at more than 10 metres a second, and a wound that costs the mount more than a quarter of its health. The start of a bolt does not.
 
 ## 9. When the Rider Falls or Leaves
 
@@ -384,7 +444,7 @@ A return is a server transaction at a stable's hand-in point. The server confirm
 
 ## 11. Calling and Leaving a Mount
 
-A dismounted mount runs its AI under the rider's last command — stand, wait, or follow at a distance — which persists as the taming guide's `ECreatureActivity` (Resting or Following). The whistle is a server request with the specification's three gates: the mount must be within earshot, a tuning radius around the whistler; its bond band must be high enough to answer; and a path must exist, tested with a navigation query from the mount to the whistler. Only a found path brings the mount, so an animal penned behind stable walls or a kilometre away stays where it is.
+A dismounted mount runs its AI under the rider's last command — stand, wait, or follow at a distance — which persists as the taming guide's `ECreatureActivity` (Resting or Following). The whistle is a server request with the specification's three gates: the mount must be within earshot, a tuning radius around the whistler with a reference value of 250 metres; its bond band must be high enough to answer; and a path must exist, tested with a navigation query from the mount to the whistler. Only a found path brings the mount, so an animal penned behind stable walls or a kilometre away stays where it is.
 
 The whistle's path query runs against the navigation mesh for the mount's body size class. Which classes exist, how each maps to a navmesh agent, and the decision for colossal creatures are owned by [Taming and Control (Technical) section 7.5](<Taming-and-control (Technical).md#75-navigation-by-body-size>). Flyers' pathing belongs to the flight guide.
 
@@ -392,9 +452,24 @@ The whistle's path query runs against the navigation mesh for the mount's body s
 
 ### 12.1 Predicting the Ridden Creature
 
-The owning client predicts the mount through the saved moves of `UMountMovementComponent`, following Epic's [networked movement guide](https://dev.epicgames.com/documentation/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine). Each move carries the `FRiderIntent` in a subclass of `FCharacterNetworkMoveData`, filled and serialised through its overrides and registered with `SetNetworkMoveDataContainer`. The predicted state that must agree — stamina, fatigue, the winded flag, the current gait — lives in a subclass of `FSavedMove_Character` so it is saved and replayed with each move, and an extended move response returns it with every correction. The body-model part of that state, and the move data and response that carry it, are the shared ones of [section 7 of the movement guide](<Movement (Technical).md#7-players-prediction-and-correction>); the riding subclasses extend them with the rider's intent and the mount's fatigue.
+The owning client predicts the mount through the saved moves of the shared movement component, following Epic's [networked movement guide](https://dev.epicgames.com/documentation/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine). Each move carries the `FRiderIntent` in a subclass of `FCharacterNetworkMoveData`, filled and serialised through its overrides and registered with `SetNetworkMoveDataContainer`. The predicted state that must agree — stamina, fatigue, the winded flag, the current gait — lives in a subclass of `FSavedMove_Character` so it is saved and replayed with each move, and an extended move response returns it with every correction. The saved move, move data, and response are the shared ones of [section 7 of the movement guide](<Movement (Technical).md#7-players-prediction-and-correction>), which carry the driver's part, the rider's intent and the mount's fatigue, alongside the body model's state.
 
-Server-decided rule state — gait caps from injury, load, and ground, `ResponseFactor`, drift, fear, the tell cue, and any override — is not predicted. It replicates to the owning client as a compact struct stamped with the server move time at which it took effect, and the steering solve reads the value in force for each move it replays. Because the client replays saved moves after a correction, every value the solve reads must be in the saved move or stamped to a move time; a value read from "now" would replay wrongly. Mispredictions are confined to the moves between a server decision and its arrival, and the tell window makes the first of those decisions a cue rather than a change of course.
+Server-decided rule state — gait caps from injury, load, and ground, `ResponseFactor`, drift, fear, the tell cue, and any override — is not predicted. A stamp of when the server took a decision is no use, because the rider's machine has already run on without it, and every decision would cost a correction. The server therefore schedules each one for a move time that still lies ahead, and both machines begin it at that move.
+
+```cpp
+USTRUCT()
+struct FScheduledDecision
+{
+    GENERATED_BODY()
+
+    double ApplyAtMoveTime = 0.0;    // still ahead of the client when the notice arrives
+    uint8  Kind = 0;                 // override, drift, gait cap, response, landing
+    FVector_NetQuantize Target;      // source to flee, edge to follow, landing spot
+    float  Value = 0.f;              // cap, factor, or weight
+};
+```
+
+The lead, counted from the last move the server has processed, has to exceed a full round trip. At a simulated delay of 150 milliseconds, a true round trip of 176 to 194, refusals at a cliff edge reached the rider 100 to 190 milliseconds before they began and caused no correction; with no notice, each arrived 150 to 180 milliseconds late and was corrected. Overrides, drift, slower answers, and [landings](<Flight (Technical).md#43-landing>) all use the same schedule. Because the client replays saved moves after a correction, every value the solve reads must be in the saved move or tied to a move time; a value read from "now" would replay wrongly. A refusal with only the stopping distance left skips the tell and not the notice; the steering's own wall covers the moments in between.
 
 ### 12.2 Other Players and Relevance
 
@@ -435,7 +510,9 @@ Fear, the tell state, and overrides are left out on purpose: they are momentary,
 
 ## 13. Presentation in First Person
 
-The rider learns about the mount from what sits in front of them, so the head, ears, and neck are driven by replicated rule state as additive animation layers: the tell cue pins or flicks the ears and lifts the head, fear tightens the neck, and the stamina band sets the breathing loop and its loudness. A stumble, a rear, or a gait change reaches the view as a camera impulse scaled by the event, always within the motion comfort options of [Accessibility](Accessibility.md); Epic documents no camera-comfort settings, so those options are the game's own.
+The rider learns about the mount from what sits in front of them, so the head, ears, and neck are driven by replicated rule state as additive animation layers: the tell cue moves the ears and lifts the head, fear tightens the neck, and the stamina band sets the breathing loop and its loudness. A stumble, a rear, or a gait change reaches the view as a camera impulse scaled by the event, always within the motion comfort options of [Accessibility](Accessibility.md); Epic documents no camera-comfort settings, so those options are the game's own.
+
+The poses are designed for the rider's eyes before anyone else's. A neck raised far draws the head in under the eyes, where it hides the ears and tells nothing, so the neck rises by less than 20 degrees and the nose stays down. The ears carry the message: up at ease, forward when something is about, folded back with unease, gone behind the mane in a refusal, and flat out to the sides in panic.
 
 The rider uses Unreal's [first-person rendering](https://dev.epicgames.com/documentation/unreal-engine/first-person-rendering): the rider's arms and weapon use the First Person primitive type with the camera's First Person Field of View and First Person Scale, and the World Space Representation is the body others see in the saddle. Its advanced features, such as self-shadowing and the shadows of the world-space body, need first-person pixels marked in the GBuffer and do not work with the mobile or forward renderers, which makes a deferred PC renderer a requirement of the riding view.
 
@@ -446,9 +523,9 @@ Quadruped locomotion has no Epic reference. [Motion Matching](https://dev.epicga
 | Scenario | Expected outcome |
 |---|---|
 | A rider on 150 ms latency canters a well-bonded horse through forest. | Turns and gait changes answer immediately, with no visible corrections on static terrain. |
-| The same rider gallops at a cliff edge and presses on. | The tell plays first; the stop or wheel away follows without a rubber-band snap. |
+| The same rider gallops at a cliff edge and presses on. | The tell plays first; the announced stop follows without a correction. |
 | A horse is galloped to exhaustion, then a correction is forced. | It drops to a walk and cannot be pushed faster until stamina recovers, identically on client and server. |
-| A well-bonded and a weakly bonded wolf are each sent at a shield wall. | The first charges; the second tells and, if pressed, refuses. |
+| A well-bonded and a weakly bonded war horse are each sent at a shield wall. | The first charges; the second tells and, if pressed, refuses. |
 | Lightning strikes beside a weakly bonded mount. | It bolts, rider input is ignored on both machines, and a thrown rider lands in falling mode. |
 | A green pack horse and a seasoned war horse each lose their rider in the same fight. | The green horse panics for longer and sheds packs along its flight; the war horse seldom panics and keeps its packs. |
 | A rider dies while a region handoff is being prepared. | The membership version changes, the transfer revalidates, and mount and corpse each end with exactly one owner and the packs intact. |
@@ -458,6 +535,9 @@ Quadruped locomotion has no Epic reference. [Motion Matching](https://dev.epicga
 | A rider presses past the tell at a cliff edge on the same horse several times over. | The refusal follows every time the window closes; no press succeeds by chance. |
 | A hire expires while the horse is a day from any stable, is extended at the next, then is kept past the paid span and grace. | The extension adds to the paid span without a return; only the final case flags theft. |
 | A strongly bonded mount's rider dies while the owner has no qualifying shelter. | The mount guards the body until the recovery window closes, then stands as an unsheltered mount. |
+| A rider canters past a campfire on horses bonded at 0,3, 0,7, and 1,0, then holds `Calm` on the second. | Each bends round without slowing, nearer as the bond grows; `Calm` takes the second closer, never into the flames. |
+| A horse follows a ridge with the view turned slightly toward the drop. | It runs along the edge at its gait, with no refusal. |
+| A rider with the mount's help turned down presses a horse at a cliff. | The horse guesses less for them and refuses exactly as before. |
 | A four-horse storage carriage is driven onto a road, then bog, with one timid horse in the team. | The load is drawn at a road factor on the road and at 1 on bog, where it stops; the timid horse's tell is the whole team's, and the press-on refusal stops all four. |
 | A hired horse is frightened past its bolt threshold on its fixed `Stable` bond. | It bolts, because its timid temperament sets `bBoltsRegardlessOfBand`; a hired horse never fails to bolt for want of a weak band. |
 | A guildmate of a mount's owner seats it, a former member tries to, and a stranger offers to buy it. | The first mounts, the second is refused, and no transaction moves the bond. |

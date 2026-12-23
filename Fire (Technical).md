@@ -62,7 +62,8 @@ public:
     UPROPERTY(EditAnywhere) float IgnitionThreshold = 1.f;    // heat needed to catch, scaled up by wetness
     UPROPERTY(EditAnywhere) float BurnSeconds = 30.f;         // at full intensity, before the fuel is spent
     UPROPERTY(EditAnywhere) float SpreadChance = 0.3f;        // per neighbour per tick, before wind, slope, and dryness
-    UPROPERTY(EditAnywhere) float HeatPerSecond = 1.f;        // what a body standing in it receives
+    UPROPERTY(EditAnywhere) float StandingHealthPerS = 4.f;   // health a second on bare skin while standing in it, section 4.1
+    UPROPERTY(EditAnywhere) float OnBodyHealthPerS = 4.f;     // ... while it burns on the body
     UPROPERTY(EditAnywhere) bool bClinging = false;           // sticks to what it hits; water only weakens it (section 4)
     UPROPERTY(EditAnywhere) float SoakDosePerM2 = 0.f;        // clinging only: water needed to put out one square metre
 };
@@ -105,7 +106,7 @@ struct FBurningPatch
 };
 ```
 
-A patch on the ground or a building piece ignites the cell or piece beneath it; a patch attached to a body or an item moves with it. Liquid on a slope runs: a patch whose surface is steeper than a reference of 15 degrees spawns a smaller patch a few metres downhill every second, until it reaches flatter ground or its fuel is spent, so dragon fire collects in ditches and gullies.
+A patch on the ground or a building piece ignites the cell or piece beneath it; a patch attached to a body or an item moves with it. Liquid on a slope runs: a patch whose surface is steeper than a reference of 15 degrees spawns a smaller patch a few metres downhill every second, until it reaches flatter ground or its fuel is spent, so dragon fire collects in ditches and gullies. This running is exempt from the sight rule of section 3.3 and carries the liquid where the dragon cannot see.
 
 ### 2.4 Exposed Flames
 
@@ -128,24 +129,44 @@ struct FFireProfile
     UPROPERTY(EditAnywhere) float MistLifeS = 2.5f;
     UPROPERTY(EditAnywhere) float LiquidSpeedMs = 30.f;
     UPROPERTY(EditAnywhere) float GlobsPerSecond = 12.f;
-    UPROPERTY(EditAnywhere) float CurlM = 1.5f;             // how far flame spreads past an edge it strikes
+    UPROPERTY(EditAnywhere) float CurlM = 1.5f;             // drawing only: how far clients draw flame past an edge it strikes
+    UPROPERTY(EditAnywhere) float MistHealthPerS = 20.f;    // bare skin in the mist, section 4.1
+    UPROPERTY(EditAnywhere) FVector MouthOnGroundCm;        // measured mouth point in body space, standing
+    UPROPERTY(EditAnywhere) FVector MouthInFlightCm;        // ... and flying
     UPROPERTY(EditAnywhere) const UFuelDefinition* Liquid;  // DragonLiquid
 };
 ```
 
+A dedicated server animates no skeleton, so it cannot ask where the head is. Each species carries a mouth point, the average place of the mouth over its fire-breathing animations, measured once on the ground and once in flight. That point is the one that counts: the server throws the fire from it and judges harm from it, while clients draw the flame from the mouth they see. So that the two agree, clients turn the neck and head onto the server's aim over whatever animation plays while the jet pours, and breath animations are authored to keep the mouth within about a metre of the point. An animation that strays further shows its error at the edge of cover: in tests with the head held on the aim, a ground breath animation still carried the mouth up to 2,1 metres from the point on a [Royal Dragon](Creatures/Royal-dragon.md) and 5,3 metres on a [Highland Dragon](Creatures/Highland-dragon.md).
+
+One set of values serves every height. The mist keeps the dragon's own velocity and flies on past whoever stands below a pass, so the harm of a pass comes almost wholly from the liquid that lands on them, and a low pass is far deadlier than a high one. In tests a Royal Dragon passing at 40 metres a second cost an unarmoured person in its line 56 to 58 health from 6 metres up and 4 from 10 metres. This is intended, as a rule a player can read from the ground.
+
 ### 3.2 The Mist
 
-Every server tick of the jet sweeps a cone from the mouth along the aim, out to `ReachM × MistReachFraction`, with a capsule sweep against the world. Where the sweep is unobstructed it leaves mist volumes: spheres that live for `MistLifeS`, are advected by `SampleWithSources` from [Wind (Technical)](<Wind (Technical).md#22-who-samples-what>), and ignite and burn whatever overlaps them while they last. A volume never passes through blocking geometry; where the sweep strikes a surface, the server traces outward along that surface, and over its edge, up to `CurlM`, and mist volumes spread only along those traces. That is the whole of the rule that lets fire roll along a ceiling and lick over a wall top while a character pressed behind the wall stays clear: damage to a body requires the body to overlap a mist volume, and no volume reaches further past an edge than `CurlM`.
+Every server tick of the jet sweeps a cone from the mouth point along the aim, out to `ReachM × MistReachFraction`, with a capsule sweep against the world. Where the sweep is unobstructed it leaves mist volumes: spheres that live for `MistLifeS`, are advected by `SampleWithSources` from [Wind (Technical)](<Wind (Technical).md#22-who-samples-what>), and ignite and burn whatever overlaps them while they last, provided a straight line runs to it from the mouth point as it stood when that volume left it. Each volume keeps that point and traces from it, so nothing behind a wall is harmed or set alight, and nothing beside the dragon or beneath it either, unless the wind carries the mist back there in the mouth's sight. The server has no curl: flame rolling along a ceiling or licking over a wall top is drawn by clients alone (section 7.2).
 
 ### 3.3 The Liquid
 
-The same jet throws `GlobsPerSecond` server globs, each a point projectile launched at `LiquidSpeedMs` along the aim plus the dragon's own velocity, falling under gravity and drifting with the wind sample, and traced each tick. A glob that strikes the world creates or grows a burning patch at the hit point, with a splash of smaller patches within a metre or two on the struck face. A glob that strikes a character or creature creates a patch attached to the body region it hit, using the region resolution of [Health and Wounds (Technical)](<Health-and-wounds (Technical).md>); one that strikes a held shield or worn cloak attaches to that item instead. A glob that lands in water is spent at once.
+The same jet throws `GlobsPerSecond` server globs, each a point projectile launched from the mouth point at `LiquidSpeedMs` along the aim plus the dragon's own velocity, falling under gravity and drifting with the wind sample, and traced each tick. A glob that strikes the world creates or grows a burning patch at the hit point, with a splash of smaller patches within a metre or two on the struck face. A glob that strikes a character or creature creates a patch attached to the body region it hit, using the region resolution of [Health and Wounds (Technical)](<Health-and-wounds (Technical).md>); one that strikes a held shield or worn cloak attaches to that item instead. A glob that lands in water is spent at once.
+
+A glob falls on an arc and would otherwise drop behind the very wall that stopped the mist, so each remembers the mouth point it left from. One that lands where that point cannot see is spent without a patch, and a puddle and its splashes spread only over surfaces the point can see, stopping at the edge of a wall's shelter. Only liquid running downhill (section 2.3) goes beyond it.
+
+The liquid needs no grass to hold a line. Where a [Highland Dragon](Creatures/Highland-dragon.md) lays flame across snow, rock, or wet grass that will not burn, the puddles alone are the barrier: in a test one pass left about 400 metres of them with no gap wider than 6 metres, burning for about 30 seconds.
 
 ## 4. Burning and Putting Out
 
 ### 4.1 Bodies and Items
 
-A burning body takes `Burn` damage events at its burning region every second, at the fuel's `HeatPerSecond`, which becomes the burn wounds of [Health and Wounds](Health-and-wounds.md). Ordinary flames on a body go out by themselves after a few seconds, or at once when the character rolls on the ground, a movement action that drops them prone and costs stamina. A clinging patch on a body ignores rolling on grass or rock and goes out under the water and smothering rules below. A burning item loses durability every second through the rules of [Crafting](Crafting.md); dropping or unequipping it takes the patch off the body with it, and an item whose durability reaches zero is destroyed.
+A burning body takes at most one `Burn` damage event a second, at the rate and on the region of the hottest fire touching it; other fires add nothing. The rates are health a second on bare skin, against a healthy person's 100:
+
+| Fire | Health a second |
+|---|---|
+| Dragon mist | 20 |
+| Standing in a puddle of dragon liquid | 8 |
+| Dragon liquid clinging to the body | 5 |
+| Ordinary flames | 4 |
+
+Harm by the second means no fire kills in its first moment. A single splash left to burn costs about 40 health, which is intended, since soaking and smothering are the answer. Worn armour takes a share, a value of each material still to be tuned: in tests leather let through about five sixths of what bare skin took in the same jet, and plate about two fifths. The burn wound grows with what one bout of fire has cost, under the rule for harm that comes by the second in [Health and Wounds (Technical)](<Health-and-wounds (Technical).md#41-harm-by-the-second>). Ordinary flames on a body go out by themselves after a few seconds, or at once when the character rolls on the ground, a movement action that drops them prone and costs stamina. A clinging patch on a body ignores rolling on grass or rock and goes out under the water and smothering rules below. A burning item loses durability every second through the rules of [Crafting](Crafting.md); dropping or unequipping it takes the patch off the body with it, and an item whose durability reaches zero is destroyed.
 
 ### 4.2 Water and Smothering
 
@@ -204,7 +225,7 @@ Fire is drawn in three tiers chosen by distance and by each client's frame budge
 
 ### 7.2 The Dragon's Jet
 
-Each client builds the jet from the replicated jet record. The mist is a dense stream of large flipbook sprites, emitted along the aim, expanding into the cone, and pushed by the wind volume of [Wind (Technical)](<Wind (Technical).md#51-the-wind-volume>), so it billows and drifts as the server's volumes do. The liquid is a ribbon for the stream and droplet particles for its edges, colliding with the depth buffer, with a splash system at each impact. Where the stream meets a surface, the client runs its own cosmetic traces along the surface and over its edge, mirroring the server's curl rule, and spawns rolling sheet-flame flipbooks along them, which is what the player sees as fire pouring along a ceiling and spilling out of a window. Those traces affect nothing; the patches that appear where the fire stays are the server's.
+Each client builds the jet from the replicated jet record. The mist is a dense stream of large flipbook sprites, emitted along the aim, expanding into the cone, and pushed by the wind volume of [Wind (Technical)](<Wind (Technical).md#51-the-wind-volume>), so it billows and drifts as the server's volumes do. The liquid is a ribbon for the stream and droplet particles for its edges, colliding with the depth buffer, with a splash system at each impact. Where the stream meets a surface, the client runs its own cosmetic traces along the surface and over its edge, up to `CurlM`, and spawns rolling sheet-flame flipbooks along them, which is what the player sees as fire pouring along a ceiling and spilling out of a window. Those traces affect nothing and harm nobody; the patches that appear where the fire stays are the server's.
 
 The jet carries a shadow-casting light while it pours, under the light budget of [Art Direction (Technical)](<Art-direction (Technical).md#2-light-from-fire-and-magic>). On clients with the highest scalability setting, a single pooled [Niagara Fluids](https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-fluids-in-unreal-engine) gas simulation may run for the duration of one jet within about 30 metres of the camera, adding the roll of real fluid where the jet meets a wall. It is optional polish, off by default, behind the GPU crash warning Epic gives for the plugin, and no rule or other tier depends on it.
 
@@ -230,8 +251,9 @@ Prototyping should demonstrate each of the following before the system is consid
 |---|---|
 | A line of fire laid across dry grass in late summer, then the same line after rain, both with a steady wind | The dry line becomes a front running downwind and uphill, jumping a road on sparks; the wet line creeps and dies |
 | A forest floor fire through a stand of trees | The trees blacken and stay standing; the cells are scorched, cannot burn again, and green after their regrow day, also across a server restart |
-| A Royal Dragon pours its jet into a timber hall's open doorway | Mist fills the room and rolls out of the windows; liquid patches stick to the walls and keep burning after the jet ends |
-| The same jet against a player pressed tight behind a stone wall, and against one at the lip of an overhang | The first takes no damage while flame curls over the wall top; the second burns |
+| A Royal Dragon pours its jet into a timber hall's open doorway | Flame is drawn filling the room and rolling out of the windows; what the mouth point sees through the door is burned and takes liquid patches that keep burning after the jet ends; a body round a corner inside is unharmed until the fire that caught spreads to it |
+| The same jet against a player pressed tight behind a stone wall, one 2 metres to the side of the jet's line behind a wall 3 metres wide, and one at the lip of an overhang | The first two take no damage while flame curls over the wall top and no puddle reaches past the wall's end; the third burns |
+| A person with bare skin stands in mist and a puddle at once, then steps out with liquid clinging | 20 health a second, then 5; the rates never add; the burn wound grows with the bout's total |
 | Liquid fire lands on a warrior's shield and on a second warrior's cloak | The shield is dropped and the fire goes with it; the cloak is torn off; a third who keeps a burning shield takes burns until wading into a river |
 | A clinging patch hit with a splash, a full bucket, and a handful of sand | The splash shortens its burn; the bucket puts out a small patch and only weakens a large one; the sand smothers it |
 | A dragon lands beside a burning building with torches nearby | The torches go out, the fire flares and spreads faster; its mist drifts with the downwash |

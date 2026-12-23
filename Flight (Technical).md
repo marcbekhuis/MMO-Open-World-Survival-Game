@@ -55,7 +55,7 @@ Rider input ─► FRiderIntent ──saved move──► UMountComponent ──
                                                  breath turn-down, raid climb (taming doc)
 ```
 
-Everything that decides an outcome runs on the server. The owning client predicts its own mount's movement through the saved-move path, using the same wind field and the same energy model, and accepts corrections when the server's creature AI or a refusal changes what happened. Every other client sees a simulated proxy.
+Everything that decides an outcome runs on the server. The owning client predicts its own mount's movement through the saved-move path, using the same wind field and the same energy model. Decisions that only the server can take, such as a refusal or a landing place, are announced for a move that still lies ahead, as [Creature Riding (Technical)](<Creature-riding (Technical).md#121-predicting-the-ridden-creature>) sets out, so both machines begin them together. Every other client sees a simulated proxy.
 
 ## 2. Data Model
 
@@ -89,17 +89,25 @@ public:
     UPROPERTY(EditAnywhere) ELaunchType NativeLaunch = ELaunchType::RunUp;
     UPROPERTY(EditAnywhere) float EmptyMassKg = 400.f;
     UPROPERTY(EditAnywhere) float MaxTakeoffMassKg = 520.f;       // above this it refuses to launch
-    UPROPERTY(EditAnywhere) float ThrustToWeightEmpty = 1.2f;     // >= 1 lifts from a standstill
+    UPROPERTY(EditAnywhere) float ThrustToWeightEmpty = 1.2f;     // static; >= 1 lifts from a standstill, and see section 4.1
     UPROPERTY(EditAnywhere) float TakeoffAirspeedEmpty = 14.f;    // m/s; scales with sqrt(mass ratio)
     UPROPERTY(EditAnywhere) float GroundAcceleration = 4.f;       // m/s^2 during a run-up
     UPROPERTY(EditAnywhere) float WingspanM = 12.f;
     UPROPERTY(EditAnywhere) float BestGlideRatio = 12.f;
     UPROPERTY(EditAnywhere) float StallSpeed = 9.f;
-    UPROPERTY(EditAnywhere) float DiveTerminalSpeed = 60.f;
+    UPROPERTY(EditAnywhere) float CuppedGlideRatio = 1.4f;        // wings cupped against the air: a descent of about 35 degrees
+    UPROPERTY(EditAnywhere) float DiveTerminalSpeed = 60.f;       // wings folded
+    UPROPERTY(EditAnywhere) float RollRateDegS = 60.f;
     UPROPERTY(EditAnywhere) float ComfortLoadFactor = 2.5f;       // pull-out g the wings take cleanly
     UPROPERTY(EditAnywhere) float MaxLoadFactor = 4.f;            // the instinctive, braking pull-out
-    UPROPERTY(EditAnywhere) float ClimbCostPerMetre = 0.2f;       // costs go to the riding layer's stamina pool
+    UPROPERTY(EditAnywhere) float OverloadDrag = 1.f;             // extra drag for each g above comfort, at any speed
+    UPROPERTY(EditAnywhere) float WingStrainLimit = 10.f;         // reaching it wounds the wing (section 5.2)
+    UPROPERTY(EditAnywhere) float FlapCostPerSecond = 3.f;        // at full wing power; costs go to the riding layer's stamina pool
+    UPROPERTY(EditAnywhere) float HoverCostPerSecond = 1.f;       // added while the beat alone holds the body up
     UPROPERTY(EditAnywhere) float StandingLaunchCost = 25.f;
+    UPROPERTY(EditAnywhere) float MaxTouchdownSinkMs = 2.f;       // speed into the ground, never speed along it
+    UPROPERTY(EditAnywhere) float InstinctClearanceSpans = 0.5f;  // free air kept under the wings, in wingspans
+    UPROPERTY(EditAnywhere) TArray<TObjectPtr<UFlightManoeuvre>> Manoeuvres;   // section 5.4
     UPROPERTY(EditAnywhere) float CeilingAltitudeM = 4500.f;      // above the world datum
     UPROPERTY(EditAnywhere) uint8 StormTolerance = 0;             // highest weather severity band it flies in
     UPROPERTY(EditAnywhere) FBreathProfile Breath;
@@ -116,12 +124,12 @@ Flight state is short-lived and is not written to the world database; only the l
 enum class EFlightSubMode : uint8
 {
     None,            // not flying: walking (including a run-up and a roll-out) or falling
-    StandingLaunch,  // scripted vertical climb out of a standstill
+    StandingLaunch,  // vertical climb out of a standstill on static thrust
     Powered,         // wingbeats: level, climb, cruise, sprint
-    Glide,           // wings locked, height and speed traded for distance
-    Dive,            // wings folded
-    PullOut,         // curving out of a dive at a commanded load factor
-    Settle,          // final approach; hands back to walking on touchdown
+    Glide,           // no wingbeat: height traded for speed and distance, wings anywhere from spread to folded
+    Hover,           // held up by the beat alone
+    Settle,          // final approach and flare; hands back to walking on touchdown
+    Manoeuvre,       // an aerobatic programme (section 5.4)
     ManaDrift,       // mana-borne cruise and hover
     ManaSurge,       // mana-borne burst
     RigGlide         // a character on a wing-rig
@@ -130,12 +138,16 @@ enum class EFlightSubMode : uint8
 struct FFlightState
 {
     EFlightSubMode SubMode = EFlightSubMode::None;
-    float PullOutLoadFactor = 0.f;    // commanded g during PullOut
-    float DiveEntrySpeed = 0.f;       // for grading the transition
-    float RigLaunchAltitude = 0.f;    // wing-rig only; the ceiling of that flight
-    float WingStrain = 0.f;           // accumulated by over-sharp pull-outs; feeds the injury hook
+    float WingFold = 0.f;             // 0 spread, 1 folded; below 0 the wings are cupped, to -1
+    float LoadFactor = 1.f;           // commanded g of the curve being flown
+    float WingStrain = 0.f;           // gained above the comfort factor, eases slowly; the limit wounds the wing
+    int8  AvoidSide = 0;              // -1 left, +1 right: the way a turn from terrain was begun, kept until it is over
+    uint8 ManoeuvreIndex = 0;         // with ManoeuvrePhase, the place in the programme being flown
+    uint8 ManoeuvrePhase = 0;
 };
 ```
+
+There is no sub-mode for a dive. A dive is a `Glide` with the wings folded, and every descent between a flat glide and a plunge is the same sub-mode with another value of `WingFold`.
 
 ## 3. Flight Movement on the Riding Architecture
 
@@ -143,42 +155,69 @@ struct FFlightState
 
 The player's controller possesses the mount, as the riding guide decides, and `UFlightComponent` sits on the mount beside `UMountComponent`. A run-up and a landing roll-out happen in the Character Movement Component's walking mode, as a gallop does, so the engine's floor finding and step-up keep working on the ground. Only once the flyer leaves the ground does the flight component switch the movement component to `MOVE_Custom` with one of the sub-modes above. Epic documents that [`MOVE_Custom`](https://dev.epicgames.com/documentation/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine) suspends the built-in movement physics and that `PhysCustom` calls `UpdateCustomMovement`, so each sub-mode is a branch of one custom physics function.
 
-Flight reads the same `FRiderIntent` the ground does and defines no input record of its own. The heading is the heading. The gait field becomes the pace in the air: a walk asks for a slow glide with the wings locked, a trot or canter for a steady cruise, and a gallop for a hard sprint. The `Climb` field asks to climb, hold, or descend, and `bDive` tips the flyer into a dive and holds it there.
+Flight reads the same [`FRiderIntent`](<Creature-riding (Technical).md#41-the-intent-record>) the ground does and defines no input record of its own.
+
+- **Path.** `DesiredYaw` sets the heading and `PathPitch` the slope of the path, both from the view. A level band around the horizon, a few degrees wide, keeps the flyer level while its rider looks over the country, and with the view freed both hold their last value.
+- **Pace.** The reins' drive sets the pace, not the gait field. Ridden on, the flyer cruises, and with the gallop held it sprints. Let go, it locks its wings and glides. The brake brings a flyer that can hover to a hover, in which it stays until it is ridden on again; one that cannot hover glides. A species that has no trot or canter on the ground, such as the [Royal Dragon](Creatures/Royal-dragon.md), therefore still cruises in the air.
+- **Effort.** `Climb` is a share of the steepest climb or descent the species can fly. A rider's keys send the two extremes, everything the animal has upward and down as fast as is safe, and the creature's own AI sends any value between, so that it can settle on a height instead of hunting around it. On the ground a full effort upward asks for a launch, and in a hover a full effort downward sinks.
+- **Bank.** The side keys bank the flyer. While they do, the followed heading goes with it and the view turns by the same angle, so the rider looks into the turn and flies straight on afterwards. The followed heading is the course while the flyer holds its course and the nose while it is let go; read the other way round, a crosswind would keep it turning until it flew straight downwind.
 
 ```cpp
-// On the riding guide's CMC subclass, UMountMovementComponent; the flight branch delegates to UFlightComponent's rules.
-void UMountMovementComponent::PhysCustom(float DeltaTime, int32 Iterations)
+// UFlightComponent is an ILocomotionDriver of the shared movement component, as UMountComponent is: the move asks it for its step.
+bool UFlightComponent::SolveFlight(const FRiderIntent& Intent, float DeltaTime, FFlightStep& Out)
 {
-    const FRiderIntent& Intent = GetCurrentRiderIntent();                    // from the current saved move
-    const FWindSample Wind = WindField->Sample(GetActorLocationSI(), GetWorld()->GetTimeSeconds());
+    const FWindSample Wind = WindField->SampleBase(GetActorLocationSI(), GetWorld()->GetTimeSeconds());
 
-    FFlightStep Step = FlightRules::Advance(Species, Flight, Intent, Wind, GetFlightContext(), DeltaTime);
-    Step = Instinct::Apply(Species, Flight, Step, GetInstinctInputs());     // pull-out, terrain avoidance
+    Out = FlightRules::Advance(Species, Flight, Intent, Wind, GetFlightContext(), DeltaTime);
+    Out = Instinct::Apply(Species, Flight, Out, GetInstinctInputs());       // the safe descent, terrain avoidance
+    return true;
+}
+
+void ULocomotionMovementComponent::PhysCustom(float DeltaTime, int32 Iterations)
+{
+    FFlightStep Step;
+    if (!FlightDriver || !FlightDriver->SolveFlight(GetCurrentRiderIntent(), DeltaTime, Step))   // intent from the saved move
+    {
+        return;                                      // not a flight sub-mode; climbing and the like branch elsewhere
+    }
 
     FHitResult Hit;
     SafeMoveUpdatedComponent(Step.DeltaSI * 100.0, Step.Rotation, /*bSweep*/ true, Hit);
-    if (Hit.IsValidBlockingHit())
-    {
-        OnFlightImpact(Hit, Step);    // grazing contact slides; a hard hit injures and may end the flight
-    }
-    Flight = Step.NextState;
-    ChargeCosts(Step.StaminaCost, Step.ManaCost);   // stamina pool owned by the riding layer
+    FlightDriver->FinishFlightStep(Step, Hit);       // an impact (section 3.4), the next state, stamina and mana
 }
 ```
 
-The riding guide fixes the movement contract in its section on [the intent layer](<Creature-riding (Technical).md#22-the-intent-layer-and-the-migration-path>): on the ground its rules produce an `FMountSteeringResult`, in the air `UFlightComponent` produces the `FFlightStep` above, and `UMountMovementComponent` consumes both. Game rules never call the movement component directly.
+The riding guide fixes the movement contract in its section on [the intent layer](<Creature-riding (Technical).md#22-the-intent-layer-and-the-migration-path>): on the ground its rules produce an `FMountSteeringResult`, in the air `UFlightComponent` produces the `FFlightStep` above, and the shared movement component consumes both. Game rules never call the movement component directly.
+
+The answer to the rider comes in two parts. The body answers first: within 0,3 seconds of a change in the intent the head and neck turn to it and the wingbeat changes. The path follows. A flyer asked to climb at cruise gains height at 3 metres a second within the first second by trading speed for it, and a rested Royal Dragon then holds 6 metres a second under power. What the rider seems to want beyond the intent, a landing, a chase, a way round a tower, is the wish of [Creature Riding (Technical)](<Creature-riding (Technical).md#43-the-wish>), which reaches the flight rules as adjustments to the same path, pace, and effort. The wishes that belong to the air are an approach to a place the rider looks at while slowing, a flare over a perch too small for the speed carried, an early and gentle bend away from ground ahead, a lean toward rising air when nothing is asked, and a tired flyer's lean toward ground it could land on.
 
 `FlightRules::Advance` is the engine-independent rule set of [section 5](#5-the-energy-model); the Unreal function only gathers inputs, applies the step with [`SafeMoveUpdatedComponent`](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UMovementComponent/SafeMoveUpdatedComponent), and reports impacts. A Mover implementation later replaces this function and the saved-move plumbing and calls the same `Advance`.
 
 ### 3.2 Prediction
 
-The riding guide sends `FRiderIntent` through an extended saved move. Flight adds the predicted state that changes how the next step integrates: the sub-mode, the commanded pull-out load factor, the dive entry speed, and the wing-rig's launch altitude. These travel in a subclass of [`FCharacterNetworkMoveData`](https://dev.epicgames.com/documentation/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine), filled in `ClientFillNetworkMoveData` and written in `Serialize`, with a matching `FSavedMove_Character` subclass so replays after a correction reproduce them, as Epic's networked-movement page describes.
+The riding guide sends `FRiderIntent` through an extended saved move. Flight adds the predicted state that changes how the next step integrates: the sub-mode, the wing fold, the commanded load factor, the wing strain, the side of a turn away from terrain, and the place in a manoeuvre. These travel in a subclass of [`FCharacterNetworkMoveData`](https://dev.epicgames.com/documentation/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine), filled in `ClientFillNetworkMoveData` and written in `Serialize`, with a matching `FSavedMove_Character` subclass so replays after a correction reproduce them, as Epic's networked-movement page describes.
 
-The mount's instincts are the hard part, because the creature's AI runs on the server. The design therefore keeps the most frequent instincts inside the movement rules. The instinctive pull-out and terrain avoidance in `Instinct::Apply` read only the flyer's state, a terrain-clearance trace, and a pull-out safety margin derived from the bond and replicated to the owning client as a quantised value, so the client predicts the mount taking the dive from its rider at the same height the server does. Decisions that need perception or memory — a storm landing, a fear-driven bolt, the breath turn-down, the leviathan's raid climb — stay in the creature's AI and arrive as a server override that the client accepts as a correction. They are rare and telegraphed by tells first, so a correction lands where the rider already expects the animal to take over.
+The mount's instincts are the hard part, because the creature's AI runs on the server. The most frequent ones therefore live inside the movement rules. The safe descent and terrain avoidance in `Instinct::Apply` read only the flyer's state, a terrain-clearance trace, and a safety margin derived from the bond and replicated to the owning client as a quantised value, so the client predicts the mount levelling out at the same height the server does. Decisions that need perception, memory, or a search of the ground — a landing place, a storm landing, a fear-driven bolt, the breath turn-down, the leviathan's raid climb — stay on the server and use the riding guide's schedule: the server announces each for a move further ahead than a full round trip, and both machines begin it in the same move. At a delay of 150 milliseconds, launches, landings, dives, and hovers then pass without a correction.
+
+**Onlookers.** Other clients draw a flyer from replicated updates, and two rules keep it smooth. A gap in position is measured in time, not distance: whatever the flyer covers in half a second is eased out over half a second, so a late update makes it slow or hurry a little and never jump. The engine's own smoothing gives up at a fixed gap, 3,84 metres for a walking body, and a dragon gliding at 64 metres a second covers that in 60 milliseconds. The attitude is eased over the interval between the last two updates rather than chased at the species' roll rate, because a client that draws more frames than it receives updates otherwise turns the body in one frame and holds it still in the next, which shows as a stutter in every roll and loop. A handoff between servers delays an update in the same way and relies on the same two rules.
 
 ### 3.3 Steering Through the Air
 
 The engine offers no volumetric navigation, so the creature's AI steers through the air with direct steering rather than pathfinding. Three inputs are enough for every flight the design calls for: a coarse altitude grid holding the highest terrain and static structure per tile, baked with the level, which gives a safe cruising height along a straight line; forward terrain-clearance traces using a swept shape the width of the wingspan, from the engine's [collision traces](https://dev.epicgames.com/documentation/unreal-engine/traces-in-unreal-engine---overview); and the ground [navigation mesh](https://dev.epicgames.com/documentation/unreal-engine/navigation-system-in-unreal-engine) at the destination, used only for the final approach and for walking out of a clearing after landing. A mount heading home without its rider, or a leviathan following its migration, flies the same way. Third-party volumetric navigation plugins exist but are not required.
+
+Three rules make that steering hold up. The clearance is measured across the whole wingspan, because probes at the body and the wingtips alone let a cliff 40 metres wide pass unseen between them. A flyer that turns away from terrain keeps the side it chose, in `AvoidSide`, until the way out no longer lies behind it. A [Highland Dragon](Creatures/Highland-dragon.md) needs more than four seconds to roll from one full bank to the other, and near the end of a cliff the nearest way out changes from step to step, so a flyer that decides afresh each time rolls to and fro into the face. And a flyer that cannot clear high ground in time does not try: it turns along it and climbs until it can cross or has passed its end. At full power a Highland Dragon climbs 0,8 metres a second, so along a windward face the rising air does most of that work.
+
+Small flyers need finer senses. The altitude grid is coarse, about 10 metres to a tile, and shows neither a post nor a branch, so a flyer below about 2 metres of wingspan also traces for thin obstacles near its perches and climbs out on a heading clear of them. The free air the instinct keeps beneath a flyer is counted in wingspans, not metres, so a songbird can flit between trunks at a height where a dragon would never fly. Flyers keep apart by steering and have no body collision with each other, and small birds have none with people either.
+
+### 3.4 Touching Things in the Air
+
+`OnFlightImpact` has three outcomes, decided by the speed into the surface and by the state of the flyer, with 6 metres a second as the reference limit of a light touch:
+
+- **Slide.** Below the limit the flyer slides along the surface and flies on in the same sub-mode.
+- **Struck.** Above it, the blow hurts the flyer through the ordinary impact rules and takes the air from its wings. It drops, stays in its flight pose, and returns to `Powered` by itself once its wings are free and the height allows, or sooner when the rider asks for full effort upward.
+- **Landed.** A surface it can stand on, met from above at a speed it can brake, is a landing.
+
+Only a flyer that is dead or senseless leaves flight for ordinary falling, and a grave wing wound begins the forced landing of [section 4.3](#43-landing). A brush with a tower top at height therefore costs a moment and some health, never the flight.
 
 ## 4. Launching and Landing
 
@@ -191,7 +230,8 @@ struct FLaunchAssessment
 {
     bool bFeasible = false;
     ELaunchFailure Failure = ELaunchFailure::None;   // Overloaded, Exhausted, NoStrip, NoDrop, Weather (the last two are set by the ground checks)
-    float RequiredRunM = 0.f;                         // 0 for a standing launch
+    bool bCanStand = false;                           // a standing launch is open to it now
+    float RequiredRunM = 0.f;
     float RequiredDropM = 0.f;
 };
 
@@ -208,15 +248,10 @@ FLaunchAssessment FlightRules::AssessLaunch(const UFlightDefinition& S, float Ma
     const float GroundSpeedNeeded = FMath::Max(0.f, TakeoffAirspeed - HeadwindMs);   // wind over the wings counts
     Out.RequiredDropM = FMath::Square(GroundSpeedNeeded) / (2.f * 9.81f) * 1.3f;    // fall plus recovery margin
 
-    // A standing flyer with the thrust for it springs straight up; a native run-up flyer always runs.
-    if (S.NativeLaunch == ELaunchType::Standing && ThrustToWeight >= 1.f)
-    {
-        Out.bFeasible = Stamina >= S.StandingLaunchCost * MassRatio;
-        Out.Failure = Out.bFeasible ? ELaunchFailure::None : ELaunchFailure::Exhausted;
-        return Out;
-    }
-    // A run-up flyer runs at any load. A standing flyer too heavy for its thrust falls back to a short run:
-    // some excess thrust shortens it, so a laden standing flyer needs only a few strides.
+    // Every launch the body allows is assessed. The choice between them comes afterwards, from cost and hurry.
+    Out.bCanStand = S.NativeLaunch == ELaunchType::Standing && ThrustToWeight >= 1.f
+                 && Stamina >= S.StandingLaunchCost * MassRatio;
+    // Any winged flyer can run. Thrust shortens the run, so a laden standing flyer needs only a few strides.
     const float Accel = S.GroundAcceleration * FMath::Max(0.2f, ThrustToWeight);
     Out.RequiredRunM = FMath::Square(GroundSpeedNeeded) / (2.f * Accel);
     Out.bFeasible = true;                                                            // provisional; the ground decides
@@ -224,7 +259,13 @@ FLaunchAssessment FlightRules::AssessLaunch(const UFlightDefinition& S, float Ma
 }
 ```
 
-A standing launcher with the thrust for it springs straight up, paying a cost that scales with load, so a tired flyer cannot manage it. A laden standing launcher drops below a thrust ratio of 1 and falls back to a short run, as the specification requires, and a native run-up flyer always runs, whatever its load. The severity band of the weather at the flyer's position is an input too: above the species' `StormTolerance` the assessment fails as weather before any other test ([section 7.2](#72-weather)). A tailwind counts as negative headwind and lengthens the run, which is why a run-up flyer's AI turns into the wind before it starts. A drop launch is feasible wherever the ground falls away ahead by `RequiredDropM` within a short distance, which an edge probe finds with a few downward traces.
+The flyer then picks among the launches the ground allows. In no hurry it takes the one that costs the least stamina; pressed, by its rider's full effort or by its own fear, it takes the quickest, which is the standing launch where it has one. A drop costs almost nothing, since the flyer falls into its glide. A run costs full wing power for as long as the run lasts, and a standing launch a fixed effort that scales with load. For a Royal Dragon a run costs about 9 stamina against 15 for the standing launch, so it drops or runs unless something hurries it, while a crow springs up at 3 against 4,2 for a run. Small birds are standing launchers in practice for that reason alone.
+
+One rule ties the numbers of a standing launcher together: its static thrust-to-weight ratio when empty has to lie above 1 and below the ratio of its maximum take-off mass to its empty mass, or it never has to run, however heavily it is laden. The Royal Dragon, with a take-off limit 15 per cent above its empty mass, has a ratio of 1,1. Its standing launch ends at about a tenth above its empty mass, and laden to its limit it needs a few running strides.
+
+`HeadwindMs` is read a quarter of the wingspan above the ground, where the wings are, because the wind field is still at the ground itself; read at the feet, no wind would ever shorten a run. For a Highland Dragon that height is 22 metres, and a wind of 6 metres a second at 10 metres height shortens its run from about 180 metres to 95. A tailwind counts as negative headwind and lengthens the run, which is why a run-up flyer turns into the wind before it starts. The severity band of the weather at the flyer's position is an input too: above the species' `StormTolerance` the assessment fails as weather before any other test ([section 7.2](#72-weather)).
+
+A drop launch is feasible wherever the ground falls away ahead by `RequiredDropM` within a short distance, which an edge probe finds with a few downward traces. A heavy flyer at a ledge joins the two: a few strides down the slope, over loose stones if need be, with the wings beating close along the ground until they carry it.
 
 When an assessment fails, flight does not refuse on its own. It hands the failure reason to the refusal evaluation in [Creature Riding (Technical)](<Creature-riding (Technical).md>), which plays the tell and the balk the same way it does for a cliff edge on the ground. An overloaded flyer therefore refuses with the same body language as an overloaded horse.
 
@@ -232,26 +273,36 @@ When an assessment fails, flight does not refuse on its own. It hands the failur
 
 A run-up needs a strip of length `RequiredRunM` plus a margin along the chosen heading, a wingspan wide, and the server validates it before the flyer commits. The corridor is sampled every few metres:
 
-- a downward trace finds firm ground within a step height of the last sample, and the slope stays under the species' limit;
+- a downward trace finds firm ground within a step height of the last sample, and the slope, judged over the length of the strip and the width of the open wings rather than from one sample to the next, stays under the species' limit, 15 degrees as a reference;
 - the ground's physical material carries a [surface type](https://dev.epicgames.com/documentation/unreal-engine/add-a-surface-type-in-unreal-engine), and bog, deep snow, scree, and broken rock disqualify the sample;
-- a box sweep the width of the wingspan and the height of a raised wing finds no trees, rocks, or structures;
+- a box sweep the width of the wingspan and the height of a raised wing finds no trees or structures, and no rock taller than the middle of the body, since lower ones pass beneath the wings;
 - `UBuildingQuerySubsystem` from [Building System (Technical)](<Building-system (Technical).md>) reports no placed pieces in the corridor, and an overlap test finds no crowd of pawns, which is what rules out a crowded camp.
 
 Once the run begins the flyer is committed: the movement rules stop accepting a halt for the next few seconds of the run, which gives the rider and onlookers the exposed window the specification describes.
 
 ### 4.3 Landing
 
-The rider chooses where to come down by aiming at an area and asking to land; the mount chooses the exact spot. The creature's AI samples candidates within a few wingspans of the aim point, using the [Environment Query System](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-in-unreal-engine) or the same hand-written probes as the strip check, and scores each one:
+The rider asks to land with the same action that dismounts on the ground, aimed by the view at a place up to 200 metres away; the mount chooses the exact spot. Simply flying up to a place slowly asks for the same thing through the wish. The server samples candidates within a few wingspans of the aim point, using the [Environment Query System](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-in-unreal-engine) or the same hand-written probes as the strip check, announces the chosen spot under [section 3.2](#32-prediction), and answers the rider on every request: landing, still landing, or no ground here. Each candidate is scored:
 
 | Test | Rejects |
 |---|---|
-| Ground firmness and slope | bog, deep snow, broken rock, a slope too steep to stand |
+| Ground firmness and slope | bog, deep snow, broken rock, a slope over 15 degrees judged under the open wings as a whole; rocks lower than the middle of the body may stand under the wings |
 | Space for the body | anything narrower than the wingspan, overhanging branches, a crowded camp |
 | Fear | a spot the creature's perception links to something it fears, through the fear evaluation the taming guide owns |
 | Can it leave | for a run-up flyer, a spot from which no strip validates in any direction and no drop is in reach |
+| Approach | for a run-up flyer, a heading along which the glide in, flown down its best glide, meets anything |
+| Roll-out | for a run-up flyer, a strip shorter than the roll along that heading, about 110 metres into the wind and 200 across it for a Highland Dragon |
 | Wind | nothing; candidates that allow an into-wind approach score higher |
 
-A standing flyer settles nearly vertically. A run-up flyer approaches into the wind where it can and hands back to walking mode on touchdown, running off its speed over a roll-out of the same form as its take-off run. When no candidate passes, the mount gives its refusal tell and keeps flying. A forced landing — exhaustion past the tells, or a storm beyond the flyer's tolerance — drops the "can it leave" test and takes the nearest acceptable ground, which is how a careless rider ends up somewhere they did not choose. Shelter at home is the ordinary creature shelter of the building and taming guides.
+**The steep approach.** A flyer that can hover does not sink onto its spot from above. It comes down on its wings, cupped against the air: `WingFold` runs below zero toward the high-drag configuration of `CuppedGlideRatio`, which gives a path of 30 to 45 degrees at low speed. A dragon can drop steeply at a place, open and cup its wings low, cancel its glide, and set its feet almost on the point it dropped at. The measure is under 15 seconds from 60 metres up to standing. The hover is left for the last metre or two and for spots too cramped for an approach. There it sinks at up to half the stall speed, 3 metres a second at most and never faster than its static thrust can stop by touchdown, slowing to 1,5 near the ground, with the body pitched about 30 degrees nose-up.
+
+**The long approach.** A run-up flyer's landing is an approach and a roll-out, not a spot. A Highland Dragon glides fifteen to one, so from 25 metres up it comes in over more than 700 metres. The search therefore picks a heading along which both the glide in and the roll-out are clear, the flyer lines up with it from well over a kilometre out, and it holds its height until it meets the glide that was checked, since a flatter path flown early strikes what the checked one clears. It hands back to walking mode on touchdown and runs off its speed.
+
+**The ledge.** A heavy flyer cannot roll out on a ledge, and lands on one by swooping. It comes in about 20 metres below the edge, climbs its speed away over the last 120 metres, and settles onto the spot at walking pace, into the wind that rises against the slope. The place needs level ground for the stance and room for the wings, but no strip.
+
+**Touchdown.** `MaxTouchdownSinkMs` is a sink rate. A run-up flyer meets the ground near its stall speed, over 25 metres a second along the ground for a Highland Dragon, so only the speed into the ground says how hard the landing is. The approach sinks at the height left over the time to go, and in the flare never faster than the height over two seconds. Inside the flare it also never sinks slower than half the limit, so the flyer reaches the ground; held any earlier, that floor would bring a long approach down far short of its place.
+
+Until the feet touch, a fresh full-effort climb held for a moment breaks the landing off, into `Powered` where the wings already carry the body and into a standing launch only from a hover. When no candidate passes, the mount gives its refusal tell and keeps flying. A forced landing — exhaustion past the tells, or a storm beyond the flyer's tolerance — drops the "can it leave" test and takes the nearest acceptable ground, which is how a careless rider ends up somewhere they did not choose. Shelter at home is the ordinary creature shelter of the building and taming guides.
 
 ## 5. The Energy Model
 
@@ -261,33 +312,63 @@ The rules track each flyer's height above the world datum `h` and its velocity r
 
 | Sub-mode | Energy | Stamina |
 |---|---|---|
-| Powered, level | held by wingbeats against drag | steady cost, rising with headwind and load |
-| Powered, climbing | rises | the highest cost, per metre climbed, scaled by load |
-| Glide | falls slowly; sink rate is airspeed divided by glide ratio | almost none |
-| Dive | nearly conserved; height becomes speed up to the dive terminal speed | none |
-| PullOut | falls by the drag of the turn | none, unless over-sharp |
-| Any, in rising air | the wind sample's vertical component adds height | none; the flyer recovers while it circles |
+| Powered, level | held by wingbeats against drag | the share of full wing power in use, each second |
+| Powered, climbing | rises | the same rule; full power is the dearest way to fly |
+| Hover, standing launch | rises or holds on static thrust | full power and the hover's extra |
+| Glide, wings spread | falls slowly; sink rate is airspeed divided by glide ratio | almost none; the flyer catches its breath |
+| Glide, wings folding | nearly conserved; height becomes speed, up to the terminal speed of the fold | none; it catches its breath |
+| Glide, wings cupped | falls fast; the air takes the speed | almost none |
+| The curve at the bottom | falls by the drag of the turn, steeply above the comfort factor | none |
+| Any, in rising air | the wind sample's vertical component adds height | recovers at about half the walking rate |
 
-Exhaustion aloft means the riding layer's stamina pool is empty: an exhausted flyer cannot climb or hold level flight, and it begins the forced landing of [section 4.3](#43-landing), trading height for distance in a glide to the nearest acceptable ground.
+Stamina follows the power of the wingbeat, not the metres climbed. Flying against the wind, carrying a load, and turning hard then all cost more without a rule of their own, and one rule serves every flyer from a songbird to a Highland Dragon.
+
+Thrust has two limits. While the beat alone holds the body up, in a hover, a standing launch, or a hovering descent, the flyer has its static thrust, the empty thrust-to-weight ratio scaled by load. Once it flies on its wings, thrust is limited by power over airspeed. The second limit applied to a hover would sink a crow holding its place in a breeze, because the wind over its wings already counts as airspeed.
+
+Starting values for the Royal Dragon give the scale. Its pool is about 1 030 and level flapping at cruise costs about 240 a kilometre in still air, so a full pool carries it about 4 kilometres, or raises it about 1 000 metres. Over the ground, a kilometre upwind costs about two and a half times one downwind in the default wind of 6 metres a second. Everything beyond that distance comes from descents, rising air, and rest. Small birds need pools out of proportion to their size: a crow circling at about 2 stamina a second wants 300, not a person's 100, to stay up for over a minute and still choose where it lands.
+
+Exhaustion aloft means the riding layer's stamina pool is empty: an exhausted flyer cannot climb or hold level flight, but it still turns, glides, dives, and lands, and it begins the forced landing of [section 4.3](#43-landing), trading height for distance in a glide to the nearest acceptable ground.
 
 Headwind costs more because a flyer holds its airspeed: at the same wingbeat it covers less ground, so the cost per kilometre over the ground rises even though the cost per second barely changes. That falls out of the model without a special case. The riding layer's stamina pool takes the charges, and the cosmetic tells — the rhythm of the wingbeats, laboured breathing, sinking between strokes — are driven on clients from the replicated stamina fraction, by the flight solve of [Procedural Animation (Technical)](<Procedural-animation (Technical).md#4-the-flight-solve>), which shapes the wings, spine, and tail from this model's values and the wind field of section 6.
 
 ### 5.2 The Dive-to-Glide Curve
 
-A pull-out is a turn in the vertical plane. At airspeed `v` and load factor `n`, the turn radius is `r = v² / (g (n − 1))`, and pulling out of a dive at angle `γ` below the horizon costs `r (1 − cos γ)` of height. Faster dives and heavier loads — a higher `v` and, for a heavy flyer, a lower usable `n` — therefore need more room, exactly as the specification says.
+Every way down is one continuous range. The rules choose `WingFold` in each step from the slope the rider asks for, the airspeed, and the height, so a flyer passes from a flat glide to a plunge and back within one descent, and a look that wanders by a few degrees changes the wings and not the smoothness of the path. Speed gained on the way down is never braked away unless the flyer is landing.
 
-The rider shapes the curve with two inputs that already exist. Releasing the dive starts a pull-out at the species' `ComfortLoadFactor`; releasing it while asking to climb hauls the flyer round at `MaxLoadFactor`. The skill lies in when to release and whether to haul, and the movement rules grade the result:
+Coming out of a descent is a turn in the vertical plane. At airspeed `v` and load factor `n` its radius is `r = v² / (g (n − 1))`. Gravity keeps adding speed until the path is level, and the radius grows with the square of that speed, so the height a curve costs has to be computed from the speed it will reach. From an entry at airspeed `v` and an angle `γ` below the horizon, with drag left out, that gives
 
-- **Clean.** At or below the comfort factor, the turn costs only ordinary drag, and the flyer comes out level with most of its dive speed, entering `Glide` above best glide speed. The glide then spends that surplus speed before it starts spending height.
-- **Too sharp.** Above the comfort factor, drag rises with the square of the excess, bleeding speed, and `WingStrain` accumulates; strain past a species threshold calls the injury hook in the riding layer. The flyer comes out slow and has to beat back up to a glide.
-- **Too late.** The curve reaches level flight with too little height left to glide, and the flyer has to beat or land.
+```
+H = (v² / 2g) · (exp(2 (1 − cos γ) / (n − 1)) − 1)
+```
+
+Drag only makes the true loss smaller, so the figure is a safe upper bound. A light flyer loses little more than the plain `r (1 − cos γ)`. A heavy one loses far more: a Highland Dragon with a comfort factor of 1,8, entering at 56 metres a second and 60 degrees, reaches 76 on the steep part of the curve and loses 329 metres where the plain formula gives 200, and a Royal Dragon at 2,5 loses 100 where it gives 82. Faster dives and heavier loads therefore need more room, exactly as the specification says.
+
+The rider shapes the curve by how fast they raise the look, and the movement rules grade the result:
+
+- **Clean.** At or below `ComfortLoadFactor` the turn costs only ordinary drag, and the flyer comes out level with most of its speed, well above best glide speed. The glide then spends that surplus speed before it starts spending height.
+- **Too sharp.** A look torn upward asks for up to `MaxLoadFactor`. Above the comfort factor `OverloadDrag` takes energy in proportion to the excess, at every speed. The extra term is needed because induced drag alone barely shows in a fast dive, where a short hard curve loses no more than a long gentle one. `WingStrain` gains 1 a second for each g above comfort and eases at 0,1 a second.
 - **Too early.** The physics turns the speed back into height the flyer already had, which costs nothing but gains nothing.
 
-Crosswind and gust samples apply sideways during the dive, so a dive near cliffs drifts off its line, and turbulence widens the pull-out the instinct check demands.
+When `WingStrain` reaches `WingStrainLimit`, the flyer takes a wound in the wing through [Health and Wounds (Technical)](<Health-and-wounds (Technical).md>). Until it has been treated and has rested, its full power is lower, it flies no curve above the comfort factor except to save its life, and its stamina drains faster. A grave wound begins a forced landing.
 
-### 5.3 The Instinctive Pull-Out
+Crosswind and gust samples apply sideways during a descent, so a dive near cliffs drifts off its line, and turbulence widens the room the next section demands.
 
-On every dive step `Instinct::Apply` projects the flyer's path forward and measures clearance to terrain, trees, and water with a trace along the velocity. It computes the height a pull-out at `MaxLoadFactor` would need and multiplies it by the bond-derived safety margin: a weak bond gives a large margin and an early, high pull-out, a strong bond a margin close to 1 and a low, late one. When clearance falls to that height the flyer pulls out on its own at `MaxLoadFactor`, which is always the over-sharp kind, so it lives and loses its glide. The margin never reaches 1, so no flyer flies a dive into the ground whatever its rider asks. A turbulence term from the wind sample adds to the required height near cliffs.
+### 5.3 The Safe Descent
+
+In every step `Instinct::Apply` traces the ground, the trees, and the water along the path, computes the height `H` of the curve that would bring the flyer level from here at its comfort factor, and multiplies it by the bond-derived margin. The flyer goes down only as steeply and for as long as that leaves room beneath it, and begins the curve by itself when the room is used up. Nothing is ever refused for being too low, because the depth of a descent follows from the height: from 25 metres it is a shallow swoop and from 300 a plunge. A Royal Dragon at 60 metres and 25 metres a second can fall at 45 degrees, begin its curve at about 35 metres, and come out near 8 metres at 35 to 40 metres a second. Over open ground a ridden dragon may fly as low as its wings leave room for, 8 metres or less, following the ground and lifting over what comes.
+
+A weak bond gives a large margin and an early, high curve, a strong bond a margin close to 1 and a low, late one. The margin never reaches 1, so no flyer dives into the ground whatever its rider asks. When a gust, a turn, or something in the way leaves less room than the comfort curve needs, the flyer hauls round at `MaxLoadFactor`, which is always the over-sharp kind, so it lives and loses its glide. A turbulence term from the wind sample adds to the required height near cliffs.
+
+**The stoop.** A wild flyer's stoop is the same range flown to its end, and it is planned whole before the wings fold, because folded wings give no lift to steer with. The creature's AI works out where a dive begun at this moment would bottom out, wind included, and begins it only when that point is the prey, the ground along the line stays below the height of the pass for 400 metres beyond it, and the pull-out is already accounted for. It breaks off a stoop whose run-out closes. The run-in is long, about 800 metres of circle for a Royal Dragon and three turning radii of straight flight for a Highland Dragon, since a body that is still banking when it dives curves wide of its mark. Planned that way a Royal Dragon passes within 10 metres of a standing deer from any side, and a Highland Dragon can stoop from as low as 120 metres. A creature keeps following prey it has chosen even when it has climbed beyond the range at which it could have noticed it.
+
+### 5.4 Manoeuvres
+
+Aerobatics are data. A `UFlightManoeuvre` is a list of phases, each with a roll mode, a load factor, a wing fold, and a condition that ends it, and the `Manoeuvre` sub-mode flies the list inside the predicted move. Every winged species carries the whole set: the barrel roll, the loop, the half-loop with a half-roll at its top, the split-S that reverses out of the bottom, and the wingover.
+
+- **Programmes belong to the species.** A programme that suits a crow costs a dragon hundreds of metres, because at 60 degrees of roll a second, or 20, a phase at 1 g lasts long enough to sink far. Each species therefore has its own versions, with the roll phases timed to its `RollRateDegS` and the load factor carrying the body through them. Flown on a crow's programme, a Royal Dragon loses about 160 metres in a barrel roll and 170 in a wingover, and a Highland Dragon 300 in a wingover, which is the scale its own versions have to improve on.
+- **A dry run comes first.** Before the first phase the rules fly the whole programme ahead on plain data, through to level flight again and not merely to its last phase, and compare the lowest point and the highest speed with the room and the species' limits. If it does not fit, a wild flyer does not begin it and a ridden one refuses with its tell.
+- **Who asks.** A creature's AI requests a manoeuvre with a weight for its size and mood: small flyers often and freely, large ones to shake off a pursuer, to reverse onto one, or once in a while for no reason but the joy of it. A rider requests one through the intent, and the bond decides how readily the mount obliges.
+- **The view.** The seat follows through the comfort filter of [Creature Riding (Technical)](<Creature-riding (Technical).md#13-presentation-in-first-person>), which can hold the horizon and scale the roll.
 
 ## 6. The Wind Field
 
@@ -299,7 +380,7 @@ Every flight step samples the field once at the flyer's position; the wing-rig d
 
 ### 7.1 Load
 
-A flyer's mass is its body plus everything the riding layer's tack-based inventory says it carries, rider included, plus any ice its wings have gathered in cloud ([Wind (Technical)](<Wind (Technical).md#63-cloud-in-play>)). Flight reads the total and uses it in four places: launch feasibility and run length ([section 4.1](#41-launch-feasibility)), the climb cost, the usable pull-out load factor, and stall speed, which also scales with the square root of the mass ratio. No separate cargo limit exists for flyers; light saddlebags are simply all a winged flyer can carry and still launch, and an overloaded flyer refuses through the launch check. A mana-borne flyer reads the mass of its deck instead, as [section 11.2](#112-the-mana-reserve) describes.
+A flyer's mass is its body plus everything the riding layer's tack-based inventory says it carries, rider included, plus any ice its wings have gathered in cloud ([Wind (Technical)](<Wind (Technical).md#63-cloud-in-play>)). Flight reads the total and uses it in four places: launch feasibility and run length ([section 4.1](#41-launch-feasibility)), the power that flight takes, the usable load factor of a curve, and stall speed, which also scales with the square root of the mass ratio. No separate cargo limit exists for flyers; light saddlebags are simply all a winged flyer can carry and still launch, and an overloaded flyer refuses through the launch check. A mana-borne flyer reads the mass of its deck instead, as [section 11.2](#112-the-mana-reserve) describes.
 
 ### 7.2 Weather
 
@@ -307,7 +388,7 @@ The weather state at the flyer's position carries a severity band. A winged flye
 
 ### 7.3 Altitude and Cold
 
-Altitude feeds the exposure rules of [Survival](Survival.md#temperature-and-exposure). The flight component supplies two inputs to the survival temperature calculation: an altitude lapse that cools the air as height above the world datum grows, and the wind chill of the flyer's airspeed acting on a rider who is sitting still. Clothing and preparation then work as they do on a high pass. The species' `CeilingAltitudeM` is a hard limit in the movement rules: climb authority fades to nothing as the flyer nears it, and the ceiling of a flyer that cannot reach the [Floating Islands](Biomes/Floating-islands.md) sits below them.
+Altitude feeds the exposure rules of [Survival](Survival.md#temperature-and-exposure). The flight component supplies two inputs to the survival temperature calculation: an altitude lapse that cools the air as height above the world datum grows, and the wind chill of the flyer's airspeed acting on a rider who is sitting still. Clothing and preparation then work as they do on a high pass. The species' `CeilingAltitudeM` is a hard limit in the movement rules: climb authority fades to nothing as the flyer nears it. The [Floating Islands](Biomes/Floating-islands.md) hang between about 500 metres and 3 kilometres above the land, so a flyer's ceiling and its climb from a full pool together decide which of them it can reach.
 
 ## 8. Breath
 
@@ -349,20 +430,31 @@ float BreathRules::DrainPerSecond(const FBreathProfile& P, const FAirContext& Ai
 }
 ```
 
-Submersion comes from the swimming state the movement component already tracks in water. Thin air begins at one world-level altitude above the highest peaks and the floating islands, and drains faster with height. The altitude is a single world setting, `ThinAirAltitudeM`, with a default above the highest terrain and floating island in the world and an override per server through [Server Settings](Server-settings.md); no per-region threshold exists. Flying species carry a `ThinAirTolerance` far above a character's, which makes the rider fail first without any special rule.
+Submersion comes from the swimming state the movement component already tracks in water. Thin air begins at one world-level altitude above the highest peaks and the floating islands, and drains faster with height. The altitude is a single world setting, `ThinAirAltitudeM`, 3 500 metres by default, with an override per server through [Server Settings](Server-settings.md). A server's value is clamped to stay above the highest terrain and the highest floating island, so no ground ever stands in thin air and nobody can black out on a ledge where they would never wake. No per-region threshold exists. Flying species carry a `ThinAirTolerance` far above a character's, which makes the rider fail first without any special rule.
 
 The mask and the draught reach the stat as `FBreathModifiers`, read from the character's worn gear and active effects whenever either changes. The two thin-air factors multiply, so they stack, and the product is capped at `MaxThinAirRelief`. The cap is what keeps the ceiling: above the line the drain stays positive whatever is worn, so the aids lengthen the time a rider lasts and never turn the drain into a refill, and neither moves `ThinAirAltitudeM` or a species' `CeilingAltitudeM`. A gear item or draught declares its medium, and a factor outside its medium is ignored, so water-breathing gear does nothing in thin air. The warnings in the Survival specification — loud breathing, heartbeat, dulled sound, draining colour, closing vision — are staged client effects driven from the replicated fraction. The thin air that only shortens a climber's stamina on the high passes is a stamina modifier in the survival layer, not breath.
+
 ### 8.2 Blackout and Waking
 
-At zero the character or creature becomes unconscious. A rider who blacks out triggers the harness release of [section 10](#10-the-harness-and-falling) and falls. While falling, the drain function returns a refill once the body drops below the thin-air altitude, and consciousness returns when breath passes a wake threshold, so a rider who fell from high enough comes to with a few seconds of fall left. The same rules apply to a creature.
+At zero the character or creature becomes unconscious. A rider who blacks out triggers the harness release of [section 10](#10-the-harness-and-falling) and falls. While falling, the drain function returns a refill once the body drops below the thin-air altitude, and consciousness returns when breath passes a wake threshold, so a rider who fell from high enough comes to with a few seconds of fall left. How many is set by the height of the line above the ground below: a body falls at about 40 metres a second and wakes within some 35 metres of crossing it, so 300 metres over a peak leaves about six seconds to open a wing-rig, and a valley far longer. The same rules apply to a creature.
 
-The mount's own breath decides when it turns down. The creature's AI reads its breath fraction against a turn-down threshold derived from the bond: a strong bond lowers the threshold toward a floor, but the floor is fixed above zero, so a bond delays the turn and never prevents it. The one exception is a mount in panic fleeing upward, whose fear state in the creature's AI suppresses the turn-down; that mount can black out, and an unconscious flyer leaves `MOVE_Custom` for ordinary falling and falls like any heavy body.
+The mount's own breath decides when it turns down. The creature's AI reads its breath fraction against a turn-down threshold derived from the bond: a strong bond lowers the threshold toward a floor, but the floor is fixed above zero, so a bond delays the turn and never prevents it. The floor is set per species so that the way down from its ceiling ends awake, about 30 per cent of its breath for the Royal and the Highland Dragon. The turn-down is a dive, which the rider feels as the mount taking over: gliding down to the line takes a Royal Dragon about ten minutes that it has no breath for, and diving under half a minute. The one exception is a mount in panic fleeing upward, whose fear state in the creature's AI suppresses the turn-down; that mount can black out, and an unconscious flyer leaves `MOVE_Custom` for ordinary falling and falls like any heavy body.
 
 ## 9. The Wing-Rig
 
 A wing-rig is flown by the player character's own movement component, not a mount, in the `RigGlide` sub-mode. Opening it requires the rig equipped, both hands free, height above ground above a minimum, and a carried mass under the rig's limit. While it is open the character's weapon and spell abilities are blocked by a state tag, which is how the specification's "no weapon or spell aloft" is enforced.
 
-The rig uses the glide branch of the energy model with three differences. It has no powered mode at all. It holds a constant descent angle, by default about four metres forward for every metre of height lost, a default a server may override, so it cannot fly level or climb: wind changes its ground speed and never its descent angle, and its height never rises above `RigLaunchAltitude`, recorded when it opens, so every flight ends lower than it began. And holding the frame costs stamina for as long as the glide lasts, by default about eight tenths of a per cent of the full pool every second, so a rested character of ordinary build holds a glide for about two minutes; a server may override this too. A flyer whose stamina runs out can no longer hold the frame, and the glide steepens into a fall under the ordinary falling rules until the pool has recovered enough to hold it again. Pulling up below stall speed stalls the rig into a steep drop; the landing impact speed, horizontal and vertical together, sets the injury on touchdown, with trees and water resolved by the ordinary collision and swimming rules. Rain reduces the turn rate while the skin is wet, storm turbulence amplifies gusts beyond what a rig can hold, and the rig takes wear per minute aloft and per hard landing through the durability rules of [Crafting](Crafting.md). A rider unbuckling from a flyer with a rig on their back enters `RigGlide` with the flyer's airspeed and their current height as the launch altitude.
+The rig occupies an equipment place of its own, so it is worn beside a pack, and it refuses to open when the load exceeds half of what the body can carry.
+
+It flies on the glide branch of the energy model, pitched by its flyer's view. A level view spends any surplus speed on a flat stretch and then rests in the best glide, 14 metres a second and four metres forward for every metre of height, so a flyer who does nothing still comes down safely. Looking down dives, to about 27 metres a second after three seconds, and pulling up afterwards gives part of that back, about 13 metres of height. The differences from a creature's glide are these:
+
+- **No energy of its own.** The rig has no powered mode, and the upward part of the wind sample is cut to zero for it, so rising air neither lifts it nor holds it up. Wind changes its ground speed only. Every flight ends lower than it began.
+- **The stall.** Below 9 metres a second, or when the pull is harder than the frame's lift allows at that speed, the rig stalls and keeps a quarter of its lift until it is back at 12 metres a second. That costs about 4 metres of height, and just above the ground it is a hard landing. With more lift left, a rig held at the stall would sink so slowly that stalling became the safest way down.
+- **Opening costs height.** The fall has to be curved out: about 12 metres from a fall of 17 metres a second, 20 from 25, and 45 from 40. The least height at which a rig may be opened is therefore a last chance and not a safe one. A second press of jump in the air opens it, as its own action does.
+- **Landing.** The touchdown is judged on the speed into the ground, as a creature's is. A flare that ends the sink lands softly, and the forward speed is run out on the feet. Along the ground there is a limit of its own, about 20 metres a second, above which the excess counts as a fall, so a dive cannot be ended on a level skim. Trees and water are resolved by the ordinary collision and swimming rules.
+- **Effort.** Holding the frame costs about eight tenths of a per cent of the full stamina pool every second, so a rested character of ordinary build holds a glide for about two minutes. A flyer whose stamina runs out can no longer hold the frame, and the glide steepens into a fall under the ordinary falling rules until the pool has recovered enough to hold it again.
+
+The figures are defaults that a server may override. Rain reduces the turn rate while the skin is wet, storm turbulence amplifies gusts beyond what a rig can hold, and the rig takes wear per minute aloft and per hard landing through the durability rules of [Crafting](Crafting.md). A rider unbuckling from a flyer with a rig on their back enters `RigGlide` with the flyer's airspeed.
 
 ## 10. The Harness and Falling
 
@@ -378,7 +470,7 @@ Harness failure is tack failure: the harness is part of the flight saddle and we
 
 ### 10.1 Logging Out and Disconnecting Aloft
 
-A logout request is a server transaction, and it is refused whenever the character's flight state is anything but on the ground: the rider is seated on a flyer whose sub-mode is not `None`, or the character is in `RigGlide`. The refusal is returned to the client as a notice, and the request is accepted only once the character is standing, in the walking or falling mode of the ground rules. A connection that drops instead is a disconnect, which the server cannot refuse. When the owning connection of a flying mount is lost, the server hands the mount to its AI controller with a forced-landing order, which runs the landing of [section 4.3](#43-landing) with the "can it leave" test dropped, and the buckled harness keeps the rider aboard. On touchdown the mount takes the standing command of an unsheltered mount, the rider is dismounted beside it by the dismount path of the riding guide, and the character becomes the sleeping body of [Death and Loss](Death-and-loss.md#logging-out). A disconnected wing-rig glider keeps `RigGlide` on its last heading with zero input, so it descends in a straight glide and lands under the ordinary impact rules before the same sleeping state begins. An anchored leviathan's deck counts as a base for this rule: a character based on the deck of an anchored leviathan is not in flight and may log out as on any base.
+A logout request is a server transaction, and it is refused whenever the character's flight state is anything but on the ground: the rider is seated on a flyer whose sub-mode is not `None`, or the character is in `RigGlide`. The refusal is returned to the client as a notice, and the request is accepted only once the character is standing, in the walking or falling mode of the ground rules. A connection that drops instead is a disconnect, which the server cannot refuse. When the owning connection of a flying mount is lost, the server hands the mount to its AI controller with a forced-landing order, which runs the landing of [section 4.3](#43-landing) with the "can it leave" test dropped, and the buckled harness keeps the rider aboard. On touchdown the mount takes the standing command of an unsheltered mount, the rider is dismounted beside it by the dismount path of the riding guide, and the character becomes the sleeping body of [Death and Loss](Death-and-loss.md#logging-out). A disconnected wing-rig glider keeps `RigGlide` on its last heading with a level view, so it settles into the best glide and lands under the ordinary impact rules before the same sleeping state begins. An anchored leviathan's deck counts as a base for this rule: a character based on the deck of an anchored leviathan is not in flight and may log out as on any base.
 
 ## 11. Mana-Borne Flight
 
@@ -431,7 +523,7 @@ A leviathan drifts at heights no ladder reaches, and the design adds no boarding
 
 - **Climbing across.** From high ground that the leviathan drifts past, a character climbs or jumps across the gap. Landing on the deck's collision, the Character Movement Component finds the floor and its based movement takes over, exactly as for any character stepping onto a moving platform.
 - **Flying over.** A rider on their own mount lands on the deck under the landing validation of [section 4.3](#43-landing), which accepts the deck's building surfaces as in [section 12](#12-air-conflict-hooks), and the mount then stands on the deck as a based actor.
-- **Gliding down.** A character on a wing-rig ([section 9](#9-the-wing-rig)) steers onto the deck and touches down as it would on any ground, with the landing speed setting the injury as usual.
+- **Gliding down.** A character on a wing-rig ([section 9](#9-the-wing-rig)) steers onto the deck and touches down as it would on any ground, under the landing rule of [section 9](#9-the-wing-rig).
 
 Leaving mirrors this. A character walks off the deck edge and falls, opens a wing-rig while height remains, or mounts a flyer waiting on the deck and takes off from it. The only flight-specific rule is that the leviathan's own velocity carries over to anyone who leaves, as it does for a rider unbuckling from a winged flyer. Whether leaving and joining the deck changes a character's transfer-group membership is part of the pending backlog item named in [section 11.1](#111-movement).
 
@@ -439,8 +531,8 @@ Leaving mirrors this. A character walks off the deck edge and falls, opens a win
 
 Flight supplies data to combat systems rather than resolving fights itself.
 
-- **Dive strike.** At impact the flight component passes the flyer's speed, mass, and dive state to the riding guide's mounted-combat hook, which resolves it as a charge. The flyer leaves the strike in whatever sub-mode the pull-out produced, usually slow and low.
-- **Dive tells.** The replicated `Dive` sub-mode drives the roar of air over folded wings, loudest ahead of the flyer, so a target hears it coming. The growing shadow is ordinary lighting.
+- **Dive strike.** At impact the flight component passes the flyer's speed and mass to the riding guide's mounted-combat hook, which resolves it as a charge. The flyer leaves the strike at the bottom of its curve, usually slow and low.
+- **Dive tells.** The replicated wing fold and airspeed drive the roar of air over folded wings, loudest ahead of the flyer, so a target hears it coming. The growing shadow is ordinary lighting.
 - **Dropped objects.** An item released from the saddle or the deck becomes a projectile with the flyer's velocity. No throw counter exists: items carry mass, and a winged flyer's launch limit already holds it to a few heavy objects per flight.
 - **Air assault.** Landing validation accepts building surfaces — wall tops, yards — when a ground trace lands on the structure and `HasClearance` on `UBuildingQuerySubsystem` confirms room for the body, so a flyer can set riders down inside a base. Defences against flyers are ordinary building pieces in the building guide.
 - **Safe cities.** The guarded area of a safe city in [Conflict and PvP](Conflict-and-pvp.md#safe-cities-and-the-reach-of-the-guard) is tested as a vertical column over its ground footprint, so its law reaches the sky.
@@ -456,7 +548,7 @@ Flight supplies data to combat systems rather than resolving fights itself.
 
 ## 14. Persistence
 
-Only three flight-related facts are written to the world database. The leviathan's mana reserve and its anchor record are persisted with the creature, so a restart reproduces an anchored leviathan in its circle with its reserve. Wing-rig and harness wear are item durability, stored with the item. Everything else — sub-mode, airspeed, pull-out progress, breath — is transient and travels only in the movement state of a region handoff or a crash-recovery snapshot, as the server guide's payload already covers.
+Few flight-related facts are written to the world database. The leviathan's mana reserve and its anchor record are persisted with the creature, so a restart reproduces an anchored leviathan in its circle with its reserve. Wing-rig and harness wear are item durability, stored with the item. A wing wound is stored with the creature like any other wound. Everything else — sub-mode, airspeed, wing fold, strain, breath — is transient and travels only in the movement state of a region handoff or a crash-recovery snapshot, as the server guide's payload already covers.
 
 ## 15. Design Validation Cases
 
@@ -467,11 +559,19 @@ Prototyping should demonstrate each of the following before the system is consid
 | A Royal Dragon with an empty saddle, then loaded to near its take-off limit | It springs from a standstill when empty; laden, it takes a few running strides; past its limit it refuses with its refusal tell |
 | A run-up flyer launching in a forest clearing, then on an open meadow into and with the wind | The clearing fails strip validation and the mount balks; on the meadow the run is measurably shorter into the wind |
 | A run-up flyer asked to land in a clearing it could not leave | The mount refuses the spot; exhausted, it lands there anyway |
-| The same dive pulled out cleanly, too sharply, and left to instinct | The clean pull-out enters a long glide; the other two come out slow and add wing strain |
+| The same dive pulled out cleanly, too sharply, and left to instinct | The clean pull-out enters a long glide; the other two come out slower at every entry speed and add wing strain |
 | A weakly and a strongly bonded flyer in an identical dive | The weak bond pulls out higher, neither reaches the ground, and the owning client predicts both without a correction |
 | A round trip under a steady prevailing wind; a sunlit Mesa ridge by day and by night | The downwind leg costs clearly less stamina; the ridge holds a flyer up by day and lets it sink at night |
 | A rider who climbs past their breath tells on a strongly bonded mount | The rider blacks out, falls, and wakes in thicker air in time to open a rig if the fall is long enough; the mount turns down before its own breath runs out |
-| A wing-rig in strong ridge lift | It keeps its constant descent angle and cannot hold level or rise; only its ground speed changes |
+| A rider looks down by 10, 20, 45, and 80 degrees from every height between 15 and 400 metres | The flyer goes down at once, without a refusal or a step in the path or the wing fold, and comes out level above its clearance |
+| A Royal Dragon brushes a tower top at 5 metres a second into the surface, then strikes it at 8, both at 150 metres | It slides and flies on; then it is hurt, drops, and catches itself well above the ground, and the rider never leaves the saddle |
+| A tired dragon asked to land from 60 metres, by a word and by flying up to a ledge | It stands within 15 seconds, and the rider is told that the landing has begun |
+| A flyer drives its wings past the strain limit | It takes a wing wound, climbs weaker and refuses hard curves until treated, and a grave wound brings it down |
+| A Royal Dragon asked for a barrel roll at 400 metres and again at 60 | It flies the first and ends level; it refuses the second with its tell |
+| A flyer turning away from a cliff near its end, at two speeds and every bank | It keeps the side it chose and never meets the face |
+| A gliding dragon watched by a client whose updates arrive up to 200 milliseconds late | It slows and hurries a little, and never jumps or stutters in a roll |
+| A wing-rig in strong ridge lift | It cannot hold its height or rise; only its ground speed changes |
+| A wing-rig flown level at 14 metres a second, dived and pulled up, and landed with and without a flare | The first holds four to one; the second regains part of its height; the flared landing is soft, the other hurts |
 | A leviathan with a light deck and with a heavy fortress | The heavy one drains its reserve at cruise, surges for less time, and reaches a lower ceiling |
 | A rider asks to log out at cruising height, then loses their connection there | The logout is refused with a notice; the disconnect brings a forced landing, and the rider ends asleep beside an unsheltered mount |
 | Raiders knocked senseless on a climbing leviathan, with and without a conscious one among them | With none conscious the hold timer runs out, the leviathan descends, and they wake aboard; a conscious raider who keeps harming it holds the climb |

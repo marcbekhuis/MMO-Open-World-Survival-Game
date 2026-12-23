@@ -605,7 +605,7 @@ World Partition [HLODs](https://dev.epicgames.com/documentation/unreal-engine/wo
 
 ### 7.4 Navigation
 
-Only the server needs navigation, for NPC movement through the streets. [World Partition's navigation mesh](https://dev.epicgames.com/documentation/unreal-engine/world-partitioned-navigation-mesh) supports a Dynamic runtime mode in which runtime-spawned, navigation-relevant actors mark the affected tiles dirty and rebuild them, which covers a building collapsing or a rebuilt variant opening an alley. Epic labels World Partition navigation as Experimental, the dynamic rebuild runs on the game thread, and the documentation does not discuss dedicated servers, so the rebuild cost of a district collapsing at once needs prototyping early. A fallback is to bake the navmesh with every lot's shape envelope blocked and its declared alleys and underpasses as separate, toggled modifiers.
+Only the server needs navigation, for NPC movement through the streets. [World Partition's navigation mesh](https://dev.epicgames.com/documentation/unreal-engine/world-partitioned-navigation-mesh) supports a Dynamic runtime mode in which runtime-spawned, navigation-relevant actors mark the affected tiles dirty and rebuild them, which covers a building collapsing or a rebuilt variant opening an alley. Epic labels World Partition navigation as Experimental, the dynamic rebuild runs on the game thread, and the documentation does not discuss dedicated servers. On a streamed server, tiles exist only where creatures need them, as [Server Architecture (Technical)](<Server-architecture (Technical).md#24-navigation-on-a-streamed-server>) sets out. The rebuild cost of a district collapsing at once needs prototyping early. A fallback is to bake the navmesh with every lot's shape envelope blocked and its declared alleys and underpasses as separate, toggled modifiers.
 
 ### 7.5 Cell Streaming and Persistence
 
@@ -614,6 +614,10 @@ World Partition does not persist changes to runtime-spawned actors when a cell u
 ### 7.6 The Farm Belt
 
 The farm belt around each city is scatter, which the [PCG framework](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-in-unreal-engine) is built for. PCG can [generate at runtime](https://dev.epicgames.com/documentation/unreal-engine/using-pcg-generation-modes-in-unreal-engine), but Epic documents runtime generation for the editor, PIE, and standalone builds without mentioning dedicated servers. The farm belt is therefore generated with PCG at authoring time and saved into the level, and only the farming hamlets, which are settlements with their own blueprints, roll at runtime.
+
+### 7.7 Wild Vegetation
+
+Wild forest is placed the same way, with PCG at authoring time, from the painted ground, slope, elevation and distance to water, and saved in cells. Every generated world exports the distance to water beside its ground layers, because painted wet ground alone cannot tell a river from a damp hollow. Over 1 square kilometre this places about 18 450 trees and 15 152 shrubs of 15 species within seconds, in 256-metre cells that take 5,6 megabytes in all. Clearings cut empty by noise read as missing trees, while patches with half the trees, no barer in their middle, read as forest.
 
 ## 8. Content Updates and Authoring Validation
 

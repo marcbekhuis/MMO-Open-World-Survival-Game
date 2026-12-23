@@ -190,6 +190,7 @@ struct FFlightPoseInputs
 {
     EFlightSubMode SubMode;      // replicated by the flight guide
     FQuat Attitude;              // heading, pitch, and bank from the flight step; replicated, never derived here
+    float WingFold;              // -1 cupped, 0 spread, 1 folded; replicated by the flight guide
     float AirspeedMS;            // |velocity - wind sample|
     float ClimbRateMS;
     float TurnRateRadS;          // from the change of velocity heading
@@ -202,7 +203,7 @@ struct FFlightPoseInputs
 };
 ```
 
-The attitude is rule state, not pose. The flight rules produce the body's rotation in every step, as the `Step.Rotation` of [Flight (Technical)](<Flight (Technical).md#31-sub-modes-and-transitions>), because bank and pitch decide lift and turn, and it reaches onlookers with the body. It is carried as a quaternion end to end, since a vertical dive passes through the angles where pitch and roll as separate numbers are singular. Velocity replicates with the actor, and the wind field is deterministic from replicated weather state and cooked terrain, as the flight guide establishes, so an onlooker's client derives airspeed, turn rate, load factor, and the wind at each wingtip locally. `EffortFraction` follows from the energy model's table: it is highest in a climb, steady in level flight, and zero in a glide or a dive.
+The attitude is rule state, not pose. The flight rules produce the body's rotation in every step, as the `Step.Rotation` of [Flight (Technical)](<Flight (Technical).md#31-sub-modes-and-transitions>), because bank and pitch decide lift and turn, and it reaches onlookers with the body. It is carried as a quaternion end to end, since a vertical dive passes through the angles where pitch and roll as separate numbers are singular. Velocity replicates with the actor, and the wind field is deterministic from replicated weather state and cooked terrain, as the flight guide establishes, so an onlooker's client derives airspeed, turn rate, load factor, and the wind at each wingtip locally. `EffortFraction` follows from the energy model's table: it is highest in a climb, steady in level flight, and zero in a glide of any steepness.
 
 ### 4.2 Wingbeats
 
@@ -210,7 +211,7 @@ The wing stroke is authored once per species as a clip of a single downstroke an
 
 ### 4.3 Wing Shape
 
-Between strokes, and through the whole of a glide, dive, or pull-out, the wing is shaped by three scalars blended from the sub-mode and the inputs: sweep (0 spread, 1 folded), dihedral (the upward flex of the wing under load), and tip washout. `Glide` sets sweep to 0. `Dive` raises sweep with airspeed toward the dive terminal speed. `PullOut` opens the wing as the load factor rises, with dihedral proportional to `LoadFactor`; above the species' `ComfortLoadFactor` the excess bends the tips further and feeds an oscillation into the membrane's secondary motion, so the over-sharp pull-out the flight rules grade as costly is the one that visibly shudders. The scalars place wrist and wingtip effectors that Full Body IK solves against the wing's arm and finger bones.
+Between strokes, and through the whole of a glide, a dive, or the curve at its bottom, the wing is shaped by four scalars: sweep (0 spread, 1 folded), dihedral (the upward flex of the wing under load), tip washout, and camber. Sweep follows the `WingFold` of the flight rules directly, so every descent from a flat glide to a plunge is one continuous pose. Below zero the fold becomes camber: the wings rise and cup against the air, the legs come down, and the tail spreads, which is the shape of a steep landing approach. Dihedral is proportional to `LoadFactor`; above the species' `ComfortLoadFactor` the excess bends the tips further and feeds an oscillation into the membrane's secondary motion, so the over-sharp pull-out the flight rules grade as costly is the one that visibly shudders. The scalars place wrist and wingtip effectors that Full Body IK solves against the wing's arm and finger bones.
 
 ### 4.4 The Body Along the Curve
 
@@ -222,7 +223,7 @@ A gust is a difference in the air across the body. The solve samples the wind at
 
 ### 4.6 Launch, Landing, and Secondary Motion
 
-A run-up launch and a landing roll-out happen in walking mode, as the flight guide decides, so the ground solve is already running and the flight solve blends in with the weight the wings carry: the fraction of the body's weight borne by lift lightens the support weights until the feet stop reaching. In `Settle` the hind supports trace toward the chosen landing surface and their effectors are driven to the hits before touchdown, which is what makes a flyer reach for a ledge or a wall top.
+A run-up launch and a landing roll-out happen in walking mode, as the flight guide decides, so the ground solve is already running and the flight solve blends in with the weight the wings carry: the fraction of the body's weight borne by lift lightens the support weights until the feet stop reaching. In a hover, and in the last metres of a `Settle`, the body stands about 30 degrees nose-up when it is slow and turns more slowly than in flight, so that it reads as an animal braking and not as one floating. In `Settle` the hind supports trace toward the chosen landing surface and their effectors are driven to the hits before touchdown, which is what makes a flyer reach for a ledge or a wall top.
 
 Tail, membrane, and ear lag are simulated after the solve. The production-ready route is the animation graph's [Rigid Body](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-rigid-body-in-unreal-engine) node on the creature's physics asset, with the wind sample applied as an external force. Control Rig Physics is Beta in 5.9 and Control Rig Dynamics, a lighter particle solver for cosmetic motion, is Experimental; both are candidates once they settle, and neither is assumed.
 

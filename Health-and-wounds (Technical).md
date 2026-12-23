@@ -49,7 +49,7 @@ Each species and each player body carries a body plan: a list of regions, which 
 
 ```cpp
 UENUM()
-enum class EBodyRole : uint8 { Head, Torso, Arm, Leg };
+enum class EBodyRole : uint8 { Head, Torso, Arm, Leg, Wing };
 
 UENUM()
 enum class EPosture : uint8 { Standing, Crouched, Downed };
@@ -116,7 +116,7 @@ The region a head capsule belongs to is also what the specification's helmet and
 
 ## 3. From Hit to Injury
 
-A hit arrives as energy of a kind at a contact point, produced by the impact resolution of [Melee Combat (Technical)](<Melee-combat (Technical).md#7-impact-resolution>) or by a fall, a fire, or a creature's attack shape. Fire is the one source that keeps arriving: a body standing in fire, or carrying a burning patch on a region, receives a `Burn` event at that region every second for as long as [Fire (Technical)](<Fire (Technical).md#41-bodies-and-items>) says it burns, and each event raises the region's burn wound in the ordinary way of section 4.
+A hit arrives as energy of a kind at a contact point, produced by the impact resolution of [Melee Combat (Technical)](<Melee-combat (Technical).md#7-impact-resolution>) or by a fall, a fire, or a creature's attack shape. Fire keeps arriving: a body standing in fire, or carrying a burning patch on a region, receives a `Burn` event at that region every second for as long as [Fire (Technical)](<Fire (Technical).md#41-bodies-and-items>) says it burns. Such an event states its cost in health instead of energy and follows section 4.1.
 
 ```cpp
 USTRUCT()
@@ -125,6 +125,7 @@ struct FDamageEvent
     GENERATED_BODY()
 
     float        EnergyJ = 0.f;           // as delivered by the impact, before this body's armour
+    float        HealthCost = 0.f;        // harm by the second: health on bare skin, instead of EnergyJ
     EDamageKind  Kind = EDamageKind::Cut;
     FVector      ContactPointBody;        // in body space
     TWeakObjectPtr<AActor> Instigator;    // empty for a fall or a hazard with no attacker
@@ -139,6 +140,7 @@ void UVitalsComponent::ApplyDamage(const FDamageEvent& E)
 {
     const FBodyVolume* V = Plan->FindVolume(Posture, E.ContactPointBody);
     const FBodyRegion* R = &Plan->Regions[V->RegionIndex];
+    if (E.HealthCost > 0.f) { ApplyHarmBySecond(*V, *R, E); return; }   // section 4.1
     float J = E.EnergyJ;
     if (!E.bIgnoresArmour)
     {
@@ -194,6 +196,26 @@ struct FWoundContribution
 
 Treatment sets `bTreated` and stops escalation and bleeding; it does not remove the wound. Time and rest, or healing magic, step the severity down. Infection is a later step-up that the [Swamp](Biomes/Swamp.md) ground and the remedies of [Crafting](Crafting.md) drive through the same record.
 
+### 4.1 Harm by the Second
+
+Judged one event at a time, fire never leaves more than a slight burn however long it lasts, because no single second is a heavy blow. Harm that comes by the second, whether fire, frost, acid, or poison, is therefore summed into a bout for each kind over the whole body, and the wound is judged by the sum and sits on the region that took the most of it. Summing over the body keeps a fire that moves from an arm to a cloak from counting as two small ones. Frost, acid, and poison each need a kind of their own in `EDamageKind` when they are built. A bout ends after five seconds without that harm, and the next event opens a new one.
+
+```cpp
+USTRUCT()
+struct FHarmBout
+{
+    GENERATED_BODY()
+
+    UPROPERTY() uint8          RegionIndex = 0;                // the region that has taken the most, where the wound sits
+    UPROPERTY() EDamageKind    Kind = EDamageKind::Burn;
+    UPROPERTY() EWoundSeverity Before = EWoundSeverity::None;   // the wound as it stood when the bout began
+    UPROPERTY() float          Health = 0.f;                   // what this bout has cost so far
+    UPROPERTY() double         LastAt = 0.0;
+};
+```
+
+A bout earns light from 10 health, serious from 40, and grave from 80; below 10 it only marks. What it has earned meets `Before` by the rule above, once for the whole bout, so a longer stay in one fire deepens the wound step by step and a second bout on an old burn escalates it as a second blow would. The cost is taken straight from health after the armour's share: it is not scaled by the region's health per joule, and it neither dazes nor triggers the head-kill rule. For attribution the instigator's `DeliveredJ` grows by the joules that would cost the same on a torso, so burns and blows add up in one unit.
+
 ## 5. Bleeding and Attribution
 
 A cut or a pierce at light severity or above opens a bleed. A scratch only marks the body: it opens no bleed, has no rate, and has nothing to clot. The bleed is not a second record: it is a rate the wound's severity maps to, summed over all untreated wounds, and the component applies it as a single health drain per second.
@@ -239,6 +261,8 @@ struct FConditionSource
 
 The merge is fixed: scales multiply, and the role cap takes the lowest. A deep leg cut that caps the body at a jog and a heavy load that caps it at a walk produce a walk, and neither source overwrites the other, because each owns only its own named entry and the movement component owns the result. The injury source is rebuilt whenever a wound is raised, treated, or stepped down, and from the leg wounds alone: a serious cut takes the sprint, a fracture leaves a limping walk, a wounded torso lowers `RecoveryScale` and, at serious, `PoolScale`, and a wounded arm is read by the strike's force rather than by the gait. A wound is decided by the server from a hit the owning client may not yet have seen, so the client cannot put the new cap in a move it has already made. The server stamps the cap with the move index it applies from and sends it with the next move response, and the client applies it from that index when it replays; one correction per wound is accepted, as the replicated struct already gives. Movement owns the mechanism and what a change in a condition costs a running player ([Movement (Technical)](<Movement (Technical).md#3-intent-state-and-conditions>)); this guide only writes the source.
 
+A wing wound, whether from a blow or from the flight strain of [Flight (Technical)](<Flight (Technical).md#52-the-dive-to-glide-curve>), is read by the flight solve in the same way. Strain past the species threshold raises a serious crush wound on the wing, or raises an existing one by the rule of section 4. While it is unhealed, treated or not, the flyer climbs more weakly, refuses a pull-out above its comfort load factor except to save its life, and spends stamina faster; a grave wing wound orders the forced landing.
+
 ## 7. Server Defaults
 
 Every number is an overridable default, in line with [Server Settings](Server-settings.md#official-and-community-servers). The thresholds that make a wound light, serious, or grave per region and kind are species and body plan data, not one global table.
@@ -257,11 +281,13 @@ Every number is an overridable default, in line with [Server Settings](Server-se
 | Scratch | no bleed | Marks the body only |
 | Clotting time | about 20 s | Light bleeds on creatures |
 | Torso crush, grave | 150 J | Untuned: set so that a full war hammer blow of about 160 J to an unarmoured torso leaves a grave wound; the other thresholds of a person, and every wolf threshold, are not yet measured |
-| Fall crush | 25 J per leg per metre beyond 4 m, times total mass over the reference mass | Defined in [Movement](Movement.md#jumping-crouching-and-falling); about 7 m fractures both legs, 13,1 m kills, for an unladen person |
+| Fall crush | 25 J per leg per metre beyond 4 m, times total mass over the reference mass | Defined in [Movement](Movement.md#jumping-crouching-and-falling); about 7 m fractures both legs, 13,1 m kills, for a person in the starting outfit |
+| Fall reference mass | 90 kg | A person of 80 kg in the starting outfit of [Inventory](Inventory.md#weight-and-strength-mechanics) |
+| Harm by the second | light from 10 health, serious from 40, grave from 80 | Summed over one bout, which ends after 5 s without the harm |
 
 The arithmetic ties the table together. A full war hammer blow of about 160 J to an unarmoured torso costs 80 health and, with the grave threshold at 150 J, leaves a grave wound and a stagger; a second kills. Only a head blow kills in one: 33,3 J costs 50 health there, half a person's maximum, and `HeadKillShare` ends it at that point with 50 health still in the pool, while no other region kills a full pool in one blow short of 200 J. A leg costs 0,22 health a joule so that the legs together take the fall: at 13,1 metres each leg receives 9,1 × 25 = 227,5 J and the pair 455 J, which costs 100,1 health, while 13,0 metres leaves 1.
 
-Falls enter through `ApplyDamage` as crush at each leg's contact point with `bIgnoresArmour` set, produced by the landing step of the movement component, which Movement (Technical) specifies. The energy per leg is scaled by the body's total mass, carried load included, over a reference unladen person's mass of 80 kilograms (the prototype's person), so a person carrying 40 kilograms takes 1,5 times the energy and dies at about 10,1 metres. The 7-metre and 13-metre figures describe an unladen person. In networked tests at 150 milliseconds of latency, unladen drops of 7,1 to 7,4 metres fractured both legs and left the body limping at 0,9 metres a second, and drops of 13,1 to 13,5 metres killed. The fracture depends on the leg crush thresholds, which are not yet measured.
+Falls enter through `ApplyDamage` as crush at each leg's contact point with `bIgnoresArmour` set, produced by the landing step of the movement component, which Movement (Technical) specifies. The energy per leg is scaled by the body's total mass, carried load included, over a reference mass of 90 kilograms, a person of 80 kilograms in the starting outfit, so a person carrying 40 kilograms on top of the outfit takes about 1,44 times the energy and dies at about 10,3 metres. The 7-metre and 13,1-metre figures describe the person in the outfit. In networked tests at 150 milliseconds of latency, drops by a body at the reference mass of 7,1 to 7,4 metres fractured both legs and left it limping at 0,9 metres a second, and drops of 13,1 to 13,5 metres killed. The fracture depends on the leg crush thresholds, which are not yet measured.
 
 ## 8. Design Validation Cases
 
@@ -278,8 +304,10 @@ Falls enter through `ApplyDamage` as crush at each leg's contact point with `bIg
 | A pack bites the same hindleg of a deer three times in a chase. | The wound is serious, the bleed does not clot, and the deer dies of it unless it escapes and is treated. |
 | A person flees with a serious cut dealt by another player and dies 70 seconds later. | The death is credited to that player; had the wound been bound first, it is not. |
 | A body with a serious leg cut and a load that caps it at a walk. | The movement component grants a walk; removing the load leaves the injury's cap, not the load's. |
-| An unladen person drops 7 metres, then 13,1 metres. | The first fractures both legs and leaves a limp; the second kills. |
-| An unladen person, then one carrying 40 kilograms, drop 10,5 metres. | The first takes 71,5 health and lives; the second takes 1,5 times the energy, 107 health, and dies. Worn armour stops none of either fall and counts only by its weight in the carried mass. |
+| A person in the starting outfit drops 7 metres, then 13,1 metres. | The first fractures both legs and leaves a limp; the second kills. |
+| A person in the starting outfit, then one carrying 40 kilograms more, drop 10,5 metres. | The first takes 71,5 health and lives; the second takes 1,44 times the energy, 103 health, and dies. Worn armour stops none of either fall and counts only by its weight in the carried mass. |
+| A person stands for twelve seconds in ordinary flames that cost 4 health a second, steps out for six seconds, and steps back for three. | The burn is light at the third second and serious at the tenth; the return opens a new bout, which at 12 health earns light and leaves the serious burn as it is. |
+| A flyer passes its strain limit, then does so again before the wing has healed. | A serious wing wound: weaker climb, no hard pull-out, faster tiring. The second raises it to grave and the flyer is forced to land. |
 | A leg wound opens while a player sprints at 150 ms latency. | The server stamps the cap with its move index and sends it with the next response; one correction, and the client replays from that index. |
 
 ## 9. Further Reading

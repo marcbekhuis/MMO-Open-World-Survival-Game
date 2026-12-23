@@ -59,6 +59,10 @@ The bond moves only at defined events — a care act, a coercive act, an hour of
 Every creature species is a [`UPrimaryDataAsset`](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UPrimaryDataAsset) carrying three things this guide owns: what the creature needs, how its bonds behave under each method, and its nature, which decides what it does when control slips. Diets, climates, and natures are [Gameplay Tags](https://dev.epicgames.com/documentation/unreal-engine/using-gameplay-tags-in-unreal-engine), so a trough's contents or a creature's food can match a whole family at once.
 
 ```cpp
+// How much of a rider's or keeper's purpose the kind can recognise, from minding its own path to grasping the whole.
+UENUM()
+enum class ECreatureCleverness : uint8 { Path, Stride, Quarry, Purpose };
+
 // Body size classes pick the navigation agent (7.5). The room a shelter must offer is RestClearance, tested separately (5.1).
 UENUM()
 enum class EBodySizeClass : uint8 { Small, Medium, Large, Huge, Colossal };
@@ -104,6 +108,8 @@ struct FBreedingTuning   // read by the breeding and hatching rules (3.3); the d
     UPROPERTY(EditAnywhere) float IncubationDays = 0.f;       // egg-layers: real days of warmth an egg needs
     UPROPERTY(EditAnywhere) float EggWarmthCelsius = 20.f;    // the effective temperature (5.4) at or above which an egg incubates
     UPROPERTY(EditAnywhere) float ParentalWindowDays = 0.f;   // age at which the young are weaned or fledged; younger than this is "near birth"
+    UPROPERTY(EditAnywhere) float RideableAgeDays = 0.f;      // real days from birth or hatching until it can carry a rider; 14 for both great dragons
+    UPROPERTY(EditAnywhere) float FullGrownAgeDays = 0.f;     // 28 for the Highland Dragon
 };
 
 USTRUCT()
@@ -138,6 +144,8 @@ public:
     UPROPERTY(EditAnywhere) float StableBondStrength = 0.6f;   // 0..1: the fixed strength of a Stable bond; only species that can be hired set it
     UPROPERTY(EditAnywhere) FGameplayTag Nature;   // Nature.Skittish flees, .Defiant turns, .Predatory attacks to kill
     UPROPERTY(EditAnywhere) bool bHasSexes = true;
+    UPROPERTY(EditAnywhere) ECreatureCleverness Cleverness = ECreatureCleverness::Stride;
+    UPROPERTY(EditAnywhere) float ForesightSeconds = 2.f;      // how far ahead the kind looks; a starting value
     UPROPERTY(EditAnywhere) FBreedingTuning Breeding;
     UPROPERTY(EditAnywhere) TSoftObjectPtr<UStateTree> Brain;
 
@@ -159,6 +167,8 @@ Taming data is only one group of the asset. The species asset also holds the gro
 | Awareness | threat memory, in seconds |
 | Fear | settle rate, sensitivity, and the hesitate, recover and flee thresholds (7.3), with how far a hesitating creature backs out past a fire's edge |
 | Brain movement | how the brain asks for paths, including the back-off of section 7.5 |
+
+`Cleverness` and `ForesightSeconds` belong to the kind and no bond changes them. They bound what [A Mind Under the Saddle](Creature-riding.md#a-mind-under-the-saddle) promises: which wishes a creature can recognise at all, from the next step to a whole purpose, and how far ahead it looks. The bond decides only how early it acts on a wish and how much it does. The [riding guide](<Creature-riding (Technical).md#4-rider-intent-and-creature-execution>) reads all three, for a ridden creature and for a companion at its keeper's side alike. In the specification's examples the large buffalo is `Path`, the horse `Stride`, the wolf `Quarry` and the royal dragon `Purpose`.
 
 The attack shapes are a list of rows that each name their action, not a map keyed by the action. The server's by-name tuning overrides, which let an operator change one number without a rebuild, cannot address the entries of a map in Unreal Engine 5.8, but they address an array row by index and name its action beside it.
 
@@ -454,6 +464,8 @@ struct FCreatureActionState
 UPROPERTY(ReplicatedUsing = OnRep_CurrentAction) FCreatureActionState CurrentAction;
 ```
 
+The behaviour state reflects the creature's phase of an encounter, not its current action, which already reaches clients as `CurrentAction`. A wolf is alert while it watches and while the circle closes, and every wolf of the pack is angry from the moment the circle has closed until the hunt ends, between waves included, unless fear or exhaustion overrides it. A state derived from the current move instead flipped each wolf between angry and alert every 1,5 to 2,5 seconds, raising and lowering its ears and hackles with every wave. Tied to the phase, five wolves on a dedicated server at 150 milliseconds each changed state three times in 84 seconds, and no minimum hold time was needed.
+
 The action is a gameplay tag and not an enum value, and each species maps the tags it uses to montages in its data (2.1). A new species then adds actions in data instead of growing one enum shared by every creature. The counter matters because a wolf that gives the same tell twice running would otherwise replicate an unchanged value. An unreliable multicast would lose the tell with every dropped packet, whereas replicated state converges on its latest value after a drop; at a tenth of packets dropped and 150 milliseconds of latency, clients still saw the tell before every lunge, and on a dedicated server every tell, lunge, bite and howl of the wolf encounter arrived by tag.
 
 A creature's attack is an action of the body's shared [action slot](<Melee-combat (Technical).md#41-the-action-slot>), the same slot that holds a player's swings, and its phases carry what the encounter needs to read. The wolf's lunge has four: a tell of 0,7 seconds, an open run-up at the sprint that ends when the wolf reaches leap distance (3,5 metres) or gives up after 2,5 seconds, a leap of 0,35 seconds that ends in the hit, and 0,5 seconds of recovery. The brain commits the run-up phase when it starts the action, so a wolf in its run-up cannot also bite, and a bite, which repeats every 1,2 seconds, is pressed again only while the brain keeps asking for it. The brain keeps the tactics only: which wolf attacks, when, and the pack's turn-taking (7.7). In networked tests every lunge leapt 1,1 to 1,3 seconds after its tell began and hit 0,31 seconds after the leap.
@@ -493,7 +505,7 @@ UPROPERTY(EditAnywhere) float HesitateFearAt = 0.35f;     // at or above this fe
 UPROPERTY(EditAnywhere) float RecoverFearBelow = 0.25f;   // it attacks again only once fear has fallen below this
 ```
 
-A creature above `HesitateFearAt` leaves the fire's zone and holds its attack orders until its fear is under `RecoverFearBelow`; a species also carries a flee threshold above both, past which it runs rather than backs away. The circle that results paces at the edge of the light and attacks far less often, without the fire making the player immune.
+A creature above `HesitateFearAt` leaves the fire's zone and holds its attack orders until its fear is under `RecoverFearBelow`; a species also carries a flee threshold above both, past which it runs rather than backs away. The circle that results paces at the edge of the light and attacks far less often, without the fire making the player immune. A ridden mount does not use these radii: it goes round a fire at a distance its courage sets, under [Creature Riding (Technical)](<Creature-riding (Technical).md#62-the-refusal-check>), and takes its fear from the same scale.
 
 ### 7.4 Troughs and Rest Spots as Smart Objects
 

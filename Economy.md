@@ -30,7 +30,7 @@ A merchant who never leaves the city walls still profits from the road, because 
 
 ## Trade Routes and the Weight of Goods
 
-Because every item carries real weight under the rules in [Inventory](Inventory.md), moving goods is itself an act with cost and risk, and regions specialize: ore from the mountains, reagents from the swamps, and food from the plains each command different prices in different places, and the gap between them is a merchant's living. Carrying that value across open country makes traders and their caravans natural prey, which ties the economy directly to [Conflict and PvP](Conflict-and-pvp.md) and to the raiding of supply lines in [Raids and Conquest](Raids.md).
+Because every item carries real weight under the rules in [Inventory](Inventory.md), moving goods is itself an act with cost and risk, and regions specialise: ore from the mountains, reagents from the swamps, and food from the plains each command different prices in different places, and the gap between them is a merchant's living. The bulk goods show it most plainly: a whole [log](Gathering.md#timber-stone-and-ore) or a great chunk of ore goes nowhere without an animal to haul it or hands to break it down. Carrying that value across open country makes traders and their caravans natural prey, which ties the economy directly to [Conflict and PvP](Conflict-and-pvp.md) and to the raiding of supply lines in [Raids and Conquest](Raids.md).
 
 ## Currency and the Fight Against Inflation
 

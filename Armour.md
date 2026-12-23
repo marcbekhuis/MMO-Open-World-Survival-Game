@@ -12,6 +12,8 @@ Armour is worn in layers, and the layers add up. A padded gambeson softens blows
 
 Which piece matters most depends on who is attacking. Attackers that come in from the flanks, such as a [wolf](Creatures/Wolf.md) pack, meet a standing body on its side, so their lunges land on the arms far more often than on the torso, and sleeves of mail or leather are worth as much against them as a breastplate. A traveller who armed the chest and left the arms bare has armoured against the duellist and not against the pack.
 
+Some attackers hit too hard for light protection to matter. A dragon's claw or bite, such as a [Highland Dragon](Creatures/Highland-dragon.md)'s, is not survived without heavy armour; an unarmoured body dies at once, and reading the tell before the blow is the only defence it has.
+
 The gaps are why technique matters against armour. A thrust with its narrow point is the weapon that finds a gap, and a light blade aimed at the joints of a plated opponent does far more than one beaten against the plate. The [Combat Skills](Skills/Combat.md) that refine aim and edge alignment are worth most against the best-armoured enemies.
 
 ## Materials Against Blows
