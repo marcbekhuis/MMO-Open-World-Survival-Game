@@ -93,6 +93,9 @@ public:
     UPROPERTY(EditAnywhere) float TakeoffAirspeedEmpty = 14.f;    // m/s; scales with sqrt(mass ratio)
     UPROPERTY(EditAnywhere) float GroundAcceleration = 4.f;       // m/s^2 during a run-up
     UPROPERTY(EditAnywhere) float WingspanM = 12.f;
+    UPROPERTY(EditAnywhere) float FoldedSpanM = 3.f;              // width of the body with the wings shut (section 5.5)
+    UPROPERTY(EditAnywhere) float BodyLengthM = 6.f;
+    UPROPERTY(EditAnywhere) float FoldTimeS = 0.3f;               // from spread to folded, and back
     UPROPERTY(EditAnywhere) float BestGlideRatio = 12.f;
     UPROPERTY(EditAnywhere) float StallSpeed = 9.f;
     UPROPERTY(EditAnywhere) float CuppedGlideRatio = 1.4f;        // wings cupped against the air: a descent of about 35 degrees
@@ -135,6 +138,15 @@ enum class EFlightSubMode : uint8
     RigGlide         // a character on a wing-rig
 };
 
+struct FGapPlan                       // a passage through a narrow gap, section 5.5
+{
+    bool bCommitted = false;
+    FVector MouthSI = FVector::ZeroVector;
+    FVector ExitSI = FVector::ZeroVector;
+    float EntrySlopeRad = 0.f;
+    float Fold = 0.f;                 // the smallest WingFold that fits the width
+};
+
 struct FFlightState
 {
     EFlightSubMode SubMode = EFlightSubMode::None;
@@ -144,6 +156,7 @@ struct FFlightState
     int8  AvoidSide = 0;              // -1 left, +1 right: the way a turn from terrain was begun, kept until it is over
     uint8 ManoeuvreIndex = 0;         // with ManoeuvrePhase, the place in the programme being flown
     uint8 ManoeuvrePhase = 0;
+    FGapPlan Gap;                     // kept from the commitment until the wings are open again
 };
 ```
 
@@ -169,7 +182,7 @@ bool UFlightComponent::SolveFlight(const FRiderIntent& Intent, float DeltaTime, 
     const FWindSample Wind = WindField->SampleBase(GetActorLocationSI(), GetWorld()->GetTimeSeconds());
 
     Out = FlightRules::Advance(Species, Flight, Intent, Wind, GetFlightContext(), DeltaTime);
-    Out = Instinct::Apply(Species, Flight, Out, GetInstinctInputs());       // the safe descent, terrain avoidance
+    Out = Instinct::Apply(Species, Flight, Out, GetInstinctInputs());       // the safe descent, terrain avoidance, narrow passes
     return true;
 }
 
@@ -195,9 +208,9 @@ The answer to the rider comes in two parts. The body answers first: within 0,3 s
 
 ### 3.2 Prediction
 
-The riding guide sends `FRiderIntent` through an extended saved move. Flight adds the predicted state that changes how the next step integrates: the sub-mode, the wing fold, the commanded load factor, the wing strain, the side of a turn away from terrain, and the place in a manoeuvre. These travel in a subclass of [`FCharacterNetworkMoveData`](https://dev.epicgames.com/documentation/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine), filled in `ClientFillNetworkMoveData` and written in `Serialize`, with a matching `FSavedMove_Character` subclass so replays after a correction reproduce them, as Epic's networked-movement page describes.
+The riding guide sends `FRiderIntent` through an extended saved move. Flight adds the predicted state that changes how the next step integrates: the sub-mode, the wing fold, the commanded load factor, the wing strain, the side of a turn away from terrain, the plan for a narrow pass, and the place in a manoeuvre. These travel in a subclass of [`FCharacterNetworkMoveData`](https://dev.epicgames.com/documentation/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine), filled in `ClientFillNetworkMoveData` and written in `Serialize`, with a matching `FSavedMove_Character` subclass so replays after a correction reproduce them, as Epic's networked-movement page describes.
 
-The mount's instincts are the hard part, because the creature's AI runs on the server. The most frequent ones therefore live inside the movement rules. The safe descent and terrain avoidance in `Instinct::Apply` read only the flyer's state, a terrain-clearance trace, and a safety margin derived from the bond and replicated to the owning client as a quantised value, so the client predicts the mount levelling out at the same height the server does. Decisions that need perception, memory, or a search of the ground — a landing place, a storm landing, a fear-driven bolt, the breath turn-down, the leviathan's raid climb — stay on the server and use the riding guide's schedule: the server announces each for a move further ahead than a full round trip, and both machines begin it in the same move. At a delay of 150 milliseconds, launches, landings, dives, and hovers then pass without a correction.
+The mount's instincts are the hard part, because the creature's AI runs on the server. The most frequent ones therefore live inside the movement rules. The safe descent, terrain avoidance, and the [narrow pass](#55-narrow-passes) in `Instinct::Apply` read only the flyer's state, a terrain-clearance trace, and safety margins derived from the bond, the animal's character, and the situation and replicated to the owning client as quantised values, so the client predicts the mount levelling out at the same height the server does. Decisions that need perception, memory, or a search of the ground — a landing place, a storm landing, a fear-driven bolt, the breath turn-down, the leviathan's raid climb — stay on the server and use the riding guide's schedule: the server announces each for a move further ahead than a full round trip, and both machines begin it in the same move. At a delay of 150 milliseconds, launches, landings, dives, and hovers then pass without a correction.
 
 **Onlookers.** Other clients draw a flyer from replicated updates, and two rules keep it smooth. A gap in position is measured in time, not distance: whatever the flyer covers in half a second is eased out over half a second, so a late update makes it slow or hurry a little and never jump. The engine's own smoothing gives up at a fixed gap, 3,84 metres for a walking body, and a dragon gliding at 64 metres a second covers that in 60 milliseconds. The attitude is eased over the interval between the last two updates rather than chased at the species' roll rate, because a client that draws more frames than it receives updates otherwise turns the body in one frame and holds it still in the next, which shows as a stutter in every roll and loop. A handoff between servers delays an update in the same way and relies on the same two rules.
 
@@ -205,7 +218,7 @@ The mount's instincts are the hard part, because the creature's AI runs on the s
 
 The engine offers no volumetric navigation, so the creature's AI steers through the air with direct steering rather than pathfinding. Three inputs are enough for every flight the design calls for: a coarse altitude grid holding the highest terrain and static structure per tile, baked with the level, which gives a safe cruising height along a straight line; forward terrain-clearance traces using a swept shape the width of the wingspan, from the engine's [collision traces](https://dev.epicgames.com/documentation/unreal-engine/traces-in-unreal-engine---overview); and the ground [navigation mesh](https://dev.epicgames.com/documentation/unreal-engine/navigation-system-in-unreal-engine) at the destination, used only for the final approach and for walking out of a clearing after landing. A mount heading home without its rider, or a leviathan following its migration, flies the same way. Third-party volumetric navigation plugins exist but are not required.
 
-Three rules make that steering hold up. The clearance is measured across the whole wingspan, because probes at the body and the wingtips alone let a cliff 40 metres wide pass unseen between them. A flyer that turns away from terrain keeps the side it chose, in `AvoidSide`, until the way out no longer lies behind it. A [Highland Dragon](Creatures/Highland-dragon.md) needs more than four seconds to roll from one full bank to the other, and near the end of a cliff the nearest way out changes from step to step, so a flyer that decides afresh each time rolls to and fro into the face. And a flyer that cannot clear high ground in time does not try: it turns along it and climbs until it can cross or has passed its end. At full power a Highland Dragon climbs 0,8 metres a second, so along a windward face the rising air does most of that work.
+Three rules make that steering hold up. The clearance is measured across the whole wingspan, because probes at the body and the wingtips alone let a cliff 40 metres wide pass unseen between them. A flyer that turns away from terrain keeps the side it chose, in `AvoidSide`, until the way out no longer lies behind it. A [Highland Dragon](Creatures/Highland-dragon.md) needs more than four seconds to roll from one full bank to the other, and near the end of a cliff the nearest way out changes from step to step, so a flyer that decides afresh each time rolls to and fro into the face. And a flyer that cannot clear high ground in time does not try: it turns along it and climbs until it can cross or has passed its end. At full power a Highland Dragon climbs 0,8 metres a second, so along a windward face the rising air does most of that work. Before it turns, it looks for a gap in the obstacle that its body fits through with the wings drawn in, as [section 5.5](#55-narrow-passes) describes.
 
 Small flyers need finer senses. The altitude grid is coarse, about 10 metres to a tile, and shows neither a post nor a branch, so a flyer below about 2 metres of wingspan also traces for thin obstacles near its perches and climbs out on a heading clear of them. The free air the instinct keeps beneath a flyer is counted in wingspans, not metres, so a songbird can flit between trunks at a height where a dragon would never fly. Flyers keep apart by steering and have no body collision with each other, and small birds have none with people either.
 
@@ -369,6 +382,33 @@ Aerobatics are data. A `UFlightManoeuvre` is a list of phases, each with a roll 
 - **A dry run comes first.** Before the first phase the rules fly the whole programme ahead on plain data, through to level flight again and not merely to its last phase, and compare the lowest point and the highest speed with the room and the species' limits. If it does not fit, a wild flyer does not begin it and a ridden one refuses with its tell.
 - **Who asks.** A creature's AI requests a manoeuvre with a weight for its size and mood: small flyers often and freely, large ones to shake off a pursuer, to reverse onto one, or once in a while for no reason but the joy of it. A rider requests one through the intent, and the bond decides how readily the mount obliges.
 - **The view.** The seat follows through the comfort filter of [Creature Riding (Technical)](<Creature-riding (Technical).md#13-presentation-in-first-person>), which can hold the horizon and scale the roll.
+
+### 5.5 Narrow Passes
+
+A gap narrower than the wingspan is flown as a `Glide` with the wings drawn in, on a plan made before the flyer commits, as a stoop is. `Instinct::Apply` makes the plan inside the predicted move. It needs only the flyer's state, sweeps against the terrain and structures, and two replicated values, so the owning client reaches the same decision as the server.
+
+**Finding the gap.** When the sweep of the spread wings along the path is blocked, a second sweep is made with the body alone, `FoldedSpanM` wide and as high as the body with its rider. It is tried on the path and on a few lines to either side that the flyer can still reach. If one comes through, the passage runs from where the spread sweep is first blocked to where it is free again. If none does, or no free air appears within the look-ahead, there is no gap, and the avoidance of [section 3.3](#33-steering-through-the-air) turns the flyer away.
+
+**Judging it.** The rules fly the passage ahead on plain data, with the dry run that [manoeuvres](#54-manoeuvres) use. The wings close over `FoldTimeS` before the mouth and stay closed for the length of the passage plus `BodyLengthM`, then open over the same time. While they are closed the flyer follows a falling arc with the drag of the fold, and the sweep follows that arc and not the straight line. A few entries are tried, from a slight rise to a steep descent, with a dive ahead of the mouth when there is height for one and with the smallest `WingFold` that fits the width. An entry passes when all of these hold:
+
+- the body clears both sides, the floor, and any roof along the arc, with the margin added;
+- the height `H` of the curve in [section 5.2](#52-the-dive-to-glide-curve), taken from the speed and angle at the exit and multiplied by the bond margin of [section 5.3](#53-the-safe-descent), is free below the point where the wings are open again;
+- there is room beyond the exit to turn or climb away from whatever stands there.
+
+The cheapest entry that passes is flown. These figures for a Royal Dragon in a passage 30 metres long, reckoned from the energy model with a fold time of 0,4 seconds and not yet flown, show how speed and height replace each other:
+
+| Entry | Height at the exit against the mouth | Further height to come level |
+|---|---|---|
+| 25 m/s, level | 34 metres lower | 26 metres |
+| 35 m/s, level | 21 metres lower | 12 metres |
+| 45 m/s, level | 15 metres lower | 8 metres |
+| 45 m/s, rising at 10 degrees | about the same, after an arc 4 metres high | 2 metres |
+
+A [Highland Dragon](Creatures/Highland-dragon.md), with a longer body, a fold time of about a second, and a comfort factor of 1,8, needs nearly 100 metres of height for the same passage at 45 metres a second in level entry.
+
+**Committing or turning away.** The last moment to decide lies one evasive turn before the mouth: the distance flown while the flyer rolls into its bank at `RollRateDegS`, plus the radius of a turn at `ComfortLoadFactor`. The look-ahead is always longer than that. Without a passing entry by then the flyer turns away and keeps its side in `AvoidSide`. With one it stores the plan in `FFlightState::Gap` and holds to it, so it does not waver at the mouth. It goes on checking the plan until the wings begin to close and turns away if the gap is no longer free. After that there is no way back, and anything that enters the passage is met as an [impact](#34-touching-things-in-the-air).
+
+**Character and situation.** Two values decide whether a flyer takes a gap that it could clear, and the creature's AI sets both. The first is the margin on the width and the arc. The animal's own character gives its resting value, narrow for a bold flyer and wide for a cautious one, being hunted or in pursuit narrows it further, and for a ridden flyer the bond scales it. It is replicated to the owning client as a quantised value beside the margin of the safe descent, and like that one it never reaches zero. The second is the appeal of the passage, weighed against the cost of flying over or around. The time it saves counts for more with an impatient animal, and a thrill-seeker adds a value for the passage itself, so it goes through with no need at all and now and then heads for a gap that is not on its way. It is replicated in the same way. A wild flyer's AI steers for such a gap as it would for any other goal. Under a rider, a look into the gap is reason enough to take it, and the margin alone decides; a ridden flyer seeks a gap of its own accord only as one of the small liberties of [Flight](Flight.md#reading-the-rider-in-the-air), under the same limits.
 
 ## 6. The Wind Field
 
@@ -583,6 +623,8 @@ Prototyping should demonstrate each of the following before the system is consid
 | A flyer drives its wings past the strain limit | It takes a wing wound, climbs weaker and refuses hard curves until treated, and a grave wound brings it down |
 | A Royal Dragon asked for a barrel roll at 400 metres and again at 60 | It flies the first and ends level; it refuses the second with its tell |
 | A flyer turning away from a cliff near its end, at two speeds and every bank | It keeps the side it chose and never meets the face |
+| A Royal Dragon led at a cleft 12 metres wide and 30 long: at 45 metres a second, at cruise with 100 metres of depth below, and at cruise low over the floor | It shoots through the first with its wings shut; it dives through the second and comes out faster; it turns away from the third early and gently |
+| The same cleft for a bold, an impatient, and a cautious wild dragon, none of them in danger, then for the cautious one while it is hunted, and a cleft narrower than the folded body for all | The bold one goes through for its own sake, the impatient one when it is the shorter way, and the cautious one goes over until it is hunted; none tries the narrower cleft |
 | A gliding dragon watched by a client whose updates arrive up to 200 milliseconds late | It slows and hurries a little, and never jumps or stutters in a roll |
 | A wing-rig in strong ridge lift | It cannot hold its height or rise; only its ground speed changes |
 | A wing-rig flown level at 14 metres a second, dived and pulled up, and landed with and without a flare | The first holds four to one; the second regains part of its height; the flared landing is soft, the other hurts |
