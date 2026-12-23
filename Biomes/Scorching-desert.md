@@ -24,6 +24,10 @@ Heat and dehydration are the constant threats, draining the survival reserves co
 
 Permanent settlement inside the deep desert is rare to the point of legend; the country simply will not support it. What takes hold instead clings to the margins, the prospector camps and trader outposts at the mesa border, and the fiercely defended oasis settlements that grow up around the few reliable sources of water. To hold water in the desert is to hold power over everyone who must cross it.
 
+## Inspiration
+
+[Dune](https://en.wikipedia.org/wiki/Dune_(2021_film)), in the films of 2021 and 2024, has the silence, the size, and the heat, and a worm whose coming is read in moving sand long before it breaks the surface. [Lawrence of Arabia](https://en.wikipedia.org/wiki/Lawrence_of_Arabia_(film)) shows the desert as an opponent without any monster in it: distance, thirst, and a rider who begins as a dot in the shimmering air. The dunes of the [Namib](https://en.wikipedia.org/wiki/Namib) and the [Empty Quarter](https://en.wikipedia.org/wiki/Rub%27_al_Khali) are the reference for their shape, their colour, and the way light moves over them in a day.
+
 ## Continue Reading
 
 Continue with the [Sandworm](../Creatures/Sandworm.md) that rules the dunes, the bordering [Mesa](Mesa.md), [Survival](../Survival.md) for the heat and thirst the biome turns against a traveller, and [Raw Materials](../Items/Raw-materials.md) for sand, salt, and the desert bloom.

@@ -25,6 +25,10 @@ For all its generosity the forest has teeth. Wolf packs, green goblin ambushes, 
 
 The forest supports a scattering of modest habitation: travelling merchant routes thread through it, and small cabin settlements take hold in its clearings, offering a player the occasional outpost of safety and trade without ever feeling as secure as a town on the open plains. It is country settled lightly, by people who want the forest's resources and accept its risks.
 
+## Inspiration
+
+The forest is the woodland most people already carry in their heads, so it is drawn from real ones. [Białowieża](https://en.wikipedia.org/wiki/Bia%C5%82owie%C5%BCa_Forest), on the border of Poland and Belarus, is the last large piece of the old lowland forest of Europe, with dead oaks left where they fell and new trees growing out of them. [Kingdom Come: Deliverance](https://en.wikipedia.org/wiki/Kingdom_Come:_Deliverance) shows how such a wood feels to walk in: paths that lead somewhere, a clearing with a charcoal burner, a poacher who would rather not be seen. [Ithilien](https://en.wikipedia.org/wiki/Ithilien) in The Lord of the Rings adds the last thing, a mild country full of herbs and old traces of people, where rangers lie hidden. It is friendly, and it is never quite empty.
+
 ## Continue Reading
 
 Continue with the [Wolf](../Creatures/Wolf.md) that hunts it, the [Red Deer](../Creatures/Red-deer.md) it feeds on, the [Minotaur](../Creatures/Minotaur.md) that haunts its deepest ruins, the [Pixie](../Creatures/Pixie.md) colonies of its glades, [World Design](../World.md) for the wider world it opens onto, the [Ancient Forest](Ancient-forest.md) and [Tundra](Tundra.md) that lie beyond it, the [Quest System](../Quests.md) for the work its settlements offer, and [Raw Materials](../Items/Raw-materials.md) for timber, herbs, and hides.

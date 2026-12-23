@@ -22,13 +22,17 @@ The best-known inhabitants are the [Golden Goblins](../Creatures/Golden-goblin.m
 
 ## Hazards and Travel
 
-The dark is the first hazard and the one beneath all the others. Torches and lamps burn out, and a traveller who runs out of light in an unlit stretch of tunnel is blind among things that are not. The cold and damp of the lower reaches feed the exposure that [Survival](../Survival.md) tracks, and the rivers can sweep a careless swimmer into a sump with no air above it. Rockfalls and collapses can seal a passage behind a group, loose scree hides drops into chasms, and in a maze where every gallery looks alike, simply getting lost is a serious danger. Sound carries far underground, so fighting, digging and shouting all travel further than a player expects, and whatever is listening knows where to come and look.
+The dark is the first hazard and the one beneath all the others. Torches and lamps burn out, and a traveller who runs out of light in an unlit stretch of tunnel is blind among things that are not. The cold and damp of the lower reaches feed the exposure that [Survival](../Survival.md) tracks, and the rivers can sweep a careless swimmer into a sump with no air above it. Rockfalls and collapses can seal a passage behind a group, loose scree hides drops into chasms, and in a maze where every gallery looks alike, simply getting lost is a serious danger. Sound carries far underground, so fighting, digging and shouting all travel further than a player expects, and whatever is listening knows where to come and look. Miners who have worked the deepest galleries say that something down there has no use for light at all, and they lower their voices to say it.
 
 Players adapt by travelling prepared: enough light and fuel for the trip back as well as the trip in, rope for the drops, a map or a guide, and a plan for what happens if someone dies, because a body left in golden goblin country will not be there for long.
 
 ## Settlement Patterns
 
 No one settles the caverns in the ordinary sense. The [Dwarven Settlements](../Structures/Dwarven-settlements.md) carved into the mountains push their deepest workings toward them for ore and crystal, and the breaches those mines make are the main way the caverns and the surface meet, along with the cave mouths and sinkholes of the [Mountain Range](Mountain-range.md). Player groups build fortified camps at cavern entrances and in defensible galleries near crystal seams, outposts that depend on supply from above and exist to hold what the deep gives up.
+
+## Inspiration
+
+The fear comes from [The Descent](https://en.wikipedia.org/wiki/The_Descent): passages a body barely fits through, a light that is running out, and the knowledge that something in the dark can hear. The wonder has three sources. [Moria](https://en.wikipedia.org/wiki/Moria,_Middle-earth) in The Lord of the Rings gives the halls beyond the reach of any torch and the thought that someone once dug too deep. [Made in Abyss](https://en.wikipedia.org/wiki/Made_in_Abyss) gives the pull of a depth that grows stranger and lovelier with every layer, and that asks more for the way back than for the way in. The real caves give the measure: [Hang Sơn Đoòng](https://en.wikipedia.org/wiki/Hang_S%C6%A1n_%C4%90o%C3%B2ng) in Vietnam, large enough to hold a forest under its fallen roof, and the [Cave of the Crystals](https://en.wikipedia.org/wiki/Cave_of_the_Crystals) at Naica in Mexico.
 
 ## Continue Reading
 

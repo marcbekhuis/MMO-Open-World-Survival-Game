@@ -24,6 +24,10 @@ The bamboo jungle is a biome of ambush. Concealed traps and the spiders' hunting
 
 What settlement exists here is small, hidden, and built upward, with villages raised on stilts, lashed platforms, and suspended bridges above the flood-prone ground. These communities use the same verticality the predators do, keeping above the danger and out of easy sight, and they belong to people who have made their peace with a biome that never fully reveals itself.
 
+## Inspiration
+
+The groves of [Anji](https://en.wikipedia.org/wiki/Anji_County) in China and the bamboo forest of [Arashiyama](https://en.wikipedia.org/wiki/Bamboo_Forest_(Kyoto,_Japan)) near Kyoto are the reference for the light, the sound of the stalks, and how little a person sees between them. [Kong: Skull Island](https://en.wikipedia.org/wiki/Kong:_Skull_Island) shows what such a place can hide, in the scene where some of the stalks turn out to be legs.
+
 ## Continue Reading
 
 Continue with the [Bamboo Spider](../Creatures/Bamboo-spider.md) that hunts the groves, the neighbouring [Jungle](Jungle.md), [Crafting](../Crafting.md) for what the bamboo provides, and [Raw Materials](../Items/Raw-materials.md) for bamboo, fibre, and reed sap.

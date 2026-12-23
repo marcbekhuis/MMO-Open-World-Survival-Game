@@ -25,6 +25,10 @@ The plains are safe by the standards of this world, not by the standards of a tu
 
 The plains suit settlement well, and human towns in particular take root here, along the rivers where water, grazing, and easy travel meet. The biome's safety and openness make it a natural place for the roadside villages and growing towns described in [Human Settlements](../Structures/Human-settlements.md), and for the early bases of players still learning what the frontier costs.
 
+## Inspiration
+
+[Rohan](https://en.wikipedia.org/wiki/Rohan,_Middle-earth) and the [Shire](https://en.wikipedia.org/wiki/Shire_(Middle-earth)) of The Lord of the Rings, filmed in New Zealand, have the look: wide grass in the wind, green hills with smoke above a roof, and mountains far behind them. [Red Dead Redemption 2](https://en.wikipedia.org/wiki/Red_Dead_Redemption_2) has the pace, and the plains are the first place for the quiet ride that [Art Direction](../Art-direction.md#contrast-as-mood) asks for. From [Ghost of Tsushima](https://en.wikipedia.org/wiki/Ghost_of_Tsushima) comes the wind that is seen in every field, and a clear colour to each stretch of land, though not its painted saturation. Nature films such as [Planet Earth](https://en.wikipedia.org/wiki/Planet_Earth_(2006_TV_series)) are the measure for animals and light.
+
 ## Continue Reading
 
 Continue with the [Large Buffalo](../Creatures/Large-buffalo.md) that grazes the riverbanks, the [Red Deer](../Creatures/Red-deer.md) herds beside it, the [Titan Turtle](../Creatures/Titan-turtle.md) that crosses the grasslands, the [Highland Dragon](../Creatures/Highland-dragon.md) that comes down from the mountains to hunt them, the [Red Goblin](../Creatures/Red-goblin.md) war-hosts that raid its edges, [Human Settlements](../Structures/Human-settlements.md) that take root along the rivers, and [Raw Materials](../Items/Raw-materials.md) for flax, grain, and limestone.

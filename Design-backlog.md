@@ -45,6 +45,10 @@ The system-area gaps identified during the content-and-tone session have now bee
 
 - **Confirm the provisional kit dimensions (8 November 2026).** The kit specification in [Building System (Technical)](<Building-system (Technical).md>) marks the doorway, double doorway, door clearance, window openings, stair, and roof dimensions provisional. The stair of fifteen 0,20-metre rises over a 3-metre run needs a movement and headroom test before the dimensions become canon.
 
+- **A blind hunter for the Deep Caverns (23 December 2026).** The user wants a creature in the deepest passages that has no use for light and hunts by sound, in the manner of The Descent. To be worked out in a design interview of its own: its body and how it moves in narrow rock, how well it hears and what it cannot tell apart, what a silent player can do in front of it, how it lives beside the [Golden Goblins](Creatures/Golden-goblin.md) and the [Minotaur](Creatures/Minotaur.md), and what it leaves. [Deep Caverns](Biomes/Deep-caverns.md#hazards-and-travel) only hints at it.
+
+- **Giants of the Jungle (23 December 2026).** The user wants one or more enormous animals that simply live in the [Jungle](Biomes/Jungle.md#creatures), as in Kong: Skull Island. The biome shows their tracks, their lanes through the trees, and old bones. Each needs an interview of its own: what it is, what it eats, whether it notices people at all, and how it differs from the [Titan Turtle](Creatures/Titan-turtle.md) and the elder beasts.
+
 ## Open questions
 
 Questions awaiting the user's direction before the design can commit. Phrase each as a concrete question, with the options or trade-offs noted where they are known.

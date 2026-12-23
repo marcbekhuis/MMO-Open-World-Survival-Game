@@ -28,6 +28,10 @@ The mountains threaten in more ways than combat. Avalanches, chasms, and falling
 
 The range is dwarven country above all. The stone-hewn holds and forge-centres of [Dwarven Settlements](../Structures/Dwarven-settlements.md), home to the [dwarves](../Races/Dwarf.md), are built for permanence and defence against everything the mountains throw at them, and the highland watch-fortresses and shrines of other cultures hold what defensible ground remains. Settlement here means engineering against the cold, the snow loads, and the exposed passes, which is exactly the discipline the dwarves have built their culture around.
 
+## Inspiration
+
+Real mountains come first: the avalanches and the thin air of the [Himalayas](https://en.wikipedia.org/wiki/Himalayas), and passes such as the [Great St Bernard](https://en.wikipedia.org/wiki/Great_St_Bernard_Pass) in the Alps that people have crossed for thousands of years and that snow shuts for most of each year. [God of War](https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)) of 2018 shows how heavy stone, snow, and dwarven work sit together. Its glowing runes and its gods stay out of these mountains.
+
 ## Continue Reading
 
 Continue with the [Stone Giant](../Creatures/Stone-giant.md) that roams the heights and its tiers, the [Young](../Creatures/Young-stone-giant.md), [Adult](../Creatures/Adult-stone-giant.md) and [Elder](../Creatures/Elder-stone-giant.md) giants, the [Highland Dragon](../Creatures/Highland-dragon.md) that roosts on its highest ledges, [Dwarven Settlements](../Structures/Dwarven-settlements.md) carved into the stone, the [Deep Caverns](Deep-caverns.md) beneath it, the [Red Goblin](../Creatures/Red-goblin.md) war-camps of its foothills, the [Golden Goblin](../Creatures/Golden-goblin.md) colonies that infest its mines, [Survival](../Survival.md) for the cold and altitude the range turns against a traveller, and [Raw Materials](../Items/Raw-materials.md) for its ores and crystals.

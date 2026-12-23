@@ -24,6 +24,10 @@ Cold and exposure are the relentless pressures here, draining the survival reser
 
 The tundra supports little permanent settlement. What endures is small, hardy, and purposeful: hunters' camps and frontier outposts that exist to work the furs and the rare materials and to shelter those passing through, built low and warm against the wind. Few choose to live here, and those who do are usually after something the cold country guards.
 
+## Inspiration
+
+[The Long Dark](https://en.wikipedia.org/wiki/The_Long_Dark) is the closest game to this country. It is about listening to the wind, counting matches, and meeting a wolf in a blizzard, and it is beautiful all the while. The snow forest of the real [taiga](https://en.wikipedia.org/wiki/Taiga) gives the trees, the low sun, and the months in which the snow never leaves.
+
 ## Continue Reading
 
 Continue with the [Ancient Deer](../Creatures/Ancient-deer.md) that haunts the snow, the temperate [Forest](Forest.md) that borders the cold, [Survival](../Survival.md) for the exposure the tundra turns against a traveller, and [Raw Materials](../Items/Raw-materials.md) for its herbs, pelts, and ice.

@@ -122,6 +122,8 @@ See also: [Creatures index](../Creatures.md), and the biome it inhabits, [<Biome
 
 A region file living flat under `Biomes/`. Reach top-level files and other subfolders with `../`. List
 the biome's fauna and link each creature, and ensure each of those creatures links back to this biome.
+Biome files carry a short `## Inspiration` section before `## Continue Reading`, on the terms given for
+system documents above, though what is left behind is named only where a reader would otherwise copy it.
 
 ```markdown
 # <Biome Name>

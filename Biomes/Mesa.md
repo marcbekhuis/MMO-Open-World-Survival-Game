@@ -24,6 +24,10 @@ Heat, dehydration, sudden dust storms, and long stretches without shelter make t
 
 The mesa is settled by those with nowhere gentler to go: outcasts, prospectors, traders, and wanderers from many cultures, who raise small communities in defensible pockets of the rock. These mixed settlements are a rich source of quests and friction, mining disputes, caravan protection, hidden outlaw camps, and the fragile alliances struck between people the rest of the world has pushed to its margins.
 
+## Inspiration
+
+The mesa looks to New Austin in [Red Dead Redemption 2](https://en.wikipedia.org/wiki/Red_Dead_Redemption_2), with its red rock, dry gullies, and thunderstorms that stand on the horizon for an hour before they arrive. The stone itself is that of [Monument Valley](https://en.wikipedia.org/wiki/Monument_Valley) and [Bryce Canyon](https://en.wikipedia.org/wiki/Bryce_Canyon_National_Park). There are no cowboys and no rail lines in it, only the land.
+
 ## Continue Reading
 
 Continue with the [Royal Dragon](../Creatures/Royal-dragon.md) that nests in its cliffs, the [Red Goblin](../Creatures/Red-goblin.md) war-camps in its canyons, the bordering [Scorching Desert](Scorching-desert.md), the [Building System](../Building-system.md) for the defensible settlements the rock invites, and [Raw Materials](../Items/Raw-materials.md) for its ores and clays.

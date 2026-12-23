@@ -18,11 +18,21 @@ The marsh hides its predators well. Alligators and large water snakes use the wa
 
 ## Hazards and Travel
 
-The swamp is the signature home of affliction. Toxic plants and fog apply lingering debuffs, and the damp, the rot, and the standing water breed the fevers and illness that [Survival](../Survival.md) treats as a regional hazard, making the swamp the one biome where disease is a planned-for danger rather than a rare misfortune. The footing is treacherous too, with quicksand, sinkholes, and concealed drop-offs waiting in poorly charted ground, so a traveller here moves slowly, watches the water, and treats the whole biome as a place that wants them to make a mistake. Travel follows the boat routes and the charted firm ground, a spider brood's flood is outrun by water, smoke and high ground, and the cure for the fevers is carried rather than hoped for.
+The swamp is the signature home of affliction. Toxic plants and fog apply lingering debuffs, and the damp, the rot, and the standing water breed the fevers and illness that [Survival](../Survival.md) treats as a regional hazard, making the swamp the one biome where disease is a planned-for danger rather than a rare misfortune. The footing is treacherous too, with quicksand, sinkholes, and concealed drop-offs waiting in poorly charted ground, so a traveller here moves slowly, watches the water, and treats the whole biome as a place that wants them to make a mistake.
+
+After dark there are the fireflies. On warm, still nights they gather in tight clouds above the water, each cloud about the size of a lantern and at the height where a lantern would hang, and from across a channel a traveller sees a camp, or the lamp of another boat. They keep to the places where their young live, over deep mud and drowned channels, so whoever steers for the light leaves the firm ground behind. Nothing about it is meant. It is a swarm of insects, and it has drowned more people than the alligators have.
+
+Those who work the marsh look twice before they follow anything that shines. A lamp burns yellow and steady, while a swarm is pale green and breathes, all its lights swelling and fading together, and it is too weak to show the reeds that stand beside it. As a boat comes within a few metres the cloud loosens and drifts apart. A loud noise or a large body moving nearby puts it out at once, so a stretch of water where every light dies in the same moment says as much as frogs that fall silent. Wind, rain, and cold keep them down. None of this helps against robbers, who hang a real lantern low over the water where a tired traveller hopes to find a camp.
+
+Travel follows the boat routes and the charted firm ground, a spider brood's flood is outrun by water, smoke and high ground, and the cure for the fevers is carried rather than hoped for.
 
 ## Settlement Patterns
 
 Permanent settlement in the swamp is sparse and purpose-built, raised on stilts and lashed platforms above the flood line by those who work the reagents and know the boat routes. It is country settled by specialists rather than by towns, people who accept the fevers and the predators for the wealth the marsh gives up to no one else.
+
+## Inspiration
+
+The [Dead Marshes](https://en.wikipedia.org/wiki/Dead_Marshes) of The Lord of the Rings set the mood: still water, a sadness in the air, small lights that lead people astray, and a guide nobody quite trusts. [Hunt: Showdown](https://en.wikipedia.org/wiki/Hunt:_Showdown) shows how such a place should play. Every broken twig, startled crow, and splash there gives someone away, so people move slowly and listen, and the worst thing in the marsh may well be another hunter.
 
 ## Continue Reading
 

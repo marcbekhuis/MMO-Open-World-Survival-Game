@@ -24,6 +24,10 @@ Storms are the defining hazard. A storm belt raises breakers that can roll a poo
 
 Nothing is settled on the deep ocean in the ordinary sense, because nothing can stand on it. The only permanent homes are ships and floating outposts. A ship is a settlement in motion, carrying its crew, cargo, and stores across the water as the base of a guild or a trading house. A floating outpost is a player-built platform moored to a fixed point at sea under the rules of the [Building System](../Building-system.md), kept by a guild as a waystation, a refuge for damaged ships, and a forward base for a hunt, and it is the only fixed structure the ocean holds. Both are fragile and expensive, and both exist because of what the sea offers: trade routes, deep-water catches, and the chance at the Kraken. The settlements that feed them lie on the [Coast](Coast.md).
 
+## Inspiration
+
+The fear of the deep comes from [Subnautica](https://en.wikipedia.org/wiki/Subnautica), where the sea is beautiful and terrible at once and the worst moment is looking down. Films from real deep-sea dives show the same thing without inventing anything: black water, [marine snow](https://en.wikipedia.org/wiki/Marine_snow) drifting through the light, and animals nobody expected. On the surface the model is the Kraken of [Pirates of the Caribbean](https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Man%27s_Chest), which takes a ship apart arm by arm, and the swell and the shared work of sailing are those of [Sea of Thieves](https://en.wikipedia.org/wiki/Sea_of_Thieves), on the terms given for the [Coast](Coast.md#inspiration).
+
 ## Continue Reading
 
 Continue with the shoreline that lies behind every voyage in [Coast](Coast.md), the [Kraken](../Creatures/Kraken.md) that rules the trenches, [Travel and Mounts](../Travel-and-mounts.md) for sailing and the ships themselves, [Weather, Time, and Seasons](../Weather-time-and-seasons.md) for the storms that define the ocean, [Raids](../Raids.md) for the scale of a world-event hunt, and [Creature Parts](../Items/Creature-parts.md) for what the Kraken brings up from the trenches.

@@ -28,6 +28,10 @@ The tide is the first hazard and the one a traveller can learn. Reef flats, tida
 
 The Coast supports three recurring kinds of settlement, each shaped by what the sea gives it. Fishing villages sit just above the tide line behind the dunes, their boats drawn up on the sand and their smokehouses and drying racks turning the daily catch into trade goods. Harbours take hold where a sheltered cove or a natural breakwater lets ships lie safely at anchor, growing into the trading hubs where cargo changes hands and crews are hired, and where the sea routes of [Travel and Mounts](../Travel-and-mounts.md) begin and end. Salvage camps are the rough cousins of both, temporary clusters of shelters and winches pitched on the shore nearest a wreck field, occupied for as long as the wrecks keep paying out. Their people know the local tides, and they keep taboos around night fishing and lone watches that the [Mermaid](../Creatures/Mermaid.md) gave them good reason to learn. The wider pattern of the world's settlements is set out in [Structures](../Structures.md).
 
+## Inspiration
+
+[Pirates of the Caribbean](https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Man%27s_Chest) lends the coast its appetite for adventure: harbours, wrecks, a ship coming out of the fog. [Sea of Thieves](https://en.wikipedia.org/wiki/Sea_of_Thieves) is the reference for moving water and shows how good it feels when a crew works a ship together. Its cartoon look stays behind.
+
 ## Continue Reading
 
 Continue with the open water past the last reef in [Deep Ocean](Deep-ocean.md), the [Mermaid](../Creatures/Mermaid.md) that haunts the wreck fields, the [Birds](../Creatures/Birds.md) that read the shore, the [Titan Turtle](../Creatures/Titan-turtle.md) that sometimes wades in, [Travel and Mounts](../Travel-and-mounts.md) for the ships that leave it, and [Weather, Time, Seasons](../Weather-time-and-seasons.md) for the fog and storms that shape it, and [Raw Materials](../Items/Raw-materials.md) for salt, sand, and pearls.
