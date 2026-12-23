@@ -48,7 +48,7 @@ Tamed creatures are shared within a guild, as structures are, under the rule set
 
 ## The Bond in the Saddle
 
-The bond built through the methods above matters at every moment a creature is ridden, not only at the point of taming, because a [mount](Travel-and-mounts.md) keeps its own instincts and its will to survive, and the bond decides how far it will follow its rider into danger. How that plays out in the saddle, from the controls and refusals to mounted combat, is set out in [Creature Riding](Creature-riding.md), and the rules flying mounts add are in [Flight](Flight.md).
+The bond built through the methods above matters at every moment a creature is ridden, not only at the point of taming, because a [mount](Travel-and-mounts.md) keeps its own instincts and its will to survive, and the bond decides how far it will follow its rider into danger. It also decides how well the creature reads the person it carries or follows, within what its kind is clever enough to understand, as [Creature Riding](Creature-riding.md#a-mind-under-the-saddle) sets out. How the rest plays out in the saddle, from the controls and refusals to mounted combat, is set out in [Creature Riding](Creature-riding.md), and the rules flying mounts add are in [Flight](Flight.md).
 
 ## Continue Reading
 
