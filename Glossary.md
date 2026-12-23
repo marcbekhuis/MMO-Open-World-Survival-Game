@@ -40,7 +40,7 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Settlement blueprint** — the dataset behind an NPC settlement: its layout, people and realm, settlement type, target residents, housing capacity, and service quotas. See [Settlement generation](Settlement-generation.md).
 
-**Lot** — a building plot in a settlement layout, carrying a fixed building shape. A landmark lot never changes; a function-pinned lot keeps its purpose but rolls its look; every other lot rolls freely. See [Settlement generation](Settlement-generation.md#fixed-layout-rolled-buildings).
+**Lot** — a building plot in a settlement layout, carrying a fixed building shape and, outside the great cities, the larger versions it can grow into on the same footprint. A landmark lot never changes; a function-pinned lot keeps its purpose but rolls its look; every other lot rolls freely. See [Settlement generation](Settlement-generation.md#fixed-layout-rolled-buildings).
 
 **Shape, function, style, variant** — the four levels a building on a lot is chosen in: the fixed massing, then what the building is for, then how its people dress it, then the small details such as doors, interior layout, roof additions, alleys, and underpasses. Each level may not change what the level above has fixed. See [Settlement generation](Settlement-generation.md#the-building-blueprint-hierarchy).
 
@@ -99,6 +99,8 @@ This glossary defines the recurring archetype terms the design relies on, so the
 **Witness** — one of a faction's own people who sees or hears an act against it and is alive and free when the encounter ends. A faction holds against a player only what a witness can tell, so an act nobody survives to report moves no standing. See [Reputation system](Reputation-system.md#witnesses).
 
 **Story thread** — an open matter between an NPC and someone it knows, such as a promised game or a question about a hunt, which the NPC picks up again on a later meeting. It grants nothing; its reward is the relationship. See [NPC Minds](NPC-minds.md#stories-that-keep-going).
+
+**Need** — what a large event leaves a particular person with, such as a missing brother or a mill without grain. It can become a systemic quest, and it closes for everyone once anyone has met it. See [A World That Answers](Living-world.md#how-an-event-travels).
 
 **Gossip** — what NPCs tell one another about what they saw, weakening with each telling and staying local. It changes how individual people treat a player and never moves standing. See [NPC Minds](NPC-minds.md#gossip).
 
@@ -179,6 +181,8 @@ This glossary defines the recurring archetype terms the design relies on, so the
 **Apex creature** — the top predator of a biome, which hunts and is not hunted there, such as the Kraken in the deep ocean. The term describes a creature's place in its habitat, not its size, so a gentle elder beast is not an apex creature. See [Kraken](Creatures/Kraken.md).
 
 **World boss** — a very large, singular creature whose encounter is of world-event scale rather than a routine fight. The server documents give it a long visibility radius, around 5 km against roughly 1,5 km for a player, so that it can be seen from afar. See [Server architecture](Server-architecture.md) and [Dynamic culling and render distance](Dynamic-culling-and-render-distance.md).
+
+**Unique creature** — a single animal unlike any other of its species, with its own ground and history, which nothing in the game announces and which returns about 90 real days after it is killed. It may be of any size, unlike a world boss. See [Populations and spawning](Populations-and-spawning.md#unique-creatures).
 
 **Spawn zone** — a stretch of ground that brings new creatures, or the people of camps and ruins, into the world: a weighted list of what lives there, each entry with the surface it may appear on, a carrying capacity, and a minimum below which it calls in new arrivals, always out of every player's sight and away from recent deaths. Creatures it places roam freely afterwards. See [Populations and spawning](Populations-and-spawning.md).
 

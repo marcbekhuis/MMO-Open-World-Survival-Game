@@ -49,6 +49,16 @@ The system-area gaps identified during the content-and-tone session have now bee
 
 - **Giants of the Jungle (23 December 2026).** The user wants one or more enormous animals that simply live in the [Jungle](Biomes/Jungle.md#creatures), as in Kong: Skull Island. The biome shows their tracks, their lanes through the trees, and old bones. Each needs an interview of its own: what it is, what it eats, whether it notices people at all, and how it differs from the [Titan Turtle](Creatures/Titan-turtle.md) and the elder beasts.
 
+- **The first creatures of which there is only one (23 December 2026).** [A World That Answers](Living-world.md#what-the-world-keeps-to-itself) says that such creatures exist, and [Populations and Spawning](Populations-and-spawning.md#unique-creatures) how they return. None is designed. Each needs an interview of its own: what it is, what sets it apart from its kind, how a player learns that it is there, and what changes around it when it dies.
+
+- **How the realms contest the frontier (23 December 2026).** The user decided that what players do can move who holds the frontier. [A World That Answers](Living-world.md#what-players-can-change) gives the principle. To be worked out: what a realm needs to keep an outpost, how two realms fight over one, how guilds take part, and how this meets the [Reputation System](Reputation-system.md) and [Raids](Raids.md).
+
+- **Other realms, and a lord who rises from one (23 December 2026).** The user has an idea they have carried for some time: further realms beside this world, one of ice in the manner of Niflheim and one of fire, and in the realm of fire a giant devil-like lord, similar to Surtur in the Marvel films. Every now and then he rises, and if nobody stops him he leads an army into the ordinary world, up to an event that wipes the server. To be decided in a session of its own:
+  - *What a realm is.* The world is one seamless map without loading walls. A realm could be a very deep [dungeon](Structures/Dungeons.md), whose inside already does not obey its outside, a region of the map such as a burning land beyond the mesa, or a true exception to the rule.
+  - *How it fits the setting.* The gods never intervene and magic comes from the world, so the lord would have to be a power of the world itself, of its deepest fire, and not a devil of a religion. Norse names belong to others and would be replaced.
+  - *What losing costs.* [Launch Scope](Launch-scope.md#a-staged-release) promises that official worlds never wipe. An invasion that burns regions, ruins towns, and holds the ground until it is driven back keeps the threat without taking years of work from people who were asleep. A true wipe fits a server that chooses it as a setting, or the end of an early-access world.
+  - *How often, and who can stop it.* A rise that takes weeks and shows its signs gives everyone a part, from scouts to smiths.
+
 ## Open questions
 
 Questions awaiting the user's direction before the design can commit. Phrase each as a concrete question, with the options or trade-offs noted where they are known.

@@ -37,6 +37,7 @@ Before writing in a domain, read the files that hold its load-bearing context, p
 | Races and settlements | [Races.md](Races.md), [Structures.md](Structures.md), [Great cities](Structures/Great-cities.md), [Settlement Generation](Settlement-generation.md), [Guilds and Factions](Guilds-and-factions.md), [NPC Minds](NPC-minds.md) |
 | Fire, wind, clouds | [Fire](Fire.md), [Wind](Wind.md), [Weather, Time, and Seasons](Weather-time-and-seasons.md), [Art Direction](Art-direction.md), and their `(Technical)` companions |
 | Combat, loss, economy | [Conflict and PvP](Conflict-and-pvp.md), [Death and Loss](Death-and-loss.md), [Economy and Trade](Economy.md), [Reputation System](Reputation-system.md) |
+| Quests, events, world change | [Living World](Living-world.md), [Quests](Quests.md), [NPC Minds](NPC-minds.md) |
 | Servers and technology | both server-architecture documents, [Server Settings](Server-settings.md), [Dynamic Culling](Dynamic-culling-and-render-distance.md), [Engine Feature Watchlist](Engine-feature-watchlist.md) |
 | Items, crafting, gathering | [Items.md](Items.md) and the matching file under `Items/`, where a new or changed item, weight, or recipe is recorded in the same edit |
 | Audio and music | [Audio Direction](Audio-direction.md), [Music Situations](Audio-direction/Music-situations.md) |

@@ -22,6 +22,10 @@ The intended experience is a survival game with MMO scale and RPG depth, played 
 
 **Shared-world consequence.** PvE, PvP, reputation, raids, and trade should connect rather than sit in separate modes. Helping a settlement, attacking a rival base, defeating a regional threat, or angering a faction should affect what opportunities and risks appear later. The main social-conflict systems are outlined in [Reputation System](Reputation-system.md) and [Raids](Raids.md).
 
+## Inspiration
+
+Two stories about full-dive online games come closest to the feeling this game is after: [Shangri-La Frontier](https://en.wikipedia.org/wiki/Shangri-La_Frontier) and [Overgeared](https://en.wikipedia.org/wiki/Overgeared). In both, the game world is full of things nobody has explained, its people have a will of their own, quests grow out of what has just happened, and what a player does leaves the world changed. What is taken from them, and what is left behind, is set out in [A World That Answers](Living-world.md#inspiration). Single systems name their own sources in an `Inspiration` section, as [Flight](Flight.md#inspiration), [Magic](Magic.md#inspiration), [Melee Combat](Melee-combat.md#inspiration), and every biome do.
+
 ## Core Player Loop
 
 Players begin in a race-appropriate [great city](Structures/Great-cities.md) where they can [learn the game's basic systems](New-player-experience.md), meet vendors and trainers, accept early quests, and use costly portal travel between major hubs. From there, the loop expands outward:
@@ -61,6 +65,7 @@ The game is funded by a single subscription, with no box price and no store of a
 ## Documentation Index
 
 - [World Design](World.md)
+- [A World That Answers](Living-world.md)
 - [Setting and Lore](Setting-and-lore.md)
 - [Content and Tone](Content-and-tone.md)
 - [Art Direction](Art-direction.md) (including [authoring an asset](Art-direction.md#authoring-an-asset))

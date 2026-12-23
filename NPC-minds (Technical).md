@@ -115,7 +115,7 @@ A story thread is an open matter between an NPC and someone it knows: a game pro
 
 ## 5. Gossip
 
-Gossip is a batch job on records, not a per-tick behaviour. When two residents' schedules bring them together — the tavern in the evening, the market, the well, a carter's stop in a neighbouring hamlet — the server exchanges up to the 2 most salient first-hand events each holds that the other lacks. The receiver stores a `Told` event with its reliability and valence reduced, and it can pass it on again with less, until after 3 hops nothing remains. Gossip crosses only routes that residents actually travel, so it stays in a settlement and its neighbours. Second-hand events decay twice as fast as first-hand ones.
+Gossip is a batch job on records, not a per-tick behaviour. When two residents' schedules bring them together — the tavern in the evening, the market, the well, a carter's stop in a neighbouring hamlet — the server exchanges up to the 2 most salient first-hand events each holds that the other lacks. The receiver stores a `Told` event with its reliability and valence reduced, and it can pass it on again with less, until after 3 hops nothing remains. Gossip crosses only routes that residents actually travel, so it stays in a settlement and its neighbours. Second-hand events decay twice as fast as first-hand ones. A world event of [section 10.5](#105-needs-from-events) is the exception: it enters the gossip pool of each settlement its needs reach, on the day they open there, with the parties left out beyond the reach of ordinary gossip.
 
 Gossip changes how individual NPCs greet and speak to a player, through affinity and familiarity. It never writes faction standing, which the Reputation System moves only from witnessed acts, and an event about a killing between players is never created, because no NPC judges one.
 
@@ -214,7 +214,7 @@ Article 50(1) of the EU AI Act requires that people be told they are interacting
 
 ### 9.2 Personal Data
 
-Conversation text, voice audio, and an NPC's memories of a player are personal data. The game keeps no audio, keeps no transcripts, keeps memory as structured events plus the short notes of section 7.4, gives each player a memory view in the settings listing what NPCs remember about them with a button to clear it, deletes it all with the account, and processes conversation in the EU or under a lawful transfer mechanism. Voice is never used to identify anyone, which would make it biometric data under the [EDPB's voice assistant guidelines](https://www.edpb.europa.eu/system/files/2021-07/edpb_guidelines_202102_on_vva_v2.0_adopted_en.pdf). A data protection impact assessment is part of the launch checklist.
+Conversation text, voice audio, and an NPC's memories of a player are personal data. The game keeps no audio, keeps no transcripts, keeps memory as structured events plus the short notes of section 7.4, gives each player a memory view in the settings listing what NPCs remember about them with a button to clear it, replaces the player's name in the songs, marks, and chronicles of section 10.6 when it is cleared, deletes it all with the account, and processes conversation in the EU or under a lawful transfer mechanism. Voice is never used to identify anyone, which would make it biometric data under the [EDPB's voice assistant guidelines](https://www.edpb.europa.eu/system/files/2021-07/edpb_guidelines_202102_on_vva_v2.0_adopted_en.pdf). A data protection impact assessment is part of the launch checklist.
 
 ### 9.3 Platforms and Ratings
 
@@ -257,6 +257,36 @@ A weekly batch job over each settlement's records advances residents' lives. It 
 
 In settlements of town size and above, a crier resident runs a reading task at set hours from a news digest: the most salient events in the settlement's gossip pool, weighted by recency and reliability, and the most urgent quest hooks. Each item is read from a written template per event type with its certainty, so a second-hand item is read as hearsay; with the AI layer on, the crier's wording is model-written from the same digest. Hearing the crier writes nothing to a player's memory and moves nothing; it only tells.
 
+### 10.5 Needs from Events
+
+Large events reach people who were not there through needs, as [A World That Answers](Living-world.md#how-an-event-travels) describes. A world event is one record on the server: a kind, a place, a day, a magnitude, and the settlements, residents, and goods it touched. A job reads each new event against an authored table of needs and creates those whose holder is really connected to it.
+
+```cpp
+struct FNeedState
+{
+    uint32 NeedId = 0;
+    uint32 EventId = 0;               // the event it came from; lets a player follow the thread back
+    FName NeedKind;                   // Need.Shelter, Need.MissingRelative, Need.LostSupply, Need.Revenge ...
+    uint32 HolderResidentId = 0;      // the person who has it
+    uint32 SubjectId = 0;             // whom or what it is about: a resident, a good, a creature
+    int32 OpensDay = 0;               // when word or want reaches the holder
+    int32 SettlesDay = 0;             // when time ends it, well or badly
+    bool bClosed = false;             // met by anyone, or settled
+};
+```
+
+The connection decides the holder. Survivors of the event become travellers with a need of their own; a resident with a relative in the place gets one about that relative; a workshop supplied from there gets one about the good; the settlement's or realm's officials get one about the threat. `OpensDay` follows from the distance along the roads at the pace of a carter, so needs open in a widening circle, and the table names which kinds belong near, a day out, and far. A settlement holds a reference of 6 open needs from events at once, the most pressing first, so a disaster never fills a street with petitioners.
+
+An open need is offered through the quest hooks of [section 7.6](#76-quest-hooks), in one of several written variants chosen by the holder's trade, traits, and mood. It is one need for the whole world: when one player meets it, it closes for all, and the holder remembers who did. A need that reaches `SettlesDay` runs its written ending on the holder's record. A killing between players creates no world event.
+
+### 10.6 Songs, Marks, and Chronicles
+
+A deed whose event reaches a reference salience of 220 out of 255 in a settlement's gossip pool becomes a song there and in the settlements that shared its outcome. Ballads are written and recorded per kind of deed, in several variants and in every language the game is sung in, because a recorded verse cannot hold a player's name. The names come before the first verse: the singer announces whom the song is about in the synthesised voice of [section 8](#8-voice), or in a written line where that voice is off, and names only those a resident recognised. A settlement's singers keep a reference of 5 such songs, and a stronger deed replaces the weakest.
+
+Marks on the land are placed objects with an event id: graves, a carved post, a trophy over a gate, each put up by an episode at an authored place in the settlement's layout. The chronicle is a book object in the hall of a town or city, and its pages are filled from written templates with the events the settlement's own people witnessed or heard, together with the reliability they had on the day of writing. Entries are never corrected afterwards.
+
+A player who has switched off their name in songs and records, in [Player Settings](Player-settings.md#your-name-in-the-world), is written and sung as a stranger, and switching it off later changes the entries that already exist.
+
 ## 11. Companions
 
 Hired guards and travel companions keep a companion record for their employer in place of an ordinary relationship: 16 event slots instead of 4, and a trip log of a reference 8 entries, each a place, a day, and the most salient event there. Companion events are promoted to long-term memory at a lower threshold, because shared danger is the weight that matters on the road. The companion's StateTree runs a recollection task at rest stops and on returning to a logged place, choosing an entry by salience and how long ago it was last mentioned and speaking a written line from it, or a model-written one with the AI layer on. Shared hardship raises the companion's loyalty, read by the hired-guard rules of [Non-Player Characters](NPCs.md#hired-guards) beside pay and reputation, and grievances — a comrade abandoned, wages late — lower it and are spoken aloud.
@@ -280,6 +310,8 @@ Prototyping should demonstrate each of the following before the system is consid
 | A Royal Dragon passes low over a market with two players present, one with the AI layer on | The same three stallholders duck and shout for both; one player hears model-written lines, the other written ones |
 | A player walks past an open smithy with a notched sword on the belt, then again with the sword in the pack, then again past a closed smithy | The smith calls out an offer to repair it the first time, says nothing about a sword she cannot see, sees nothing through the closed walls, and does not repeat the offer within the cooldown |
 | A raid kills a baker in a town; a week passes | The town's fear and grief rise and fade over days; a funeral is held; the stall stands empty until repopulation fills it; the crier reads the raid as news and the funeral as hearsay to those who missed it |
+| A dragon burns a village while a player is three days' travel away; the player later talks to a smith whose brother lived there | The smith's need opens only after word could have reached him; the player can follow it back to the village and the lair; when another player finds the brother first, the smith no longer asks |
+| A party holds a bridge against a war-host, one of them with a covered face and one with their name switched off | A song appears in the towns that depended on the bridge; the singer names the others and calls these two strangers |
 | Two bakers in one town, one timid and one brave, when a dragon passes | The timid one shutters and hides, the brave one comes out to look |
 | A guard who was at a hard fight with their employer, and one hired the same day | The veteran recalls the fight at the next rest stop and holds a post longer when wages run late |
 | A player speaks to a bartender by push-to-talk, then opens the memory view and clears it | No audio is stored; the bartender's note and events about the player are listed and then gone; the bartender greets them as a stranger |

@@ -37,7 +37,7 @@ Rewards scale with difficulty, distance, risk, and social consequence.
 
 Quest availability depends on location and world state, and it changes with distance from safety in the same way the land does in [World Design](World.md#leaving-the-farm-belts). Urban settlements and the heartland around them produce trade requests, local disputes, merchant support work, and service recovery quests. The farming hamlets at the edge of the farm belts post the nearest dangers: a predator on the road, a blight in the stores, a patrol that did not come back. Out on the frontier the work turns to hunting, gathering, exploration, survival, and rescue, offered by trapper camps, mining outposts, and the independent settlements nobody else will serve. Sea and sky regions support ocean travel, piracy, merchant encounters, flying creature hunts, and island colonisation, while [dungeons](Structures/Dungeons.md) and caves focus on recovering what the world's currents have grown inside them, exploring their depths, driving out what dwells there, and treasure hunting.
 
-Dynamic events interrupt the normal rhythm. A storm can strand traders, a faction war can close a road, a resource boom can draw miners and raiders, and a world invasion can pull nearby settlements into a shared defence.
+Dynamic events interrupt the normal rhythm, and their consequences reach players who were nowhere near. How one event becomes many people's problems, and through them quests that seem to arise on the spot, is described in [A World That Answers](Living-world.md#how-an-event-travels). A storm can strand traders, a faction war can close a road, a resource boom can draw miners and raiders, and a world invasion can pull nearby settlements into a shared defence.
 
 ## Quests in a Persistent World
 
@@ -55,7 +55,7 @@ At launch the quest system is systemic first. Settlement contracts, bounties, an
 
 ## Continue Reading
 
-Continue with [Reputation System](Reputation-system.md), [NPCs](NPCs.md), [Guilds and Factions](Guilds-and-factions.md), [Raids and Conquest](Raids.md), [World Design](World.md), and [Dungeons](Structures/Dungeons.md).
+Continue with [A World That Answers](Living-world.md), [Reputation System](Reputation-system.md), [NPCs](NPCs.md), [Guilds and Factions](Guilds-and-factions.md), [Raids and Conquest](Raids.md), [World Design](World.md), and [Dungeons](Structures/Dungeons.md).
 
 ## Draft
 

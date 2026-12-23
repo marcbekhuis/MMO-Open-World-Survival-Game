@@ -4,7 +4,7 @@ Organisations are how the social world holds its shape between individual player
 
 ## World Factions
 
-The world is already populated by powers with their own interests. Foremost are the many expanding realms of [Setting and Lore](Setting-and-lore.md), shared among the human, elven, and dwarven peoples whose race-cultures are described in [Races](Races.md), each pushing into the frontier on its own terms and as ready to contest one another, kin and stranger alike, as to share the spoils. Beneath and beside them sit independent settlements beyond any realm, from outlaw towns to bandit camps, sworn orders, trade combines, and the wild's own powers, the [goblin war-hosts](Creatures/Red-goblin.md) and monstrous dominions that hold ground against every realm. A player's relationship with each of these is the standing tracked by the reputation system, which is why the same act can make a hero in one faction's eyes and an enemy in another's. Factions give the world its politics: they post the bounties, hire the escorts, raise the patrols, and offer the quests that turn a player's choices into consequences.
+The world is already populated by powers with their own interests. Foremost are the many expanding realms of [Setting and Lore](Setting-and-lore.md), shared among the human, elven, and dwarven peoples whose race-cultures are described in [Races](Races.md), each pushing into the frontier on its own terms and as ready to contest one another, kin and stranger alike, as to share the spoils. Beneath and beside them sit independent settlements beyond any realm, from outlaw towns to bandit camps, sworn orders, trade combines, and the wild's own powers, the [goblin war-hosts](Creatures/Red-goblin.md) and monstrous dominions that hold ground against every realm. Which of them, or which player guild, holds a given stretch of frontier is decided by what happens there, as [A World That Answers](Living-world.md#what-players-can-change) describes. A player's relationship with each of these is the standing tracked by the reputation system, which is why the same act can make a hero in one faction's eyes and an enemy in another's. Factions give the world its politics: they post the bounties, hire the escorts, raise the patrols, and offer the quests that turn a player's choices into consequences.
 
 ## Player Guilds
 
@@ -26,7 +26,7 @@ Between guilds and with the world's factions, diplomacy is its own layer of play
 
 ## Continue Reading
 
-Continue with the [Reputation System](Reputation-system.md) for the standing that tracks all of this, [Raids and Conquest](Raids.md) for conflict at the scale of guilds and settlements, and [Conflict and PvP](Conflict-and-pvp.md) for the open conflict beneath it.
+Continue with [A World That Answers](Living-world.md) for how the frontier changes hands, the [Reputation System](Reputation-system.md) for the standing that tracks all of this, [Raids and Conquest](Raids.md) for conflict at the scale of guilds and settlements, and [Conflict and PvP](Conflict-and-pvp.md) for the open conflict beneath it.
 
 ## Draft
 

@@ -24,6 +24,10 @@ Because the game's default presentation is deliberately intense, described in fu
 
 The motion comfort options change how movement looks and never how it plays: view-bob from none to full, horizon stabilisation, reduced camera roll, a darkened picture in place of the tumbling view of a [combat roll](Melee-combat.md#getting-out-of-the-way) and the swimming view of dizziness, which hides as much as they do, how far the view widens with speed, and softened camera motion in fast travel such as the gallop and [flight](Flight.md#flying-in-first-person). They cover a mount's aerobatic rolls and loops too, with a held horizon and a scale for how much of the roll the view takes.
 
+## Your Name in the World
+
+The world remembers great deeds in songs, stones, and town chronicles, as [A World That Answers](Living-world.md#what-the-world-remembers) describes. One setting, held for the character and not in a profile, decides whether those carry the player's name. It is on by default. Switched off, the character is a stranger in every song and record, including those already made.
+
 ## Accessibility Options
 
 The options below are the whole list that [Accessibility](Accessibility.md) promises, and they live here and nowhere else. Each is a profile setting with a range the server enforces.

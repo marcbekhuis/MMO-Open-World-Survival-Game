@@ -104,6 +104,7 @@ public:
     UPROPERTY(EditAnywhere) TArray<FShapeFunctionOption> Functions;
     UPROPERTY(EditAnywhere) FGameplayTag DefaultFunction;          // used for lots left over after quotas, usually a dwelling
     UPROPERTY(EditAnywhere) TSoftObjectPtr<UStaticMesh> FarShell;  // static silhouette baked into HLODs, see 7.3
+    UPROPERTY(EditAnywhere) TSoftObjectPtr<UBuildingShape> LargerVersion;  // same footprint, more capacity; empty at the largest and in great cities
 };
 
 UCLASS()
@@ -155,6 +156,8 @@ struct FRepopulationTuning
     UPROPERTY(EditAnywhere) float BaseRatePerDay = 0.4f;         // fraction of the deficit recovered per day at full food and safety; half-life ln 2 / 0.4, about 1.7 days
     UPROPERTY(EditAnywhere) float StaffRefillRatePerDay = 0.5f;   // service posts refill faster than general population
     UPROPERTY(EditAnywhere) float SafetyRecoveryDays = 3.f;       // how long fear lingers after a raid
+    UPROPERTY(EditAnywhere) float HungerThreshold = 0.25f;        // food factor below which residents leave
+    UPROPERTY(EditAnywhere) float HungerLossPerDay = 0.1f;        // share of the residents leaving per in-game day of hunger
     UPROPERTY(EditAnywhere) float SurplusFunctionWeight = 0.1f;   // floor weight for functions already at target on reroll
     UPROPERTY(EditAnywhere) float RubbleDays = 1.f;               // rebuild stage durations before player help
     UPROPERTY(EditAnywhere) float ClearingDays = 1.f;
@@ -193,10 +196,12 @@ public:
     UPROPERTY(EditAnywhere) FGameplayTag SettlementType;        // Settlement.Hamlet, .Village, .Town, .GreatCity
     UPROPERTY(EditAnywhere) FGameplayTag People;
     UPROPERTY(EditAnywhere) FGameplayTag Realm;                 // empty for an independent settlement
-    UPROPERTY(EditAnywhere) int32 TargetResidents = 0;
+    UPROPERTY(EditAnywhere) int32 TargetResidents = 0;          // the most the layout holds, every building at its largest version
     UPROPERTY(EditAnywhere) TArray<FServiceQuota> Quotas;       // required functions are quotas with bRequired set and Min >= 1
     UPROPERTY(EditAnywhere) TArray<FName> SupplyingSettlements; // the hamlets whose food this settlement relies on
     UPROPERTY(EditAnywhere) FRepopulationTuning Repopulation;   // see section 5
+    UPROPERTY(EditAnywhere) uint16 FoundingLot = 0;             // the lot built first, on a new site and in a ruin (section 5.5)
+    UPROPERTY(EditAnywhere) bool bStartsComplete = true;        // false: the world begins with the founding lot alone
 };
 ```
 
@@ -207,6 +212,8 @@ Runtime state is engine-independent and is what the world persists. It stores id
 ```cpp
 enum class ELotBuildState : uint8
 {
+    Unbuilt,                                    // open ground on a site that has not grown this far (section 5.5)
+    Ruin,                                       // what is left of a fallen settlement's building; stays until rebuilt
     Intact,                                     // abstract lot: one Health value, no pieces
     Damaged, Repairing,                         // materialised: BaseId names a base record of real pieces (section 6.2)
     Collapsed, Rubble, Cleared, Scaffolding     // a collapsed lot rerolls; see section 6
@@ -219,6 +226,7 @@ struct FLotState
     FPrimaryAssetId Style;            // e.g. BuildingStyle:Human_Smithy_Timber
     FPrimaryAssetId Variant;
     uint32 RebuildGeneration = 0;     // increments on every reroll; part of the seed
+    uint8 SizeStep = 0;               // how many times the shape has been replaced by its larger version
     ELotBuildState BuildState = ELotBuildState::Intact;
     float Health = 1.f;               // 0..1; the abstract lot's single health value, authoritative only while Intact
     uint32 BaseId = 0;                // the building system's base record while materialised, 0 otherwise
@@ -242,8 +250,12 @@ struct FSettlementState
     TArray<FResidentState> Residents; // sorted by ResidentId
     uint32 NextResidentId = 1;
     double ArrivalProgress = 0.0;     // fractional newcomers accumulated between updates
+    double DepartureProgress = 0.0;   // fractional residents lost to hunger, carried over the same way
     double LastSimulatedTime = 0.0;   // settlement clock, in in-game days
     double LastRaidTime = -1.0e9;
+    float DeclineDays = 0.f;          // real days spent nearly empty (section 5.5)
+    float QuietDays = 0.f;            // real days without an attack since it fell (section 5.5)
+    bool bRuined = false;             // no residents and no arrivals until the founding lot stands again
     TArray<FLotState> Lots;           // sorted by LotId
 };
 ```
@@ -428,7 +440,7 @@ void FSettlementRoller::AssignFunctions(FSettlementState& State, const USettleme
 
 `LargestOutstanding` returns the function with the most buildings still to place, ignoring those at zero, and resolves ties by comparing tag names so the order never depends on map iteration. `Affinity` multiplies the authored weight of each of the lot's position tags for that function, so a corner lot by the gate can favour a tavern strongly while a back-lane lot all but rules one out. `SpreadPenalty` returns a value below 1 for each building of the same function already placed in the lot's district, which pushes the next bakery into a different quarter without forbidding two side by side.
 
-Housing is checked after the roll rather than enforced during it: the sum of `HousingCapacity` over all standing lots must reach the blueprint's target residents. A layout that cannot house its own target is an authoring error, caught by the validation in [section 8.2](#82-authoring-validation), not something the roll should silently work around.
+Housing is checked after the roll rather than enforced during it: the sum of `HousingCapacity` over all lots, each counted at the largest version of its shape, must reach the blueprint's target residents. Until its buildings have grown that far, a settlement holds as many people as the housing it has. A layout that cannot house its own target is an authoring error, caught by the validation in [section 8.2](#82-authoring-validation), not something the roll should silently work around.
 
 ## 5. Residents and Repopulation
 
@@ -439,6 +451,8 @@ The settlement's population recovers exponentially toward the target, so a settl
 - **Food** is the share of the blueprint's supplying settlements, its farming hamlets, that are standing and populated, blended with the settlement's own food stores. A city whose hamlets have been burnt recovers slowly.
 - **Safety** rises from 0 back to 1 over the days since the settlement was last raided, so a settlement under repeated attack stays depleted.
 Housing is the cap: the settlement recovers toward the smaller of its target and the housing standing at the time.
+
+Food also works downward. While the food factor stands below `HungerThreshold`, no newcomers arrive and residents leave at `HungerLossPerDay`, ordinary residents before those who hold a post. They leave by the road and are gone from the record; a settlement loses half its people in about seven in-game days of hunger.
 
 Because the factors are held constant across a step, the step has a closed form. That lets a settlement that nobody has visited for a week catch up with one cheap step per in-game day, seven for a week, which is the elapsed-time catch-up the server guide applies to all [unobserved activity](<Server-architecture (Technical).md#104-unobserved-activity>). Steps longer than one in-game day are split so that the factors are re-evaluated daily.
 
@@ -457,7 +471,11 @@ void FSettlementSimulator::Advance(FSettlementState& State, const USettlementBlu
         const double Rate = Blueprint.Repopulation.BaseRatePerDay * Food * Safety;
         const double Current = State.Residents.Num() + State.ArrivalProgress;
 
-        if (Current < Target)
+        if (Food < Blueprint.Repopulation.HungerThreshold)
+        {
+            LeaveFromHunger(State, Blueprint.Repopulation.HungerLossPerDay, Step);   // fractional departures carry over between steps
+        }
+        else if (Current < Target && !State.bRuined)
         {
             // Closed-form exponential approach: R(t) = Target - (Target - R0) * e^(-Rate * t)
             const double Next = Target - (Target - Current) * FMath::Exp(-Rate * Step);
@@ -497,12 +515,28 @@ Between the two sits the crowd level, which is what lets a market square show th
 
 ### 5.4 Crowd Life: Episodes, Bumps, and Mounts
 
-Small scenes of everyday life are episodes: short, authored sequences run by the server among full-level residents near players, so every nearby player sees the same one. An episode is a [StateTree](https://dev.epicgames.com/documentation/unreal-engine/state-tree-in-unreal-engine) with roles to fill and a trigger in the world — food on the ground, a cart stopped in a lane, two children with free time in the same street — and the residents and animals who take its roles reach the objects in it through [Smart Objects](https://dev.epicgames.com/documentation/unreal-engine/smart-objects-in-unreal-engine), as they reach any workplace. A settlement holds a small library of episodes per settlement type, and each runs at most once per place in a cooldown, so the same scene does not repeat in front of the same player.
+Small scenes of everyday life are episodes: short, authored sequences run by the server among full-level residents near players, so every nearby player sees the same one. An episode is a [StateTree](https://dev.epicgames.com/documentation/unreal-engine/state-tree-in-unreal-engine) with roles to fill and a trigger in the world — food on the ground, a cart stopped in a lane, two children with free time in the same street — and the residents and animals who take its roles reach the objects in it through [Smart Objects](https://dev.epicgames.com/documentation/unreal-engine/smart-objects-in-unreal-engine), as they reach any workplace. The singing smith is one of them: the server picks the song and its starting beat, each hammer contact in the forging animation sends a notify, and the client plays the next recorded phrase on that notify, so the voice follows the hammer and waits when it stops. A settlement holds a small library of episodes per settlement type, and each runs at most once per place in a cooldown, so the same scene does not repeat in front of the same player.
 
 A bump is the momentum contest of [Melee Combat (Technical)](<Melee-combat (Technical).md>) applied to a body moving into a resident: below the stagger push, the resident is brushed aside and turns to look; at a stagger, they stumble. A full-level resident may carry a carried-goods record, a quantity of one good drawn out of the settlement's market stock in [Economy and Trade](Economy.md) when the carrying task begins and returned to it when the task ends. A reference of one in five residents walking between tasks carries one. A stagger spills a share of it: the server creates world item piles of the real items scattered a few metres downhill of the resident, the client draws them rolling there, and the record keeps the rest. The resident then runs a gather episode, picking up what it can reach for a reference of 20 seconds, and any pig, dog, or child resident nearby may take a role in it and remove an item, which leaves the stock as a small loss. A pile taken by a player is a theft from the settlement, reported to the reputation layer only if a witness test of the [Reputation System](Reputation-system.md#witnesses) passes, with the owner always a candidate witness while facing the pile. The bumped resident records the player for a reference of 5 minutes, during which they hold their load and steer their path wide of that player, so the same person cannot be knocked twice in a row. Child residents run the contest with two changes. One that has the approaching body in its field of view always completes its avoidance step in time, whatever the body's speed. One that has not staggers or falls by the ordinary push rule, mounts included, and takes no health loss and no wound from it; the event reaches witnesses as an assault with a weight of its own, above that for an adult.
 
 A mount moving through a crowd sends an avoidance request ahead of itself, scaled by its speed: at a walk, residents and crowd entities in its path step aside with a glance and a grumble, at a trot they scatter with a shout, and at a gallop the request is too late for those closest, and the mount's body meets them under the same momentum contest, which at gallop speed is a knockdown. A knockdown of a resident counts as harming the settlement's people under the witness test. Crowd entities in a galloping mount's path are promoted to full actors ahead of it, so nobody is knocked down by a body that could not fall.
 
+
+### 5.5 Growing, Falling, and Rebuilding
+
+The [specification](Settlement-generation.md#growing-falling-and-rebuilding) lets every settlement outside the great cities grow within its layout, fall to ruins, and rise again. All three run in real days, unlike the repopulation of section 5.1, which runs on the settlement clock of in-game days. A default in-game day lasts two hours, so a loss that repopulation makes good within an afternoon hardly touches what is described here.
+
+**Growing.** A blueprint with `bStartsComplete` switched off enters the world with its `FoundingLot` built and every other lot `Unbuilt`. The settlement has one crew, and one more for every ten standing buildings beyond the first ten. While it holds at least 95 percent of its housing and its food and safety factors both stand at 0,8 or above, each crew works on one lot and finishes it in a reference 2 real days; otherwise work stops and keeps its progress. With crews at that pace a layout of 40 lots fills in about 55 days and one of 200 in about 90. The next lot is the `Unbuilt` or `Ruin` lot closest to a standing one along the streets, and its function comes from the reroll of [section 6.3](#63-rerolling-a-collapsed-lot).
+
+`PlannedResidents` is the number the service quotas are measured against: the housing of every lot that is standing or being rebuilt, capped at `TargetResidents`. A site of six houses therefore asks for no bakery, and a town that has just lost a street still counts it.
+
+When no `Unbuilt` or `Ruin` lot is left, the crews turn to upgrades. A crew takes the building whose function is most short of capacity, or a dwelling when none is, and swaps its shape for `LargerVersion`. The function stays, style and variant roll again within the same people, `SizeStep` rises by one, and the building is closed under scaffolding while the work lasts. A building that collapses in a living settlement is rebuilt at the size it had.
+
+**Falling.** `DeclineDays` rises while the settlement holds less than 15 percent of its housing and falls while it holds more. At a reference 14 days, or at once when no dwelling is left standing, `bRuined` is set and the remaining residents leave as travellers on the road. Standing buildings lose health evenly and collapse within a reference 30 days, unless rebuilding reaches them first and takes them over as they are. A lot that collapses in a ruined settlement becomes `Ruin`: an authored remnant of its shape, static, with no piece records and no decay. The whole layout stays protected ground in every state, and no upkeep store can be set on anything in it.
+
+**Rebuilding.** `QuietDays` counts from the last attack on the site or on anyone building there. At a reference 7 days a party of settlers arrives by the road and raises the founding lot, `bRuined` is cleared, and the settlement grows as above, each lot starting again at `SizeStep` 0. Settlers escorted by players skip the wait, and delivered materials add to `StageProgress` as they do for any rebuild.
+
+All of it advances in the same elapsed-time steps as the population, so a site nobody visited for three weeks stands exactly where a watched one would. A blueprint of type `Settlement.GreatCity` starts complete with every shape at its largest and skips this section.
 
 ## 6. Damage, Collapse, and Rebuilding
 
@@ -572,7 +606,7 @@ void FSettlementRoller::RerollLot(FSettlementState& State, const USettlementBlue
             {
                 // FindQuota returns null for a function with no quota (a dwelling, say), which then has no deficit.
                 const FServiceQuota* Quota = Blueprint.FindQuota(Option.Function);
-                const int32 Target = Quota ? Quota->TargetBuildings(Blueprint.TargetResidents) : 0;
+                const int32 Target = Quota ? Quota->TargetBuildings(PlannedResidents(State, Blueprint)) : 0;   // section 5.5
                 const int32 Deficit = Target - CountStandingOrBuilding(State, Option.Function);
                 return FMath::Max(Blueprint.Repopulation.SurplusFunctionWeight, static_cast<float>(Deficit));
             },
@@ -633,10 +667,12 @@ The design leans on authored content being consistent, so an editor validation p
 - every door opens onto a street, square, alley, or yard that connects to the street network;
 - a declared alley or underpass connects two navigable spaces and does not cut the only route between two parts of the city;
 - each quota's target can be met by the free and function-pinned lots whose shapes can hold that function, at the settlement's full target population, and every required function has a compatible lot to itself;
-- the quota lots and the dwellings that housing needs fit into the free lots together: since one lot cannot be both a smithy and a dwelling, the lots left after every quota is placed must still hold housing enough to reach the blueprint's target residents;
+- the quota lots and the dwellings that housing needs fit into the free lots together: since one lot cannot be both a smithy and a dwelling, the lots left after every quota is placed must still hold housing enough, at the largest version of each shape, to reach the blueprint's target residents;
 - every variant's modules resolve to piece and pattern definitions of the building system, and the expanded pattern passes the building guide's placement validation with no skipped entry and leaves every piece supported by its stability pass;
 - every function a shape lists has at least one style for each people that uses the shape, and every style has at least one variant;
-- every landmark lot names a building, and every function-pinned lot names a function its shape can hold.
+- every landmark lot names a building, and every function-pinned lot names a function its shape can hold;
+- every `LargerVersion` keeps the footprint and street openings of the shape it replaces, holds every function that shape can hold, and stays clear of its neighbours' envelopes;
+- a blueprint with `bStartsComplete` off names a founding lot that is function-pinned and touches the road.
 
 ## 9. Design Validation Cases
 
@@ -652,6 +688,9 @@ Prototyping should demonstrate each of the following before the system is consid
 - A raid that damages many lots at once stays inside the visible-piece budget and the materialised-lot cap, and a lot waiting for room takes damage on its abstract health without error.
 - A great city with every lot intact holds no piece records at all, and a quota with a probability below 1 yields the same hamlet from the same seed.
 - A settlement left unvisited for an in-game week reaches the same population as one simulated continuously, within rounding.
+- A frontier site that starts as one tavern and is kept fed and safe fills a layout of forty lots in about 55 real days, never builds outside it, and then replaces its buildings with larger versions one by one; a raid stops the work and loses none of it.
+- A hamlet whose fields are burnt and whose road stays closed empties without a single raid.
+- A town whose last home falls becomes a ruin that no player can claim or build on. Left in peace it has its roadside building again within about nine real days and keeps growing from there; attacked once a week it stays a ruin.
 - A city whose supplying hamlets have all been destroyed recovers measurably slower than one whose hamlets stand.
 - A great city's market square on a feast day, with one player in it and then ten, draws hundreds of residents: the nearest few dozen as full actors and the rest as crowd entities, with the boundary moving with each player and its cost measured per view. With the crowd level switched off, the square holds the full residents alone.
 - A player who runs into a resident carrying apples spills part of the load as real item piles. Picking up two while the owner faces away and a guard watches counts as theft; a pig takes one apple; the owner gathers the rest and steps wide of that player for five minutes; the market stock is lower by what was lost.

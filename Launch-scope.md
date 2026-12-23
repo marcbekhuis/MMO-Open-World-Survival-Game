@@ -38,6 +38,8 @@ The [Building System](Building-system.md), upkeep stores, outskirts plots, offli
 
 [NPC Minds](NPC-minds.md) ships its memory, story threads, gossip, town mood, life events, criers, and written dialogue and reactions. The optional AI layer of free conversation and model-written reactions follows after launch, once its running cost, quality, and legal review are proven with players in early access, and the game is complete without it.
 
+Of [A World That Answers](Living-world.md), the needs that spread from large events, the songs, the marks on the land, and the town chronicles ship with NPC Minds. Settlements recover, fall into ruin, and are rebuilt from the first day, while sites that grow from a single building and buildings that grow larger wait for Settlement Generation, and the frontier changing hands arrives with the conquest of contested ground. Unique creatures come one at a time, as content.
+
 [Quests](Quests.md) at launch are systemic, settlement contracts, bounties, and the situations of the bestiary's story hooks, with a short authored arc for each starting city. [Dungeons](Structures/Dungeons.md) are hand-built: a few great dungeons, made with the care that only authored spaces receive, while generated dungeons follow later.
 
 ## Production Discipline

@@ -28,7 +28,7 @@ Raids keep territory alive without making every structure disposable. Base place
 
 ## Continue Reading
 
-Continue with [Building System](Building-system.md), [Reputation System](Reputation-system.md), [Guilds and Factions](Guilds-and-factions.md), [Death and Loss](Death-and-loss.md), [Structures](Structures.md), and [Settlement Generation](Settlement-generation.md) for how a raided settlement repopulates and rebuilds.
+Continue with [A World That Answers](Living-world.md), [Building System](Building-system.md), [Reputation System](Reputation-system.md), [Guilds and Factions](Guilds-and-factions.md), [Death and Loss](Death-and-loss.md), [Structures](Structures.md), and [Settlement Generation](Settlement-generation.md) for how a raided settlement repopulates and rebuilds.
 
 ## Draft
 
