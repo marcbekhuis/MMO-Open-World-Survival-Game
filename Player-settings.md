@@ -22,7 +22,7 @@ The mix is divided into layers, each with its own volume that runs from silence 
 
 Because the game's default presentation is deliberately intense, described in full under [Content and Tone](Content-and-tone.md), players decide how much of it reaches their own screen. A gore intensity control scales blood, dismemberment, and corpse effects from the full presentation down to a restrained minimum, and an optional nudity toggle stays off by default and affects only the local player's view. These remain presentation choices rather than gameplay ones: they cannot touch fairness, the readability of danger, or anything the server treats as authoritative, so dialling gore down never conceals a threat that another player can still see.
 
-The motion comfort options change how movement looks and never how it plays: view-bob from none to full, horizon stabilisation, reduced camera roll, and softened camera motion in fast travel such as the gallop and [flight](Flight.md#flying-in-first-person).
+The motion comfort options change how movement looks and never how it plays: view-bob from none to full, horizon stabilisation, reduced camera roll, how far the view widens with speed, and softened camera motion in fast travel such as the gallop and [flight](Flight.md#flying-in-first-person).
 
 ## Accessibility Options
 
