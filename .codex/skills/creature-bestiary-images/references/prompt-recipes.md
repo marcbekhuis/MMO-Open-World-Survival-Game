@@ -62,7 +62,7 @@ Only the adventurer hand, the mood, and the palette accents are fixed here, so t
 | Golden Goblin (`Golden-goblin.md`) | `golden-goblin-bestiary.png` | Nervous mine foreman | Furtive greed and crawling cave dread; sickly pale white, dull flaking pyrite gold, cave black, blue-green fungus glow; Gleaner, Hoard-warden and Gilded King to scale on the right page |
 | Green Goblin (`Green-goblin.md`) | `green-goblin-bestiary.png` | Practical frontier scout | Scrappy, cunning, unpleasant up close; rust metal, stolen cloth, forest-edge greens; all three variants on the right page |
 | Horse (`Horse.md`) | `horse-bestiary.png` | Patient horse-breaker | Wind over open grassland in golden afternoon light; warm bay brown, sandy dun, iron grey, golden grass, pale sky blue; the human silhouette must stand beside the shoulder on the same ground line, or generators push it into the background and lose the scale |
-| Highland Dragon (`Highland-dragon.md`) | `highland-dragon-bestiary.png` | Weather-beaten mountain watchkeeper | Quiet dread above the snow line; muted grey-green to forest-green dragon crusted grey-white, with hanging skin tatters, a whale-pleated pale belly and a high-arched neck with the head hanging; slate blue, cold granite and a restrained grassfire orange; bronze only as an undertone, no tall crest or grand horns |
+| Highland Dragon (`Highland-dragon.md`) | `highland-dragon-bestiary.png` | Weather-beaten mountain watchkeeper | Quiet dread above the snow line; weathered bronze-green dragon with a huge, blunt, deep-snouted head on a neck almost as thick, one great fold of skin beneath the jaw, wrinkled hide, a pale pleated belly and brown leather wings; slate blue, cold granite and a restrained grassfire orange; bronze only as an undertone, no tall crest or grand horns |
 | Kraken (`Kraken.md`) | `kraken-bestiary.png` | Sailor | World-event ocean terror; blue-black, storm grey, sea green, foam white; a ship for scale |
 | Large Buffalo (`Large-buffalo.md`) | `large-buffalo-bestiary.png` | Plains drover | Gentle giant at a river ford; mud browns, reed greens, cream and ochre fur; the elder bull beside an adult |
 | Mermaid (`Mermaid.md`) | `mermaid-bestiary.png` | Wary coastal salvager | Moonlit wreck-field danger; both forms side by side, iridescent charmed tail against the dull true form |
@@ -102,9 +102,28 @@ Plates the author chose to keep as they are. A full regeneration skips them, and
 
 Plates that were reviewed against their creature file and need regenerating or editing. Rebuild the subject from the current Markdown as usual and fold in the correction; the notes only say what went wrong last time. Remove an entry once its corrected plate is saved.
 
-### Highland Dragon — the wrong version is embedded
+### Highland Dragon — a new plate is wanted
 
-The creature file embeds `highland-dragon-bestiary.png`, the first plate, which shows a rust-brown, spiked dragon with one pair of long horns and a knobbed tail. Versions 4 and 5 already have the grey-green hide, the hanging folds, the lean but well-fed build, and the arched neck of the current text. Have the author pick one, save it under the plain file name, and remove the older versions.
+Version 5 stands on the page for now, but no plate so far has the right head and neck: they show a long, narrow crocodile's head on a thin, arched neck with a fringe of icicle-like tatters. The creature file has been rewritten to exclude that. Make the new plate from this prompt in a new conversation, and do not attach an older plate. A picture of the intended look may be attached for the shape of the head, the neck, and the hide only. Remove the older versions once the author approves one.
+
+```text
+Create a colourful hand-drawn bestiary entry for the creature "Highland Dragon" as an actual opened book spread, wide landscape, with pages visible on both sides of the central fold: an aged parchment field journal with worn edges, snowmelt stains and ink smudges. If a picture is attached, use it only for the shape of the head, the thickness of the neck and the texture of the hide; do not copy its pose, background or composition.
+
+Subject: a very old, gigantic wyvern, 40 metres long with a 90-metre wingspan.
+Exactly four limbs: two thick, powerful hind legs at the hips where the tail begins, and two enormous bat-like wings that are its only front limbs, with a hooked claw at each wrist. No arms, no separate front legs. Long, heavy body with a deep keeled chest and hunched shoulders, tapering to firm flanks like an old bull; lean but well fed, neither fat nor starved, no ribs or hip bones showing. Tail nearly half the body length, ending in a heavy blunt point.
+Head: enormous and blunt, longer than a wagon and nearly as deep as it is long, a boxy block of bone with a tall, square-ended snout and wide nostrils, shaped like the head of an old draught horse or a mastiff, NOT long, narrow or crocodile-like. Heavy brow, small deep-set pale green eyes. The mouth reaches far back with sagging corners, crowded with yellowed, uneven teeth. A ragged crown of short spines on the back of the skull and a fan of longer thin spines sweeping back behind each cheek, many broken, no two sides alike. No large horns, no crest.
+Neck: massively thick, almost as thick as the skull, running into it without narrowing, like the neck of a bull. NOT a thin or snaking neck. One single heavy fold of loose skin hangs under the jaw and runs down the throat like the keel of a boat, ragged only along its lower edge. NOT a fringe, not icicles, not strings of tatters.
+Hide: deeply wrinkled and creased like the skin of an old elephant over small pebbled scales on the face, neck and shoulders; rows of coarse overlapping scales with lifted, weathered edges only on the throat, chest and front of the thighs. Low, worn ridges along the spine, no tall spikes. Pale healed scars, a few small grey-white barnacle-like clusters on the shoulders and jaw.
+Colour: muted grey-green like old weathered bronze, dark forest green in the creases, faint warm bronze on the edges of the largest scales, pale grey-tan belly with deep transverse folds. Matte. Wing membranes are warmer than the body: thick, cracked brown leather between tan and rust, with raised dark veins, glowing dull red where light comes through, a few ragged tears.
+
+Left page: the whole dragon in flight, large and unmistakable, seen from slightly below in three-quarter view, wings raised at the top of a slow beat, neck stretched forward, mouth open in a roar, hind legs hanging, tail trailing, against a heavy grey sky above snow-streaked granite peaks.
+Right page: a large study of the head and neck in profile, mouth closed, showing the blunt snout, the cheek spines and the single fold under the jaw; the dragon at rest on a ledge with its neck arched and head hanging, standing on its hind feet and its folded wing wrists, the membrane visible along each forelimb; a size comparison with a tiny human silhouette, the dragon about 22 times as long as the person is tall; a small study of the wing leather; the dragon driving a herd of buffalo with a line of grassfire.
+
+Style: ink linework with watercolour, coloured pencil and gouache, drawn by a weather-beaten mountain watchkeeper; loose, observed field studies, not smooth digital painting.
+Mood and palette: quiet dread above the snow line; parchment tans, slate blue, cold granite, grey-green hide, warm brown wings, a restrained grassfire orange.
+Text: the only legible words are the title "Highland Dragon"; all other handwriting is unreadable marks.
+Constraints: the creature is clearly visible and not hidden by weather or text; no modern interface, watermark or logo.
+```
 
 ### Red Goblin — footwear and details (reviewed 10 October 2026, second round)
 

@@ -133,9 +133,19 @@ Accepted references that still differ from their creature file. Remove an entry 
 
 The core reads as a black hole in the surface, and the bone and rusted plates lie on top of the gel. Show the core as a nucleus deep inside, seen through the gel, and suspend the swallowed matter in it under a continuous smooth skin. Add the large pieces the creature file names, so the body reads at its true size.
 
-### Highland Dragon — mouth, skin, and spines
+### Highland Dragon — head, neck, and hide
 
-Close the mouth, which is slightly open against the pose rule. Add the heavy, pendulous folds of loose skin at the jaw and throat, wear the row of sharp neck spines down to low, blunt ridges, make the teeth long and uneven, and add old scars to the hide.
+Version 6 predates the rewritten creature file: its head is too small and narrow, its neck too thin, and the great fold beneath the jaw is missing. Make a new image from this prompt, without an anchor. A picture of the intended look may be attached for the head, the neck, and the hide only.
+
+```text
+Create one photorealistic full-body creature model reference for single-image 3D reconstruction. Plain light-grey seamless studio background, soft even lighting, no cast shadows. One adult, very old, gigantic wyvern, 40 metres long with a 90-metre wingspan.
+Exactly four limbs: two thick, powerful hind legs at the hips where the tail begins, and two enormous bat-like wings that are its only front limbs, with a hooked claw at each wrist. No arms, no separate front legs. Long, heavy body with a deep keeled chest and hunched shoulders, tapering to firm flanks like an old bull; lean but well fed, neither fat nor starved, no ribs or hip bones showing. Tail nearly half the body length, ending in a heavy blunt point. The hind legs are a left-right pair on one pelvis: the near leg hangs from the near side and the far leg from the far side, with the belly between them and background visible between the feet.
+Head: enormous and blunt, longer than a wagon and nearly as deep as it is long, a boxy block of bone with a tall, square-ended snout and wide nostrils, shaped like the head of an old draught horse or a mastiff, NOT long, narrow or crocodile-like. Heavy brow, small deep-set pale green eyes. The mouth reaches far back with sagging corners, crowded with yellowed, uneven teeth. A ragged crown of short spines on the back of the skull and a fan of longer thin spines sweeping back behind each cheek, many broken, no two sides alike. No large horns, no crest.
+Neck: massively thick, almost as thick as the skull, running into it without narrowing, like the neck of a bull. NOT a thin or snaking neck. One single heavy fold of loose skin hangs under the jaw and runs down the throat like the keel of a boat, ragged only along its lower edge. NOT a fringe, not icicles, not strings of tatters.
+Hide: deeply wrinkled and creased like the skin of an old elephant over small pebbled scales on the face, neck and shoulders; rows of coarse overlapping scales with lifted, weathered edges only on the throat, chest and front of the thighs. Low, worn ridges along the spine, no tall spikes. Pale healed scars, a few small grey-white barnacle-like clusters on the shoulders and jaw.
+Colour: muted grey-green like old weathered bronze, dark forest green in the creases, faint warm bronze on the edges of the largest scales, pale grey-tan belly with deep transverse folds. Matte. Wing membranes are warmer than the body: thick, cracked brown leather between tan and rust, with raised dark veins, glowing dull red where light comes through, a few ragged tears.
+Pose: standing level on both hind feet like a Tyrannosaurus, clear empty space under the chest, both wings spread fully to the sides, each as long as the whole dragon, neck forward in a gentle arch, mouth closed, tail straight back off the ground. Three-quarter front view, camera slightly above, every wingtip, spine and the tail tip inside the frame with a 5 per cent margin. Matte, photoreal. No rider, saddle, scenery, text or props.
+```
 
 ### Red Goblin — ears and armour
 
