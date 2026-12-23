@@ -232,6 +232,8 @@ A weak wish shows only in the body, in the turn of the head and the set of the e
 
 The wish runs inside the predicted move, so everything it reads from the server sits in the replicated rule state. What only the server can choose, such as a [landing place](<Flight (Technical).md#43-landing>), is chosen there and announced ahead of time (section 12.1). A tired flyer seeking ground is a wish of its own, raised by its stamina rather than by its rider: it turns its head to likely ground and leans toward the best of it near their way, and the rider's request to land settles it.
 
+A whim is the wish of a mount that has been asked for nothing. When the read wish has stayed `None` for a while, the server may choose a small detour that suits the species and the place: a low pass over water, the far side of a crag, the soft verge of a road. It chooses only for a creature whose cleverness is above `Path`, with its stamina high, its fear at rest, no threat known, and no landing under way. The chosen path, its start, and its end sit in the replicated rule state and are announced ahead of time as a landing place is, so both machines fly the same one, and the way back to the old heading is part of it. Which detours an animal favours, and how often it takes one, is a small set of weights rolled once for each creature and stored with it, so two dragons differ. Any change in the intent, a look away from the present line included, ends it within the same step, and `HelpShare` scales how often it happens, down to never.
+
 ## 5. Gaits, Stamina, and Ground
 
 ### 5.1 The Gait Table
@@ -526,6 +528,7 @@ Quadruped locomotion has no Epic reference. [Motion Matching](https://dev.epicga
 | The same rider gallops at a cliff edge and presses on. | The tell plays first; the announced stop follows without a correction. |
 | A horse is galloped to exhaustion, then a correction is forced. | It drops to a walk and cannot be pushed faster until stamina recovers, identically on client and server. |
 | A well-bonded and a weakly bonded war horse are each sent at a shield wall. | The first charges; the second tells and, if pressed, refuses. |
+| A clever, rested mount is asked for nothing over a lake, then the rider looks to one side halfway through its detour. | It dips toward the water and would return to its heading; the look ends the detour at once, without a correction on the owning client. |
 | Lightning strikes beside a weakly bonded mount. | It bolts, rider input is ignored on both machines, and a thrown rider lands in falling mode. |
 | A green pack horse and a seasoned war horse each lose their rider in the same fight. | The green horse panics for longer and sheds packs along its flight; the war horse seldom panics and keeps its packs. |
 | A rider dies while a region handoff is being prepared. | The membership version changes, the transfer revalidates, and mount and corpse each end with exactly one owner and the packs intact. |

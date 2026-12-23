@@ -117,6 +117,7 @@ struct FBondBands   // thresholds on strength; the bands the riding guide's refu
 {
     GENERATED_BODY()
 
+    UPROPERTY(EditAnywhere) float Devoted = 0.80f;    // above it a clever flyer goes after its falling rider
     UPROPERTY(EditAnywhere) float Hesitant = 0.55f;
     UPROPERTY(EditAnywhere) float Disobedient = 0.30f;
     UPROPERTY(EditAnywhere) float Break = 0.10f;          // reachable only while the owner is online
@@ -264,7 +265,7 @@ At every moment a bond is in one of three care states. **Tended**: the owner is 
 
 ### 4.2 Bands
 
-Above `Hesitant` a creature is willing; below it, it answers late and refuses sooner; below `Disobedient` it openly disobeys; below `Break` the bond breaks, which for trust and parental bonds is reachable only while the owner is online and for a slave bond happens whether the owner is online or away, unless the creature is restrained. The riding guide's refusal check reads the strength itself, while the brain reacts to band changes, which `UBondComponent` broadcasts when a settle crosses one.
+Above `Devoted` a clever flyer [goes after a falling rider](<Flight (Technical).md#102-the-catch>). Above `Hesitant` a creature is willing; below it, it answers late and refuses sooner; below `Disobedient` it openly disobeys; below `Break` the bond breaks, which for trust and parental bonds is reachable only while the owner is online and for a slave bond happens whether the owner is online or away, unless the creature is restrained. The riding guide's refusal check reads the strength itself, while the brain reacts to band changes, which `UBondComponent` broadcasts when a settle crosses one.
 
 ### 4.3 Settling
 

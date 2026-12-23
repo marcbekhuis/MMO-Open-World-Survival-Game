@@ -41,7 +41,7 @@ The options below are the whole list that [Accessibility](Accessibility.md) prom
 | Input remapping | every action, on keyboard, mouse and gamepad | standard layout |
 | Hold or toggle | per action: hold, or press to start and press to stop | hold |
 | Simultaneous-input aids | off, on; a chord can be pressed in sequence | off |
-| Mount help | minimal to full: how much a mount acts on [what it reads in its rider](Creature-riding.md#a-mind-under-the-saddle); its refusals and self-preservation are unaffected | full |
+| Mount help | minimal to full: how much a mount acts on [what it reads in its rider](Creature-riding.md#a-mind-under-the-saddle), and how often it takes small liberties of its own; its refusals and self-preservation are unaffected | full |
 
 A screen with much on it, such as the inventory or the settings, switches from columns to pages when it no longer fits at the chosen size, so the whole range of interface and text scale works on every screen.
 
