@@ -39,6 +39,16 @@ The repo expects two registers, and using the wrong one is the most common mista
   not a vague "want more on swamps?". Keep options, alternatives, and open questions in the chat, never
   in the files.
 
+A mechanic mentioned in passing is still a mechanic. Anything that lets something be found, sold, taught,
+stored, or passed between players (a book that teaches a spell, a building plan that can be traded) is
+proposed first, however small the sentence that would introduce it.
+
+**Settle what you added before the session ends.** In every session, not only large passes, put each rule
+or number that you or a writer added and the user did not decide to the user as one numbered list, which
+can be answered with "all confirmed" or by number. Whatever stays unanswered goes under "Open questions"
+in [Design-backlog.md](../../../Design-backlog.md), one dated entry per session. A list that is only
+mentioned in the closing message tends to be committed unread, and the values then pass for decisions.
+
 ## Running a decision-driven design session
 
 When the user wants to settle or add a lot at once (for example, "fill the gaps in the design doc"),
@@ -54,10 +64,15 @@ drive it deliberately rather than guessing:
    decisions at a time. Lead with a recommended option and say why. Record each answer before moving on.
 4. **Write each settled area immediately** as finished prose, then integrate it (see below). Park
    anything still undecided in [Design-backlog.md](../../../Design-backlog.md) so it survives; do not
-   leave half-decided notes sitting in the body of a design file.
+   leave half-decided notes sitting in the body of a design file. When generated art or audio is used to
+   explore a direction, leave the design text alone until the user approves a result. Then rewrite the
+   whole passage from that result and re-read it for leftovers of earlier attempts.
 5. **Reconcile interactions.** A new decision usually touches existing docs — a loot rule reaches into
    inventory, reputation, and the economy. Update every affected file in the same pass so nothing drifts
-   out of step.
+   out of step. When two documents contradict each other and both readings are possible designs, put the
+   choice to the user before editing: quote both, say which one most files follow, and recommend one. That
+   most files agree does not make a reading decided, because much early text was drafted by an assistant
+   and never confirmed.
 
 ### Large passes across many files
 
@@ -79,15 +94,20 @@ worked well and the user expects it:
    a disjoint set of files so no two edit the same file. Shared files (indexes such as
    [Creatures.md](../../../Creatures.md), README, these instructions) stay with the coordinating session.
    Every worker gets the same writing brief, which points at AGENTS.md, the templates, and the
-   decisions log rather than restating them.
+   decisions log rather than restating them. When the files call each other, technical companions above
+   all, the brief also lists every shared type, function, and value with its exact name and the one
+   document that owns it. If that list cannot be written yet, write the owning document first.
 5. **Verify twice, then fix.** Run the doc audit for structure, links, say-it-once, and style, and run a
    separate check of every changed file against the decisions log. Fix the findings in a second round,
    then read the most judgement-heavy files yourself.
-6. **Never invent silently.** Any rule a writer added that the user did not decide is listed under
-   "Open questions" in [Design-backlog.md](../../../Design-backlog.md) for the user to confirm or change,
-   and is cleared once they answer.
+6. **Never invent silently.** Put every rule a writer added to the user before the session ends, as
+   described under [Match the weight of the step](#match-the-weight-of-the-step-to-the-change). An entry
+   parked in the backlog is cleared once they answer.
 7. **Leave the commit to the user.** Commit nothing; the user reviews the diff. End with a summary of
-   what changed, what is still open, and where it is parked.
+   what changed, what is still open, and where it is parked. When the user asks for the commit, stage the
+   files this session changed by name and say what stays unstaged. Other sessions write into the same
+   checkout, and [Prototype-findings.md](../../../Prototype-findings.md) belongs to the prototype unless
+   you are folding its findings in.
 
 The project's `doc-auditor` agent is read-only and cannot write files, so ask it to return its findings
 in its reply instead of saving a report; save the report yourself if it needs to survive.
@@ -117,7 +137,14 @@ The repo has no linter, so the last pass is yours to do by hand.
 - **Structure is intact.** Title, opening paragraph, themed sections, Continue Reading, and the Draft
   appendix are all present; creature files carry a Story Hook before the backlink.
 - **No contradictions.** Each fact is stated once and reached by a link, consistent with what other files
-  already say.
+  already say. When a decision replaces or removes a rule, search the whole repository for the old rule's
+  words and their synonyms, technical companions, creature files, and the Glossary included, and read
+  every hit. A passing link audit says nothing about this.
+- **Attributions are true.** For every new sentence that says what another document states, what the
+  server owns, or what replicates, open that passage and confirm that it says so.
+- **Someone else has read it.** When the change adds a document or more than a section of prose, run the
+  `doc-auditor` agent on it. When parallel workers wrote the files, have every changed file checked
+  against the decisions, and name any file nobody checked.
 - **House style holds.** Prose-first, metric units with comma decimals, no emojis, and writing that reads
   as though a person wrote it — varied rhythm, no machine tells.
 - **Report structural changes.** End your response with a short note of any files created, renamed, moved,

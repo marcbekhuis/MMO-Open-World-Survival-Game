@@ -1,0 +1,15 @@
+# Clay and Adobe
+
+The assembled doorway keeps the timber bearing and projecting beam ends. The studio pair shows the thick, empty splayed reveal. The parts strip separates the lintel, beam ends, door and shutter. The macros show the worn limewash, straw-flecked bricks, plinth and lintel bearing.
+
+**Main plate prompt**
+
+```text
+Generate a 1536 × 1024 landscape photorealistic modelling reference plate, CLAY AND ADOBE, for a pre-gunpowder survival game. Attached previous adobe plate is a visual anchor for photographic texture, desert daylight and neutral grey studio; use this NEW EXACT SIX PANEL grid rather than its old grid. Thin dark grey separators. Left half full height: assembled adobe doorway with a recessed wooden door ajar, exposed 0.15 m deep split palm lintel and projecting timber beam ends, 0.30–0.50 m rough fieldstone plinth, flat clay roof edge with low parapet, corner at a slight angle, viewed at 1.7 m eye height under midday desert glare. Right half top row: two grey studio tiles showing front and reverse three-quarter views of exactly the same intact bare 3 m clay-rendered wall module with slight inward batter, at least 0.40 m thick with a clearly empty narrow splayed window reveal, rounded edges, and stone plinth. Absolutely no timber, lintel, projecting beam, shutter, or fitting on these studio wall views; clean clay reveal on all four sides. Right half middle row spanning both columns: separate detached split-palm lintel beam, short projecting beam ends, wooden door leaf and small shutter, individually visible against mid-grey with gaps between objects. Right half bottom row: two detail tiles, first thumb-smoothed pale ochre chalk-limewash and a small flake revealing straw flecks in hand-moulded 0.40 × 0.20 × 0.10 m sun-dried bricks above rough plinth; second exposed timber lintel bearing on earth brick in a deep splay. Earth is soft-edged and powdery matte with visible hand sweeps and drying hairlines; minor basal wear and splash stains, masonry mostly hidden under finish. Rounded, slightly irregular brick corners, 0.02–0.03 m near-flush mud mortar. Avoid identical bricks, ruler-straight edges, pristine white, uniform arches, repetitive tile textures, text, labels, people, glow, modern materials, extra panels.
+```
+
+**Companion plate prompt**
+
+```text
+Material is thumb-smoothed pale ochre limewashed adobe over hand-moulded straw-flecked sun-dried bricks, rough stone plinth. Assembled scene is a desert compound under natural sun with 27°, 45° and 60° clay-tile roofs and a low flat clay roof. The pitched roof assemblies use timber truss and matte clay tile. The flat specimen is a flat packed clay over reed matting and projecting timber beams, with a low rounded clay parapet. Wall face combinations A: thumb-smoothed rendered clay on both faces; B: bare buff straw-flecked adobe brick outside, smooth clay render inside; C: bare sun-dried adobe brick on both faces. Keep the module structure identical between the three wall specimens; the two finishes meet at the return where they differ. Each single-material specimen has matching finish on both sides.
+```

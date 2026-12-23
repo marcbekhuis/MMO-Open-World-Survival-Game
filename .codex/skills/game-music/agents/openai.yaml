@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Music"
+  short_description: "Generate placeholder music from the audio direction"
+  default_prompt: "Use $game-music to generate placeholder music for a situation in this design document."

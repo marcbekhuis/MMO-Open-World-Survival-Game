@@ -1,0 +1,9 @@
+# Red Deer
+
+Qwen Image 2.1, December 2026: a plain text-to-image run without an anchor image or fix rounds (25 steps, cfg 1, about 1,6 megapixels).
+
+Saved as `Assets/Creatures/Model-references/red-deer-model-reference.png`, seed 101. Fix rounds: 0. Known weak spot: The antler tines are thin and close together.
+
+```text
+A photorealistic 3D creature reference for a game model, to be fed into an image-to-3D generator: one creature, full body, clearly readable, on a plain light-grey studio background with soft even studio lighting and no cast shadows. Subject: a Red Deer stag, a real long-legged, deep-chested woodland deer 1,25 metres at the shoulder and about 2 metres from nose to rump, with a short 0,15 metre tail. Anatomy: exactly four long legs in a front pair and a hind pair, each ending in a narrow two-toed cloven hoof; front legs under the shoulders, hind legs at the hips. A slim neck, a fine head, and large mobile ears pricked outward. Antlers: hard, bone-brown, up to six points on each side, a span of about 0,9 metres, all tines clearly separated, with a shaggy darker mane on the neck. Appearance: warm reddish-brown summer coat over back, flanks and neck, shading to pale buff on the belly and inside the legs, a cream patch on the rump, dark nose and eyes, short glossy hair with visible muscle definition. Feeling: alert, graceful, wary. Pose: standing square on all four legs, legs slightly apart and slightly staggered so all four are clearly separated, head level and slightly raised, mouth closed, tail visible. Three-quarter front view at about 45 degrees, camera slightly above the animal so the far legs show, the whole deer including antler tips, hooves and tail inside the frame with a small margin. No scenery, no people, no scale markers, no text, no props. Photorealistic, like a high-end game creature model.
+```

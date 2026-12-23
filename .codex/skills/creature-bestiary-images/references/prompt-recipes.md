@@ -26,7 +26,7 @@ Read the creature file's opening paragraph and `Appearance and Visual Design` se
 
 1. Body plan first: the exact limb count and what each limb is, where limbs attach, and posture. State absent parts as body parts ("the wings are its only front limbs; no arms") rather than relying on "no X" alone.
 2. Size from the file's metric numbers, expressed as a comparison the drawing can show ("about 6 metres tall, three times the height of the human silhouette beside it").
-3. Silhouette, colour zones, and materials, in the file's own words.
+3. Silhouette, build, colour zones, and materials, in the file's own words. State build with both limits ("lean but solid, neither fat nor starved"), because generators take a single word such as heavy, barrel-chested, or gaunt to its extreme.
 4. Two to four secondary sketches for the right page, taken from what the file says players should notice: the tell before an attack, tracks, a weak point, a drop, a life stage.
 5. Habitat cues from the creature's biome file.
 
@@ -92,20 +92,19 @@ Only the adventurer hand, the mood, and the palette accents are fixed here, so t
 
 When a new creature file is added, add a row here with an adventurer hand not yet used by its neighbours.
 
+## Kept Plates
+
+Plates the author chose to keep as they are. A full regeneration skips them, and a review does not report how they differ from the text.
+
+- `kraken-bestiary.png`: kept in preference to a regenerated plate. It shows the head and mantle above the water.
+
 ## Pending Corrections
 
 Plates that were reviewed against their creature file and need regenerating or editing. Rebuild the subject from the current Markdown as usual and fold in the correction; the notes only say what went wrong last time. Remove an entry once its corrected plate is saved.
 
-### Highland Dragon — build and colour (reviewed 3 November 2026, second round)
+### Highland Dragon — the wrong version is embedded
 
-`highland-dragon-bestiary-v3.png` fixed the lichen and the fire study; keep them, along with the layout, arched neck and head study. The build overshot: v2 read as fat, and v3, edited from the earlier "almost gaunt, hip bones showing" wording, reads as starving, with ribs, spine and hips standing out. The file now makes it lean but well fed, with thick thighs and no bones showing. The edit also drained the hide from v2's grey-green to brown-tan. Attach the v3 plate and send:
-
-```text
-Edit this bestiary spread. Keep the book, the page layout, the title, the art style, the mountain scene, the lichen and the fire study. Change only the dragon, in every drawing of it on the spread:
-1. Build: it now looks starving. Make it a powerful, well-fed old predator: lean but solid, neither fat nor starved. Fill out the body with hard muscle so no ribs, spine bumps or hip bones show. Keep the deep chest and hunched shoulders; the body tapers behind the chest to firm flanks like an old bull's, and the thighs are thick and powerful. Keep the loose, folded skin under the jaw, throat and belly.
-2. Colour: the hide has turned brown-tan. Make it a muted dull grey-green again, deeper green in shadow and faded olive in light, with a pale grey-tan belly.
-Keep everything else identical.
-```
+The creature file embeds `highland-dragon-bestiary.png`, the first plate, which shows a rust-brown, spiked dragon with one pair of long horns and a knobbed tail. Versions 4 and 5 already have the grey-green hide, the hanging folds, the lean but well-fed build, and the arched neck of the current text. Have the author pick one, save it under the plain file name, and remove the older versions.
 
 ### Red Goblin — footwear and details (reviewed 10 October 2026, second round)
 
@@ -114,3 +113,7 @@ The scale, soldier build, war camp and marching weapons are now correct; keep th
 ### Golden Goblin — Hoard-warden (reviewed 10 October 2026, second round)
 
 The title, scale, Gilded King and paint are now correct; keep them. The Hoard-warden reads as a figure wrapped in muddy, dripping rags. The file describes an older, heavier goblin so caked in layers of gold paint that it has the cracked, glittering look of a gilded statue. Draw it with bare pale skin under thick, crazed layers of dull gold paint, cracked like old gilding, with only a scrap of cloth at the hips and its trinkets on cords.
+
+### Stone Giant — size line-up
+
+The line-up at the bottom right draws the giants too small beside the human figure: the Elder stands at about 50 metres where its file says 60 to 100. Asking for true scale in the prompt has failed twice, so draw the three giants separately, scale them to the human figure, and set them into the plate.

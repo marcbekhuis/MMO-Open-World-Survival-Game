@@ -32,6 +32,8 @@ Plains work is rendered in warm ochre and left unpainted, with pitched tile roof
 
 ![Adobe roof pitch studies and wall samples with clay render and exposed sun-dried brick](../../Assets/Building-materials/Model-references/clay-and-adobe-roof-and-wall-variants.png)
 
+<!-- REVIEW(art-reference): The covered passage in the assembled scene is roofed with brushwood, and no view shows the covering of the flat roof behind its parapet. Clay tile is the one covering on every pitch and on the flat roof, and the plate has to show it. The wall samples also build the fieldstone foundation course into the wall piece, although it is a piece of its own. -->
+
 A reference set for this material comprises an assembled wall with a doorway, a timber lintel, a door and a flat roof edge seen at first-person eye height; the bare wall piece and a corner piece, front and rear, with nothing fitted and the opening left as a clean reveal; the frame members and fittings each on their own, namely the lintel and projecting beam ends, the door and the shutter; a close view of the render surface, a close view of an exposed brick end and the plinth course, a close view of a lintel bearing, and a worn example with flaked render and slumping at the foot. Each is shown under neutral light and under in-game light, midday desert glare and a low overcast. The set shows the wall's face combinations and the roof at each pitch. The set avoids clean game-ready uniformity: no ruler-straight edges, no identical bricks, no pristine white, and no fitting or frame member merged into the wall piece. It also avoids the borrowed look of a modular survival-game adobe kit with a repeated tile texture and uniform arches.
 
 ## Continue Reading

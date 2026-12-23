@@ -1,0 +1,9 @@
+# Skeleton Archer
+
+Qwen Image 2.1, December 2026: a plain text-to-image run without an anchor image or fix rounds (25 steps, cfg 1, about 1,6 megapixels).
+
+Saved as `Assets/Creatures/Model-references/skeleton-archer-model-reference.png`, seed 101. Fix rounds: 0. Known weak spot: The open ribcage and thin bones are hard for a single-view generator.
+
+```text
+A photorealistic 3D creature reference for a game model, to be fed into an image-to-3D generator: one creature, full body, clearly readable, on a plain light-grey studio background with soft even studio lighting and no cast shadows. This is a humanoid creature. Subject: a Skeleton Archer, an undead humanoid skeleton 1,8 metres tall with a slender build. Anatomy: exactly two arms and two legs, four limbs in total, with long finger bones on open skeletal hands, exposed ribs, spine and pelvis, and shoulders pulled slightly back. Armour is partial: a cracked helm, a small breastplate, forearm guards and scraps of leather. Appearance: pale yellowed long bones of the fingers and shins; cold blue magic threads through the spine and arms and glow in the eye sockets. Dark red, half-congealed blood stains the exposed ribs, spine, pelvis and skull, with a restrained static residue and no spraying. Feeling: fragile, wrong, hollow. Pose: neutral A-pose, arms angled down about 45 degrees away from the body with open empty hands and separate bones, legs slightly apart, both feet flat and visible. No bow, no arrows, no quiver and no held props, so the anatomy is clear. Three-quarter front view at about 45 degrees, camera slightly above, the whole figure including the helm, fingers and feet inside the frame with a small margin. No scenery, no people, no scale markers, no text. Photorealistic bone, rusted metal and worn leather, like a high-end game creature model.
+```

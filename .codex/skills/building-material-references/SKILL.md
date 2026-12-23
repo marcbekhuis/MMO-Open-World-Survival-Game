@@ -11,12 +11,14 @@ A building-material reference plate is one photorealistic image that shows a mat
 
 Read all of these before writing a prompt. The first plates of this set missed defining traits because the generator was briefed from the material's name and a skim of its brief.
 
-1. `references/prompt-recipes.md` in this folder: the plate layout, the prompt scaffold, the must-show extraction rule, the quality checklist, and the list of traits generators have already got wrong.
+1. `references/prompt-recipes.md` in this folder: the plate layout, the prompt scaffold, the must-show extraction rule, the quality checklist, the shared prompt openings, and the list of traits generators have already got wrong. Then read the one file under `references/examples/` for your material, or for its nearest neighbour.
 2. The whole material brief under `Art-direction/Building-materials/<Material>.md`, every section, not only `Look at Eye Level`. `Construction and Joints` fixes the unit sizes and joints, `Wear, Weathering, and Damage` fixes the default condition, and `Reference Set` says what the plate must avoid.
 3. `Art-direction/Building-materials.md` (the hub), `Art-direction.md` (the global art rules, especially photorealism, contrast, and `Mana in the Frame` for anything magical), and `Art-direction/Surface-authoring.md` (texel density, scale, and how much wear belongs to the base material).
 4. Any `<!-- REVIEW(art-reference): ... -->` comment beside the existing plate in the brief. It names what the previous plate got wrong; the new plate must fix every point in it.
 
 ## Workflow
+
+When the plate layout, the kit's piece rules, or the set of materials is new or has changed, make the plate of one material first and have the user approve its layout and its breakdown into pieces before generating any other.
 
 1. Write the must-show list for the material as the recipes describe: six to ten traits from the brief, each concrete and checkable (a size in metres, a colour, a joint, a finish, a default condition), with the traits that tell this material apart from its neighbours in the family first.
 2. Fill in the prompt scaffold. The must-show list goes near the top, before mood or setting, and the brief's "avoid" sentences go in as explicit negatives.
@@ -25,7 +27,7 @@ Read all of these before writing a prompt. The first plates of this set missed d
 5. Save the accepted plate as `Assets/Building-materials/Model-references/<material-slug>-model-reference.png`, where the slug is the brief's file name in lower case (`planked-timber`, `thatch-and-hide`). It replaces the previous plate at the same path, so the embed keeps working.
 6. The plate is embedded at the top of the brief's `## Reference Set` section as `![<one-line description of what the plate shows>](../../Assets/Building-materials/Model-references/<material-slug>-model-reference.png)`. Update the alt text when the plate's content changes.
 7. Delete the `<!-- REVIEW(art-reference): ... -->` comment once every point in it is fixed in the new plate; leave any point that is not fixed in the comment.
-8. Append the final prompt and the fixes it needed to the worked examples in `references/prompt-recipes.md`, and add any newly observed generator mistake to its known-misses table.
+8. Save the final prompt and the fixes it needed in `references/examples/<material-slug>.md`, replacing the prompt of a plate that was rendered anew, and add any newly observed generator mistake to its known-misses table.
 
 ## Verification
 

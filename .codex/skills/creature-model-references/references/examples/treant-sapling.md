@@ -1,0 +1,9 @@
+# Treant Sapling
+
+Qwen Image 2.1, December 2026: a plain text-to-image run without an anchor image or fix rounds (25 steps, cfg 1, about 1,6 megapixels).
+
+Saved as `Assets/Creatures/Model-references/treant-sapling-model-reference.png`, seed 101. Fix rounds: 0. Known weak spot: The root-toes and twig fingers are thin and splayed.
+
+```text
+A photorealistic 3D creature reference for a game model, to be fed into an image-to-3D generator: one creature, full body, clearly readable, on a plain light-grey studio background with soft even studio lighting and no cast shadows. Subject: a Treant Sapling, a wiry wooden biped 1 to 2 metres tall, made entirely of living wood. Anatomy: exactly two long flexible green-wood bough arms growing from the top of a narrow split trunk torso, and exactly two long root legs growing from the base, four limbs total. Thin branch-fingers on each hand, splayed root-toes on each foot. The head is a narrow oval of knots and cracks with a faint amber sap glow in the cracks of the face. Clusters of leaves grow from the head and shoulders like loose hair, kept clear of the arms. Appearance: fresh pale green-brown bark, lighter yellow wood showing where the bark splits at the joints; a face made of bark cracks and knots, never carved or painted; no held branches, no props. Feeling: quick, watchful, young. Pose: neutral A-pose, standing upright, arms angled down about 45 degrees away from the trunk with branch-fingers open and distinct, legs slightly apart, root feet planted, all four limbs separated with background gaps between them. Image requirements: three-quarter front view at about 45 degrees, camera slightly above, every leaf tip, finger and root-toe inside the frame with at least a 5 percent margin. No scenery, no ground, no people, no scale markers, no text. Photorealistic rendering like a high-end game creature model.
+```

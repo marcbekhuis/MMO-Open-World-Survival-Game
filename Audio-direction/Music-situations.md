@@ -91,7 +91,7 @@ The size of a fight decides its register. Every skirmish is scored by the band, 
 |---|---|---|---|
 | Skirmish with creatures or bandits | Band in full cry | The local tradition at fighting pace, raw and close | About 130–150 BPM |
 | A fight between a few players | Band in full cry | The same as a skirmish. It begins only when the fight is noticed, so an ambusher is never announced by the score | About 130–150 BPM |
-| Large warband battle, guild war, siege, or [raid](../Raids.md) | Set-piece | The orchestra beneath the band, driven by racing string ostinatos, a wall of horns and trombones, a drum ensemble, and a huge choir chanting on the beat, all acoustic. It starts at full force from the first beat and surges in waves, with the main theme in the horns, and a high soloist arrives only at the last peak | About 130–145 BPM |
+| Large warband battle, guild war, siege, or [raid](../Raids.md) | Set-piece | The orchestra beneath the band, driven by racing string ostinatos, a wall of horns and trombones, a drum ensemble, and a huge choir singing long, swelling lines, all acoustic. It starts at full force from the first beat and surges in waves, with the main theme in the horns, and a high soloist arrives only at the last peak | About 130–145 BPM |
 | Elder beast | Set-piece | The set-piece register without a melody of its own. The beast's voice is its announcement, and the music answers it | About 110–140 BPM |
 | Defending a player's own base against a raiding party | Band in full cry | The band of the base's region, at its hardest. An assault large enough to be a siege takes the set-piece register above | About 130–150 BPM |
 | End of a fight | Ambient, then silence | The last phrase resolves, and then nothing | — |

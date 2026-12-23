@@ -22,6 +22,11 @@ Contents:
 A top-level file at the repository root (for example a new system, or a hub that fans out to detail
 files). Add it to the index in `README.md` in the same change.
 
+A system whose feel is hard to put in words carries an `## Inspiration` section before `## Continue
+Reading`, as [Flight](../../../../Flight.md#inspiration) does. Two to six works or real things are enough. Name the exact scene, mechanic, or
+track, link a source that can be read, and say what to take from it; close with what is left behind. The
+user supplies the choices. An assistant cannot watch a video or hear a track, so the words have to carry it.
+
 ```markdown
 # <Title>
 
@@ -53,7 +58,12 @@ art exists, place it in its own `## Concept Drawing` section after the `See also
 the `## Draft` appendix, matching the existing creature files. When the creature was inspired by a
 creature from another work, add a short `## Inspiration` section after `## Concept Drawing`: the source
 with a link, which traits were borrowed, and what differs here. It exists so artists and image
-generators can find the reference; keep it when restructuring the file.
+generators can find the reference; keep it when restructuring the file. Before writing the appearance of
+such a creature, look at stills or official concept art of the source, and describe its head, horns, skin,
+colour, and resting pose from what you see, not from memory or from an article. If you cannot open an
+image, tell the user which details are unchecked before handing over an image prompt.
+
+A creature's `Story Hook` is a single paragraph of three to five sentences, in the third person and without dialogue. It centres on an unnamed local community or specialist — a coastal settlement, a prospecting crew — builds quiet menace through clues such as tracks, silence, or absent birds, and ends on a choice the players must make, often between three courses. The real antagonist is frequently human, with the creature as the consequence rather than the villain. Keep the register restrained and eerie rather than gory.
 
 State the physical facts concretely, because artists, 3D modellers, animators, and image generators
 work from them: metric size (comma decimals), limb count and where limbs attach, posture and how it
@@ -67,7 +77,8 @@ how players counter it, and what it drops, without stat numbers. Give its voice 
 `## Voice and Sound` section before the `Story Hook`, because sound designers and audio generators work
 from it the way artists work from the appearance: its calls and what each means, the sound of the tell
 before an attack, how far it carries, when the creature falls silent, and the sounds its body makes.
-When a species has several distinct
+A part the creature yields gets a row in
+[Creature Parts](../../../../Items/Creature-parts.md), linked both ways. When a species has several distinct
 sizes or forms (such as Treant Sapling, Guardian, and Elder), keep the species file as a hub for what
 they share and give each form its own file.
 

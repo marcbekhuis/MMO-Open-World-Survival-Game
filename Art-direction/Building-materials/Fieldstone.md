@@ -30,7 +30,11 @@ Mountain fieldstone is grey and angular and built tall. Upland pasture work is d
 
 ![Turf-roofed dry-stone cabin, bare square window reveal, separate fittings, and details of granite, lichen and a wedged joint](../../Assets/Building-materials/Model-references/fieldstone-model-reference.png)
 
+<!-- REVIEW(art-reference): The assembled cabin has a turf roof. A fieldstone roof is covered in stone slate and nothing else. -->
+
 ![Stone slate and turf roof pitch studies and wall samples with dry-laid fieldstone and lime render](../../Assets/Building-materials/Model-references/fieldstone-roof-and-wall-variants.png)
+
+<!-- REVIEW(art-reference): The flat roof is turf, both in the assembled scene and in the pitch studies; stone slate is the one covering on every pitch and on the flat roof. The wall samples also build a slab lintel and sill into the wall piece, although the lintel is a frame member and the sill a fitting. -->
 
 A reference set for this material comprises an assembled wall with a doorway, lintel and door at first-person eye height; the bare wall piece and a corner piece, front and rear, with nothing fitted and the opening left as a clean reveal; the slab lintel frame member and the fittings each on their own, namely the sill, the door and the shutter; a close view of the stone faces and lichen, a close view of a dry joint with wedging stones, a close view of a through-stone and a jamb, and a worn example with a bulging face and fallen stones. Each is shown under neutral and in-game light. The set shows the wall's face combinations and the roof at each pitch. The set avoids uniform rock tiles, clean, evenly sized stones that look like a pavement pattern, and the borrowed look of stacked stone walls in other survival games. No fitting or frame member is merged into the wall piece.
 

@@ -1,0 +1,9 @@
+# Bamboo Spider
+
+Qwen Image 2.1, December 2026: a plain text-to-image run without an anchor image or fix rounds (25 steps, cfg 1, about 1,6 megapixels).
+
+Saved as `Assets/Creatures/Model-references/bamboo-spider-model-reference.png`, seed 202. Fix rounds: 0. Known weak spot: The eight long, thin legs are the likeliest parts to break or fuse in reconstruction.
+
+```text
+Create a photorealistic high-end game-creature 3D model reference for single-image image-to-3D reconstruction: one creature, full body, neutral rig-friendly pose, plain light-grey studio background, soft even studio lighting, no cast shadows. Every appendage fully inside the frame with a 5 percent margin and every limb visible separately with negative space. No scenery, no people, no scale markers, no text, no weapons or props. Subject: a Bamboo Spider, 6 metres tall. Anatomy: exactly EIGHT extremely long, slender, segmented legs of about 7 metres each, ALL attached to the small forepart (cephalothorax) of the body. They rise steeply outward and then bend down to the ground, so the body is perched HIGH at the top of a tall cage of legs. Raised ring joints like bamboo nodes, muted green-yellow with dark scars and fine leaf-fibre bristles. The body is two compact parts: a forepart about 1,5 metres long and a round abdomen slightly longer, in dark lacquered green and brown mottled with pale straw. Small eyes set low under a forward ridge, compact precise mouthparts, NO extra pincer arms. A fringe of pale fibrous tendrils, each as thick as an arm and several metres long, hangs coiled under the abdomen, soft fibres distinct from the eight rigid legs. Pose: radial specimen spread, four legs to the left and four to the right, every leg visible separately from root to tip with gaps, camera high at about 30 degrees above, the entire tall leg tips in frame. Photoreal.
+```

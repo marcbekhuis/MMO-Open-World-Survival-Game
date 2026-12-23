@@ -112,6 +112,21 @@ climb back?
 **Multiplayer weight.** Does it run per-player, or does it touch the shared world and the
 [server architecture](../../../../Server-architecture.md)?
 
+## Movement and traversal
+
+For a mount, a vehicle, a creature that moves in an unusual way, or a way of travelling. Use it beside the
+System or Creature bank.
+
+**Verbs.** Go through every action a body can take and settle which this one has: walk to gallop, turn,
+stop, jump, climb, dive, swim, hover, take off, land. Does a mount have every verb a person on foot has,
+and if not, is that meant?
+
+**Forces.** What do slope, wind, water, load, thin air, and weather do to each verb?
+
+**Body types.** Which kinds do it differently, and which cannot do it at all?
+
+**Skill and limits.** What does a practised player do better, what runs out, and what happens then?
+
 ## Race
 
 **Fantasy and silhouette.** What archetype does it deliver, and how is it recognisable at a

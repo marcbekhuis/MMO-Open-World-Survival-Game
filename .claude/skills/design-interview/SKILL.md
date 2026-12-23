@@ -58,6 +58,12 @@ than answering a drip-feed. For every question:
 - Offer two to four concrete options, each specific enough to judge at a glance.
 - Lead with a recommended option and say briefly why you recommend it.
 - Accept freeform answers gladly — the options are there to make deciding fast, not to constrain.
+- Compute every figure in a question from the values the documents give, or call it an estimate, and
+  check that the recommended options still work when all of them are picked together: cost against
+  weight, yield against recovery.
+- Prefer the rule that treats things alike. A restriction on what a player may build, keep, or do, a
+  special case for one creature or structure, or a hard cap is offered as an option beside the
+  unrestricted one, never written in as a detail.
 
 In Claude Code, use the AskUserQuestion tool with multiple questions per call. In an assistant
 without such a tool, number the questions in chat, present the options inline, and wait for the
@@ -65,7 +71,7 @@ reply before continuing. Either way, record each answer as a decision before mov
 batch, and restate any answer that surprised you to confirm you understood it.
 
 Pick the questions from [references/question-banks.md](references/question-banks.md), which holds a
-bank per subject type — creature, biome, spell, system, race, structure. Treat each bank as a menu,
+bank per subject type — creature, biome, spell, system, movement, race, structure. Treat each bank as a menu,
 not a checklist: choose only the areas the existing material leaves open.
 
 ## Write as you go
@@ -82,6 +88,12 @@ open question, phrased concretely enough to act on later. Then cross-link both w
 file in its index, and verify per the design-doc skill's final checklist.
 
 ## Close the session
+
+First settle what the user did not decide: put every rule or number that you or a writer added to them as
+one numbered list, as the [design-doc](../design-doc/SKILL.md#match-the-weight-of-the-step-to-the-change)
+skill describes, and park only what stays unanswered. Then run that skill's
+[verification](../design-doc/SKILL.md#verify-before-handing-it-back), which also covers files written by
+parallel workers.
 
 End with a short play-back in chat: the decisions made, the file(s) written or updated, and
 anything parked in the backlog. This gives the user one place to spot a misunderstanding while the
