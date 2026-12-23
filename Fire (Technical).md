@@ -201,9 +201,9 @@ Fire reads `SampleWithSources`, so the air a flyer throws down counts exactly as
 | Flame | Goes out above |
 |---|---|
 | Candle, unshuttered lantern | 3 m/s |
-| Torch | 7 m/s |
-| Cooking fire | 9 m/s |
-| Campfire, brazier | 12 m/s |
+| Torch | 12 m/s |
+| Cooking fire | 14 m/s |
+| Campfire, brazier | 16 m/s |
 
 Ordinary weather rarely reaches these near the ground, where the wind is weakest; a storm gale or the standing launch of a great flyer does.
 

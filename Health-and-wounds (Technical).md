@@ -275,8 +275,8 @@ Every number is an overridable default, in line with [Server Settings](Server-se
 | Health per joule, torso | 0,5 | A person's default pool of 100 health is 200 J to the torso |
 | Health per joule, arm | 0,35 | From the wolf's 40 J lunge costing 14 health on a bare arm |
 | Health per joule, leg | 0,22 | Chosen so that the fall rule below kills at the stated height |
-| Daze per joule to the head | 0,05 s | Capped at 6 s, a cap for larger bodies: a pool of 100 dies at 33,3 J, so the longest daze it lives through is just under 1,7 s |
-| `HeadKillShare` | 0,5 of maximum health | A single head blow whose cost reaches half the maximum kills whatever health remains; 33,3 J for a person. Lowering it makes the head more lethal, and 1,0 removes the rule |
+| Daze per joule to the head | 0,05 s | Capped at 6 s, a cap for larger bodies: a pool of 100 dies at 50 J, so the longest daze it lives through is just under 2,5 s |
+| `HeadKillShare` | 0,75 of maximum health | A single head blow whose cost reaches three quarters of the maximum kills whatever health remains; 50 J for a person. Lowering it makes the head more lethal, and 1,0 removes the rule |
 | Serious bleed | 1,2 health/s | About 80 s to empty 100 health |
 | Light bleed | 0,4 health/s | About four minutes to empty 100 health |
 | Grave bleed | 2,4 health/s | Untuned: double the serious rate, about 42 s to empty 100 health |
@@ -287,7 +287,7 @@ Every number is an overridable default, in line with [Server Settings](Server-se
 | Fall reference mass | 90 kg | A person of 80 kg in the starting outfit of [Inventory](Inventory.md#weight-and-strength-mechanics) |
 | Harm by the second | light from 10 health, serious from 40, grave from 80 | Summed over one bout, which ends after 5 s without the harm |
 
-The arithmetic ties the table together. A full war hammer blow of about 160 J to an unarmoured torso costs 80 health and, with the grave threshold at 150 J, leaves a grave wound and a stagger; a second kills. Only a head blow kills in one: 33,3 J costs 50 health there, half a person's maximum, and `HeadKillShare` ends it at that point with 50 health still in the pool, while no other region kills a full pool in one blow short of 200 J. A leg costs 0,22 health a joule so that the legs together take the fall: at 13,1 metres each leg receives 9,1 × 25 = 227,5 J and the pair 455 J, which costs 100,1 health, while 13,0 metres leaves 1.
+The arithmetic ties the table together. A full war hammer blow of about 160 J to an unarmoured torso costs 80 health and, with the grave threshold at 150 J, leaves a grave wound and a stagger; a second kills. Only a head blow kills in one: 50 J costs 75 health there, three quarters of a person's maximum, and `HeadKillShare` ends it at that point with 25 health still in the pool, while no other region kills a full pool in one blow short of 200 J. A leg costs 0,22 health a joule so that the legs together take the fall: at 13,1 metres each leg receives 9,1 × 25 = 227,5 J and the pair 455 J, which costs 100,1 health, while 13,0 metres leaves 1.
 
 Falls enter through `ApplyDamage` as crush at each leg's contact point with `bIgnoresArmour` set, produced by the landing step of the movement component, which Movement (Technical) specifies. The energy per leg is scaled by the body's total mass, carried load included, over a reference mass of 90 kilograms, a person of 80 kilograms in the starting outfit, so a person carrying 40 kilograms on top of the outfit takes about 1,44 times the energy and dies at about 10,3 metres. The 7-metre and 13,1-metre figures describe the person in the outfit. In networked tests at 150 milliseconds of latency, drops by a body at the reference mass of 7,1 to 7,4 metres fractured both legs and left it limping at 0,9 metres a second, and drops of 13,1 to 13,5 metres killed. The fracture depends on the leg crush thresholds, which are not yet measured.
 
@@ -296,8 +296,8 @@ Falls enter through `ApplyDamage` as crush at each leg's contact point with `bIg
 | Case | Expected result |
 |---|---|
 | The same 30 joules reach a person's head and torso with no armour. | The head takes 45 health and a 1,5 s daze; the torso takes 15 and no daze. |
-| A blow delivers 40 joules to an unhelmed head of a person at full health, then to a helmed one whose layers stop most of it. | The first costs 60 health, more than half the maximum, and kills with 40 health left in the pool; the second does not. |
-| Two blows of 30 joules reach an unhelmed head of a person at full health. | Neither reaches half the maximum alone, so the first costs 45 health and the second kills only because the pool is empty. |
+| A blow delivers 40 joules to an unhelmed head of a person at full health, then to a helmed one whose layers stop most of it. | The first costs 60 health, less than three quarters of the maximum, and leaves 40 with a daze of 2 s; the second costs far less. A bare head struck by 50 joules dies with 25 health left in the pool. |
+| Two blows of 30 joules reach an unhelmed head of a person at full health. | Neither reaches three quarters of the maximum alone, so the first costs 45 health and the second kills only because the pool is empty. |
 | A full war hammer blow of 160 joules reaches an unarmoured torso, then a second reaches it. | The first costs 80 health and leaves a grave crush wound and a stagger; the second kills. |
 | Two attackers wound the same arm, the first with 30 joules of cut and the second with 10, and the second lands a further blow that raises the wound to serious. | One wound; the first attacker's share stays on the record, and a bleed-out death is credited to whichever attacker has the largest total across the untreated wounds, the first. |
 | A person takes a scratch. | The body is marked and no bleed opens. |

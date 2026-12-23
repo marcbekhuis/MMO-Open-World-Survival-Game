@@ -26,7 +26,7 @@ Cover still works, because the curl is something to see and not something that b
 
 The [wind](Wind.md) drives every fire in the world. A grass fire runs with it, flames lean with it, smoke streams along it, and sparks carried downwind start new fires ahead of the front, so the safe side of a burning meadow is always upwind. Fighting with fire means reading the air: a [Flame Wall](Magic/Spells/Fire/Flame-wall.md) raised into a stiff breeze leans back over its caster, and a fire set downwind of a camp is a gift to the people in it.
 
-The air that great flyers push around counts as wind too. A dragon's wingbeats blow out torches, candles, and small fires beneath it, and they fan large fires, driving the flames outward and feeding them air, so a dragon that lands beside a burning building makes the fire worse. Burning mist from a dragon's own breath is carried by moving air like any other smoke, and a gust or another flyer's wingbeats can push it back over the dragon's rider or the people who called it down.
+The air that great flyers push around counts as wind too. The great wingbeats of a dragon taking off or landing blow out torches, candles, and small fires beneath it, and they fan large fires, driving the flames outward and feeding them air, so a dragon that lands beside a burning building makes the fire worse. Burning mist from a dragon's own breath is carried by moving air like any other smoke, and a gust or another flyer's wingbeats can push it back over the dragon's rider or the people who called it down.
 
 ## Dragon Fire
 

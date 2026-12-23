@@ -18,7 +18,7 @@ The dunes belong to the [Sandworm](../Creatures/Sandworm.md), the blind, vibrati
 
 ## Hazards and Travel
 
-Heat and dehydration are the constant threats, draining the survival reserves covered in [Survival](../Survival.md) faster than any other biome, and the swing to night cold punishes anyone who packed only for the day. Sudden sandstorms strip visibility and footing, as detailed in [Weather, Time, and Seasons](../Weather-time-and-seasons.md), and there is almost no natural shelter to wait one out. Above all there is the [Sandworm](../Creatures/Sandworm.md), whose hunting habits and the crossing routes that answer them are covered in its own file; beyond those, the wise keep to the cooler hours when the sand is still.
+Heat and dehydration are the constant threats, draining the survival reserves covered in [Survival](../Survival.md) faster than any other biome, and the swing to night cold punishes anyone who packed only for the day. Sudden sandstorms strip visibility and footing, as detailed in [Weather, Time, and Seasons](../Weather-time-and-seasons.md), and there is almost no natural shelter to wait one out. Above all there is the [Sandworm](../Creatures/Sandworm.md), whose hunting habits and the crossing routes that answer them are covered in its own file; beyond those, the wise keep to the cooler hours when the sand is still, and by day they go from [shadow to shadow](../Survival.md#temperature-and-exposure), along the outcrops and the lee of the tallest dunes.
 
 ## Settlement Patterns
 
