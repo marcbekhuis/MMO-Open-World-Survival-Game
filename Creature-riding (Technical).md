@@ -109,6 +109,7 @@ public:
     UPROPERTY(EditAnywhere) FGameplayTag TackFit;                       // Tack.Fit.Horse, Tack.Fit.Buffalo, ...
     UPROPERTY(EditAnywhere) float StrengthKg = 400.f;                   // load it bears before overload; see below for flyers. A Large Buffalo is set to a horse's value times the reference road factor (7.4), the load of a one-horse cart
     UPROPERTY(EditAnywhere) float WadingDepthCm = 120.f;                // deeper water triggers the refusal check
+    UPROPERTY(EditAnywhere) EMountJump Jump = EMountJump::None;         // section 5.5
     UPROPERTY(EditAnywhere) TObjectPtr<ULocomotionProfile> Locomotion;  // section 5; the shared body model
     UPROPERTY(EditAnywhere) uint8 GrazeGait = 1;                        // the gait at which it can graze: the walk
     UPROPERTY(EditAnywhere) TObjectPtr<UMountTemperament> Temperament;  // section 6
@@ -148,6 +149,8 @@ enum class ERiderAction : uint8
     Brake  = 1 << 3,   // held: rein in; from a halt, back up; in the air, come to a hover
     Land   = 1 << 4,   // ask the flyer to come down where the rider looks
     Manoeuvre = 1 << 5,// ask the flyer for an aerobatic manoeuvre
+    Jump   = 1 << 6,   // ask for a jump now, up to the mount's full effort (section 5.5)
+    Breathe = 1 << 7,  // held: a mount with a breath pours it where the rider looks (section 8.2)
 };
 
 USTRUCT()
@@ -232,7 +235,7 @@ A weak wish shows only in the body, in the turn of the head and the set of the e
 
 The wish runs inside the predicted move, so everything it reads from the server sits in the replicated rule state. What only the server can choose, such as a [landing place](<Flight (Technical).md#43-landing>), is chosen there and announced ahead of time (section 12.1). A tired flyer seeking ground is a wish of its own, raised by its stamina rather than by its rider: it turns its head to likely ground and leans toward the best of it near their way, and the rider's request to land settles it.
 
-A whim is the wish of a mount that has been asked for nothing. When the read wish has stayed `None` for a while, the server may choose a small detour that suits the species and the place: a low pass over water, the far side of a crag, the soft verge of a road. It chooses only for a creature whose cleverness is above `Path`, with its stamina high, its fear at rest, no threat known, and no landing under way. The chosen path, its start, and its end sit in the replicated rule state and are announced ahead of time as a landing place is, so both machines fly the same one, and the way back to the old heading is part of it. Which detours an animal favours, and how often it takes one, is a small set of weights rolled once for each creature and stored with it, so two dragons differ. Any change in the intent, a look away from the present line included, ends it within the same step, and `HelpShare` scales how often it happens, down to never.
+A whim is the wish of a mount that has been asked for nothing. When the read wish has stayed `None` for a while, the server may choose a small detour that suits the species and the place: a low pass over water, the far side of a crag, the soft verge of a road. It chooses only for a creature whose cleverness level is above `Dull`, with its stamina high, its fear at rest, no threat known, and no landing under way. The chosen path, its start, and its end sit in the replicated rule state and are announced ahead of time as a landing place is, so both machines fly the same one, and the way back to the old heading is part of it. Which detours an animal favours, and how often it takes one, is a small set of weights rolled once for each creature and stored with it, so two dragons differ. Any change in the intent, a look away from the present line included, ends it within the same step, and `HelpShare` scales how often it happens, down to never.
 
 ## 5. Gaits, Stamina, and Ground
 
@@ -252,6 +255,25 @@ Ground is read through the shared ground table of [section 9.1 of the movement g
 
 Each gait reports its loudness through the shared noise reporting of [section 9.3 of the movement guide](<Movement (Technical).md#93-noise>), which the AI Hearing sense of creatures and NPCs picks up, so a column at the canter is heard well before it is seen. Ground tremor is separate from airborne sound: a gallop also posts a vibration event to a server-side tremor register that burrowing listeners such as the [Sandworm](Creatures/Sandworm.md) query. How that creature responds belongs to its AI in the taming guide; riding only reports the rhythm.
 
+### 5.5 Jumping
+
+What [Jumping](Creature-riding.md#jumping) promises is one value on the species and one measurement in the move.
+
+```cpp
+UENUM()
+enum class EMountJump : uint8
+{
+    None,        // goes round or stops
+    StepOnly,    // a log or a ledge, never a fence: the Large Buffalo
+    Full,        // the horse
+    WingHop      // a gap or a ditch, crossed with a beat of the wings: a dragon on the ground
+};
+```
+
+The forward probe of section 4.2 measures the obstacle's height, its width, and the ground beyond it, as the traversal sweep of [Movement (Technical)](<Movement (Technical).md>) does for a person. What the mount can clear is a pure function of its gait, its load ratio, and its stamina, all of which both machines hold, so the jump is predicted like any other move. An obstacle well within that measure is taken without being asked. `ERiderAction::Jump` raises the limit to the mount's full effort and picks the moment. A mount in draught harness is treated as `None`, which is what stops a carriage at a ditch or a fence.
+
+The refusals belong to the check of section 6.2. An obstacle beyond the measure is refused whatever the bond. A landing the mount cannot see raises the required courage, so a strong bond carries it over and a weak bond or fear stops it sooner.
+
 ## 6. Fear, Refusal, and Tells
 
 ### 6.1 Temperament and Fear
@@ -266,7 +288,7 @@ What riding owns is what fear does to the ride. As fear rises, the server lowers
 
 ### 6.2 The Refusal Check
 
-The server runs the refusal check whenever the intent or the situation changes, and periodically otherwise. It turns the danger of what is being asked — a drop ahead deeper than the species will step down, water past its wading depth, a charge at something whose strength rating far exceeds its own, a line of braced spears — into a required courage, and compares it with the courage available, which is the temperament's baseline scaled by the bond and reduced by fear. The bond's representation is owned by the taming guide; riding reads only the normalised strength and the band through the [bond component's interface](<Taming-and-control (Technical).md#23-the-bond-component>), and this holds for a hired horse as for any creature.
+The server runs the refusal check whenever the intent or the situation changes, and periodically otherwise. It turns the danger of what is being asked — a drop ahead deeper than the species will step down, water past its wading depth, a charge at something whose strength rating far exceeds its own, a line of braced spears, a jump that is too much for it or whose landing it cannot see (section 5.5) — into a required courage, and compares it with the courage available, which is the temperament's baseline scaled by the bond and reduced by fear. The bond's representation is owned by the taming guide; riding reads only the normalised strength and the band through the [bond component's interface](<Taming-and-control (Technical).md#23-the-bond-component>), and this holds for a hired horse as for any creature.
 
 ```cpp
 EMountWillingness UMountComponent::EvaluateWillingness(const FDangerAssessment& Danger) const
@@ -396,11 +418,11 @@ The attached rider attacks with their own weapon, and combat receives the seat's
 
 A charge is an explicit state. When the rider sets `Charge` with a couched weapon in a saddle whose `bAllowsCharge` is set, which means an armour saddle, the server runs the refusal check against the target, and a willing mount arms the charge. It resolves on the first contact at speed, giving combat an impact derived from the combined mass of mount and rider and their closing velocity, then disarms; it re-arms only after the mount has wheeled away and reached charging speed again. Horsemanship narrows the spread of that impact, which is what a cleaner charge means.
 
-`Attack` asks the creature to fight with its own body. Riding passes the intent and the target under the rider's aim to the creature's AI, which chooses and performs the species' attack — a horse's kick, a buffalo's trample, a dragon fighting as itself — as the taming guide defines it, behind the same refusal check.
+`Attack` asks the creature to fight with its own body. Riding passes the intent and the target under the rider's aim to the creature's AI, which chooses and performs the species' attack — a horse's kick, a buffalo's trample, a dragon fighting as itself — as the taming guide defines it, behind the same refusal check. `Breathe` asks a dragon for its fire under the same check. The breath stays the server's and keeps the inhale, the reach, and the recovery it has in the wild, but it is aimed along the rider's view, freed or not, and a look beyond what the neck can turn holds the jet at the nearest limit. The rider is spared by it as the dragon is, for as long as they sit on its back. Both buttons are shared with the rider's own weapon: the primary one sends `Attack` and the secondary one `Breathe` only while the rider holds no weapon.
 
 ### 8.3 Unhorsing
 
-Every event that can throw a rider runs one seat test: a heavy blow to the rider, a hit to the mount, a rear, a bad stumble, a bolt. The event supplies a throw force, and the seat resists with the saddle's seat value plus horsemanship. If the throw wins, the server dismounts the rider through the unhorsing path in 3.2 and the fall is resolved by the normal falling rules. The thrown rider keeps the mount's speed, and a rearing mount finishes its rear before it runs. The riderless mount reverts to its AI, still carrying its fear.
+Every event that can throw a rider runs one seat test: a heavy blow to the rider, a hit to the mount, a rear, a bad stumble, a bolt, a hard stop at the gallop. The event supplies a throw force, and the seat resists with the saddle's seat value plus horsemanship. If the throw wins, the server dismounts the rider through the unhorsing path in 3.2 and the fall is resolved by the normal falling rules. The thrown rider keeps the mount's speed, and a rearing mount finishes its rear before it runs. The riderless mount reverts to its AI, still carrying its fear.
 
 A bare back is measured as a seat of its own, and it is what makes a saddle worth having. A rear counts for a little more than a bare back holds and always throws the rider. So do a blow that would push them at more than 2,5 metres a second, a stumble at more than 10 metres a second, and a wound that costs the mount more than a quarter of its health. The start of a bolt does not.
 
@@ -540,6 +562,9 @@ Quadruped locomotion has no Epic reference. [Motion Matching](https://dev.epicga
 | A strongly bonded mount's rider dies while the owner has no qualifying shelter. | The mount guards the body until the recovery window closes, then stands as an unsheltered mount. |
 | A rider canters past a campfire on horses bonded at 0,3, 0,7, and 1,0, then holds `Calm` on the second. | Each bends round without slowing, nearer as the bond grows; `Calm` takes the second closer, never into the flames. |
 | A horse follows a ridge with the view turned slightly toward the drop. | It runs along the edge at its gait, with no refusal. |
+| A horse is ridden at a low fence, then at one beyond its measure at the gallop. | It takes the first by itself, without a correction; at the second its ears and stride warn, and if pressed it stops hard and the seat test decides whether the rider stays on. |
+| A strongly and a weakly bonded horse are ridden at a jump whose landing is hidden. | The first goes over; the second refuses. |
+| A buffalo meets a log and then a fence, and a team in harness a ditch. | The buffalo steps over the log and stops at the fence; the team stops at the ditch. |
 | A rider with the mount's help turned down presses a horse at a cliff. | The horse guesses less for them and refuses exactly as before. |
 | A four-horse storage carriage is driven onto a road, then bog, with one timid horse in the team. | The load is drawn at a road factor on the road and at 1 on bog, where it stops; the timid horse's tell is the whole team's, and the press-on refusal stops all four. |
 | A hired horse is frightened past its bolt threshold on its fixed `Stable` bond. | It bolts, because its timid temperament sets `bBoltsRegardlessOfBand`; a hired horse never fails to bolt for want of a weak band. |

@@ -200,11 +200,14 @@ struct FStrikeBodyEffect
     float TurnRateScale = 1.f;     // falls with the strike's angular momentum
     bool  bNoBurst = false;        // a heavy strike in motion forbids the burst gait
     float FacingYawDegS = 0.f;     // a missed heavy strike carries the facing round with it
+    float FaceViewDegS = 0.f;      // the rate at which a standing body is brought round into the view; lower for a heavier weapon, 0 = not brought round
     float StanceFactor = 1.f;      // read back next move: planted, moving, or backpedalling
 };
 ```
 
 The strike's drive and braking work become the move's stamina spend, a client-declared spend of the kind the movement guide's [`RequestStaminaSpend`](<Movement (Technical).md#52-spending-from-outside-the-move>) describes for the body's own actions, so a swing never needs a separate request. The other kind, a server-imposed spend such as the energy a block absorbs (section 8), is decided by the server and never by the client. The body's velocity along the swing direction is added to the contact speed at impact (section 7), which is how a running blow lands harder and how a mounted charge in [Creature Riding (Technical)](<Creature-riding (Technical).md>) turns the mount's speed into force.
+
+`FaceViewDegS` closes the gap between the view and the body. The arc is swept in the body's frame, and a standing body leaves its facing alone while the view stays within the head's 80 degrees, so without it a strike begun over the shoulder would run along the chest. From the move in which a strike begins on a standing body, the facing's target becomes the view, and the body turns towards it at this rate. It is derived from the weapon's inertia, as the drag cap of section 3 is, so a dagger brings the body round almost at once and a war hammer slowly. How the turn model applies it is in [section 4.2 of the movement guide](<Movement (Technical).md#42-head-body-and-view>).
 
 AI-controlled creatures run the same sub-step on the server only, as their movement does.
 
@@ -532,12 +535,13 @@ The first question for the prototype is how much drag a light weapon can allow b
 | A sword cut lands on a plate breastplate at a poor angle. | The blow glances, delivers little energy, and the sword recovers quickly. |
 | A war hammer is brought down on a raised wooden shield. | The block holds with no recoil and none of the energy reaching the body; the defender is charged about 32 of 100 stamina for the 160 joules caught and is pushed at about 32 cm/s, which staggers. |
 | A blunt blow of 390 joules is brought down on the same shield by a fighter with 50 stamina. | The shield could stop it, but the cost of 78 stamina exceeds the pool; the guard breaks and the 140 joules the stamina could not cover go through to the body. |
-| A full war hammer blow of about 160 joules lands on an unarmoured torso, then a second. | The first leaves a grave wound and a stagger and does not kill; the second kills. Only a blow to the head kills in one. |
+| A full war hammer blow of about 160 joules lands on an unarmoured torso, then a second. | At ordinary strength the first leaves a grave wound and a stagger and does not kill; the second kills, and only a blow to the head kills in one. Some twenty steps of Melee Force raise the blow far enough to kill with the first. |
 | A spear thrust, then a knife cut, land on an unguarded person. | The thrust pushes at 33 cm/s and staggers for half a second, breaking the run; the knife cut pushes less than 30 and does not. |
 | Delivered energy is swept from 0 to 600 J in one-joule steps for every material and region kind at three angles. | It never falls as the blow grows, including across the glance break. |
 | A spear thrust is aimed at the armpit of a mail wearer standing with the arms down. | The path reaches the gap volume within 2 cm of its first contact with the mail, so the blow resolves against the gambeson and flesh beneath; the same thrust at the outer chest stays on the mail. |
 | A pick works an outcrop, and a war hammer strikes a stone block with 142 joules. | The pick takes about a third of the recoil and the miner keeps working; the hammer's bearer is pushed back at about 46 cm/s and staggers. |
 | A player thrusts a spear looking level, down, and up, then swings an overhead blow looking down, and turns the view upward in the middle of a war hammer swing. | The point goes where the view points and the overhead blow tilts with it, stopping at the arc's pitch limits; server sweep, own view, and onlookers show the same tilt; the hammer follows the change only as fast as its drag cap. |
+| A standing player looks 40 and then 80 degrees to the side of the body and thrusts a spear each time. | The body comes round into the view as the thrust begins, and the point goes where the player looks; server sweep, own view, and onlookers agree. |
 | A war hammer misses and strikes a stone wall. | It stops dead; the attacker recoils and staggers, and the client shows the impact at once. |
 | A felling axe bites into a door. | It sticks and must be worked free with a further input and a stamina cost. |
 | A player on 150 ms latency lands a sword cut on a sidestepping opponent who was in the blade's path on the attacker's screen. | The server, rewinding the target to the attacker's view time, confirms the hit. |

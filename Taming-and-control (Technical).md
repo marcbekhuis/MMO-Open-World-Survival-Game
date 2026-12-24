@@ -60,8 +60,9 @@ Every creature species is a [`UPrimaryDataAsset`](https://dev.epicgames.com/docu
 
 ```cpp
 // How much of a rider's or keeper's purpose the kind can recognise, from minding its own path to grasping the whole.
+// The level is read from the species' Cleverness number, never stored beside it.
 UENUM()
-enum class ECreatureCleverness : uint8 { Path, Stride, Quarry, Purpose };
+enum class ECreatureCleverness : uint8 { Dull, Sensible, Clever, VeryClever, Brilliant };
 
 // Body size classes pick the navigation agent (7.5). The room a shelter must offer is RestClearance, tested separately (5.1).
 UENUM()
@@ -108,7 +109,7 @@ struct FBreedingTuning   // read by the breeding and hatching rules (3.3); the d
     UPROPERTY(EditAnywhere) float IncubationDays = 0.f;       // egg-layers: real days of warmth an egg needs
     UPROPERTY(EditAnywhere) float EggWarmthCelsius = 20.f;    // the effective temperature (5.4) at or above which an egg incubates
     UPROPERTY(EditAnywhere) float ParentalWindowDays = 0.f;   // age at which the young are weaned or fledged; younger than this is "near birth"
-    UPROPERTY(EditAnywhere) float RideableAgeDays = 0.f;      // real days from birth or hatching until it can carry a rider; 14 for both great dragons
+    UPROPERTY(EditAnywhere) float RideableAgeDays = 0.f;      // real days from birth or hatching until it can carry a rider, or a small building on a Titan Turtle's shell; 14 for both great dragons, 56 for the turtle
     UPROPERTY(EditAnywhere) float FullGrownAgeDays = 0.f;     // 28 for the Highland Dragon
 };
 
@@ -117,7 +118,7 @@ struct FBondBands   // thresholds on strength; the bands the riding guide's refu
 {
     GENERATED_BODY()
 
-    UPROPERTY(EditAnywhere) float Devoted = 0.80f;    // above it a clever flyer goes after its falling rider
+    UPROPERTY(EditAnywhere) float Devoted = 0.80f;    // above it a brilliant flyer goes after its falling rider
     UPROPERTY(EditAnywhere) float Hesitant = 0.55f;
     UPROPERTY(EditAnywhere) float Disobedient = 0.30f;
     UPROPERTY(EditAnywhere) float Break = 0.10f;          // reachable only while the owner is online
@@ -145,7 +146,8 @@ public:
     UPROPERTY(EditAnywhere) float StableBondStrength = 0.6f;   // 0..1: the fixed strength of a Stable bond; only species that can be hired set it
     UPROPERTY(EditAnywhere) FGameplayTag Nature;   // Nature.Skittish flees, .Defiant turns, .Predatory attacks to kill
     UPROPERTY(EditAnywhere) bool bHasSexes = true;
-    UPROPERTY(EditAnywhere) ECreatureCleverness Cleverness = ECreatureCleverness::Stride;
+    UPROPERTY(EditAnywhere) float Cleverness = 0.3f;           // 0..1; orders the species within a level as well
+    ECreatureCleverness GetClevernessLevel() const;            // the named level the number falls in
     UPROPERTY(EditAnywhere) float ForesightSeconds = 2.f;      // how far ahead the kind looks; a starting value
     UPROPERTY(EditAnywhere) FBreedingTuning Breeding;
     UPROPERTY(EditAnywhere) TSoftObjectPtr<UStateTree> Brain;
@@ -169,7 +171,7 @@ Taming data is only one group of the asset. The species asset also holds the gro
 | Fear | settle rate, sensitivity, and the hesitate, recover and flee thresholds (7.3), with how far a hesitating creature backs out past a fire's edge |
 | Brain movement | how the brain asks for paths, including the back-off of section 7.5 |
 
-`Cleverness` and `ForesightSeconds` belong to the kind and no bond changes them. They bound what [A Mind Under the Saddle](Creature-riding.md#a-mind-under-the-saddle) promises: which wishes a creature can recognise at all, from the next step to a whole purpose, and how far ahead it looks. The bond decides only how early it acts on a wish and how much it does. The [riding guide](<Creature-riding (Technical).md#4-rider-intent-and-creature-execution>) reads all three, for a ridden creature and for a companion at its keeper's side alike. In the specification's examples the large buffalo is `Path`, the horse `Stride`, the wolf `Quarry` and the royal dragon `Purpose`.
+`Cleverness` and `ForesightSeconds` belong to the kind and no bond changes them. They bound what [A Mind Under the Saddle](Creature-riding.md#a-mind-under-the-saddle) promises: which wishes a creature can recognise at all, from the next step to a whole purpose, and how far ahead it looks. The bond decides only how early it acts on a wish and how much it does. The [riding guide](<Creature-riding (Technical).md#4-rider-intent-and-creature-execution>) reads all three, for a ridden creature and for a companion at its keeper's side alike. Rules ask for the level through `GetClevernessLevel()`, and the number orders the species inside it. The large buffalo and the titan turtle are `Dull`, the horse and, above it, the flying leviathan `Sensible`, the wolf and the highland dragon `Clever`, the four-armed monkey `VeryClever`, and the royal dragon `Brilliant`. Where one level ends and the next begins on the scale is tuning.
 
 The attack shapes are a list of rows that each name their action, not a map keyed by the action. The server's by-name tuning overrides, which let an operator change one number without a rebuild, cannot address the entries of a map in Unreal Engine 5.8, but they address an array row by index and name its action beside it.
 

@@ -4,7 +4,7 @@ Raw materials are what the world gives before anyone has improved it: a felled t
 
 ## Timber
 
-Timber comes in three sizes. A tree falls as one **trunk**, the trunk is cut into **logs**, and a log is chopped into **billets**.
+Timber comes in three sizes. A tree falls as one **trunk**, or stem by stem where it [grows on several](../Gathering.md#timber-stone-and-ore), the trunk is cut into **logs**, and a log is chopped into **billets**.
 
 | Item | Weight | Carried | Source | Use |
 |---|---|---|---|---|

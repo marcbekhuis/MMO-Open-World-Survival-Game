@@ -6,6 +6,8 @@ The design documents describe the whole game the world is meant to become. This 
 
 The game has no single hard launch. It reaches players in stages. Closed tests by invitation come first. Early access follows, admitting players in waves under a population cap, so that the number of people in the world never outruns what the world and its servers can hold. During early access a server is wiped whenever the work demands it, and a wipe resets everything: the world and the characters, with their levels and skills. On a declared day the wipes end and the persistent world begins. From that day levels and skills are never lost, and every promise of [Death and Loss](Death-and-loss.md) holds without exception. Official persistent servers never wipe and keep levels, stats and skills uncapped; a periodic wipe is an overridable server setting, off by default, that a community server may turn on ([Server Settings](Server-settings.md#official-and-community-servers)).
 
+[Private worlds](Server-settings.md#private-worlds), played alone or hosted for friends, ship with early access. They live on the host's own computer, so a wipe of the early-access servers does not decide their fate. What can end one is the work itself: there is no promise that an old private world still opens after a large update.
+
 The reason is that a large rush into an unfinished world loses the players it attracts. People who arrive to find thin content, missing places and a world that is still being reshaped rarely return for the finished game. Staging lets the audience grow only as fast as the world can hold it, and gives each wave a world that is a little more complete than the one before.
 
 ## The Principle of the Cut

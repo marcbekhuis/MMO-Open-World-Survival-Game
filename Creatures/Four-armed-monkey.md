@@ -22,7 +22,7 @@ The monkeys' signal is about what is near. When a troop falls silent all at once
 
 The Four-Armed Monkey is ambience and ecology first. It is worth more alive than dead: a killed monkey drops only minor meat and fur for [Crafting](../Crafting.md), while a living troop tells gatherers where to work and where not to.
 
-Through [Trust Bonding](../Taming-and-control.md) an individual can become a small companion. It is not a combat pet but an alert animal that chatters when a hidden predator or an unfamiliar sound is near. It cannot carry equipment, and its courage is limited: a frightened companion flees to the treetops and returns once it feels safe.
+Through [Trust Bonding](../Taming-and-control.md) an individual can become a small companion. It is not a combat pet but an alert animal that chatters when a hidden predator or an unfamiliar sound is near. It cannot carry equipment, and its courage is limited: a frightened companion flees to the treetops and returns once it feels safe. It is very clever, and by the measure of [A Mind Under the Saddle](../Creature-riding.md#a-mind-under-the-saddle) only the [Royal Dragon](Royal-dragon.md) surpasses it, so no other companion reads its keeper as well.
 
 ## Voice and Sound
 

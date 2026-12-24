@@ -190,7 +190,7 @@ This glossary defines the recurring archetype terms the design relies on, so the
 
 **Tell** — the readable cue a creature gives just before an attack, which a watchful player can answer. A wolf drops its tail and rolls its shoulders low before a lunge, and the Kraken slaps a wet arm across the deck before it closes. See [Wolf](Creatures/Wolf.md) and [Kraken](Creatures/Kraken.md).
 
-**Strike window** — the opening in a fight when a dangerous creature exposes a vulnerable point and attacks against it count for the most. The Kraken's window comes when it raises an eye to watch its prey, and fire into the eye stuns and wounds it in ways no blade on the arms can. See [Kraken](Creatures/Kraken.md).
+**Strike window** — the opening in a fight when a dangerous creature exposes a vulnerable point and attacks against it count for the most. The Kraken's window comes when it raises its head above the water to strike, and harpoons and fire into the head and the eye wound it in ways no blade on the arms can. See [Kraken](Creatures/Kraken.md).
 
 **Bonding** — the control a player keeps over a tamed creature, which must be actively maintained rather than granted permanently by taming. There are three methods: slave bonding forces obedience through coercion and is the easiest and most dangerous, parental bonding raises a creature from birth or near birth and gives the strongest control, and trust bonding earns a wild creature's trust through consistent care and is the slowest. See [Taming and control](Taming-and-control.md).
 

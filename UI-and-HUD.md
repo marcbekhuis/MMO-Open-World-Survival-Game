@@ -28,7 +28,7 @@ The interface leans on in-world presentation wherever that deepens immersion wit
 
 ## Names
 
-A player's name is not a label over every head. It shows when you look at somebody within about 10 metres and in plain sight, and fades when you look away. It never shows through foliage or on someone crouched in cover, and a covered face hides it, so a hood or a closed helm keeps a stranger a stranger. The names of party and guild members show from further off.
+A player's name is not a label over every head. It shows when you look at somebody within about 10 metres and in plain sight, and fades when you look away. It never shows through foliage or on someone crouched in cover, and a covered face hides it, so a hood or a closed helm keeps a stranger a stranger. The names of party and guild members show from further off. A creature is read by its body, but close by it carries a label under the same rules, with its kind and its [level](Creatures.md#level-and-experience), or the name its keeper gave it.
 
 ## A Baseline for Everyone
 

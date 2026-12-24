@@ -96,7 +96,7 @@ When a new creature file is added, add a row here with an adventurer hand not ye
 
 Plates the author chose to keep as they are. A full regeneration skips them, and a review does not report how they differ from the text.
 
-- `kraken-bestiary.png`: kept in preference to a regenerated plate. It shows the head and mantle above the water.
+- `kraken-bestiary.png`: kept in preference to a regenerated plate. It shows the moment of the strike, with the head and mantle above the water, as the creature file describes it.
 
 ## Pending Corrections
 
