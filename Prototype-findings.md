@@ -70,6 +70,20 @@ Prototype module: `Source/MmoSurvivalGame/Gathering/`.
 
 **A picked plant has to show it, and how depends on what is taken (24 December 2026).** [Gathering](Gathering.md#depletion-and-renewal) says that a picked plant regrows where it stood, but not what stands there meanwhile. In the first version a bush looked the same full and empty, and the user could not tell whether it had anything left. The prototype now tells two kinds of plant apart. Where something grows on the plant, that goes and the plant stays: a juniper loses a third of its berries with each of three pulls, and sprays of its needles with them, and a willow its leaves until only the branches are left. Where the plant itself is taken, as a young pine, aspen, or rowan is for its sticks, every pull breaks it off shorter and the last one leaves a stub with a pale break, from which a shoot comes up after half of the 30 minutes. Three things came out of the pictures. A hand cannot break what it does not reach, so a sapling of nearly six metres breaks first at 1,9 metres and then at 0,95. Berries of their real size, up to a centimetre, cannot be seen from five metres, so the prototype draws them two to three times as large, in clusters, on every bush that nobody has touched. On a large bush that was still not enough, because its own sprays hide most of them, which is why the needles thin out as well. Proposed: a sentence on the two kinds in [Gathering](Gathering.md#depletion-and-renewal), and for every plant in [Raw Materials](Items/Raw-materials.md) and [Food and Drink](Items/Food-and-drink.md#raw-food) which of the two it is.
 
+## Creatures
+
+Prototype modules: `Source/MmoSurvivalGame/Creatures/` and `Source/MmoSurvivalGame/Population/`.
+
+**Only a person who crouches is accepted by a herd (24 December 2026).** [Red Deer](Creatures/Red-deer.md) says how near a person may come, and is silent on whether a herd gets used to somebody who stays. The user decided it for the prototype: a herd goes back to grazing for a person who crouches and keeps still for about half a minute, and never for one who stands, however still. Standing up ends it, and 15 metres stays the distance of flight in either case. It has not been built or played yet. Proposed: add the rule to the paragraph on how the herd reads a threat.
+
+**Constant noise of work moves animals away for good (24 December 2026).** [Populations and Spawning](Populations-and-spawning.md#free-roaming) lets a group find another place when players build across its clearing, and [Gathering](Gathering.md#noise-and-risk) lets a blow of an axe draw or disturb what hears it. Neither says what weeks of such blows do. The user wants a place that is worked in all the time to empty of its animals: they move house to calmer ground without fleeing, and may come back once the noise has ended. The prototype plans it for grazers and wolves, by the noise of building, felling and mining, over about an hour of play. It has not been built yet. Proposed: name the cause and the pace in *Free Roaming*.
+
+## Riding
+
+Prototype module: `Source/MmoSurvivalGame/Riding/`.
+
+**A horse warns before every jump it cannot see behind (24 December 2026).** [Creature Riding](Creature-riding.md#jumping) lets a horse with a strong bond jump although it cannot see where it will land. The user decided that it always shows its unease first and then jumps if its rider goes on, so that a bond has its price without a trap in it. A fresh horse clears 1,40 metres out of a gallop with an ordinary load, a number the design does not give. Neither has been built or ridden yet. Proposed: add both to *Jumping*.
+
 ## Continue Reading
 
 See [AGENTS.md](AGENTS.md) for the working conventions, [Design-backlog.md](Design-backlog.md) for the design's own open questions, and [README.md](README.md) for the project index.
